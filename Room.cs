@@ -1,0 +1,69 @@
+using System.Text;
+
+namespace ProjektowanieObiektowe;
+
+public class Room
+{
+    private const int _width = 40;
+    private const int _height = 20;
+    private readonly List<(int x, int y)> _walls;
+    private (int x, int y) _playerPosition = (0, 0);
+
+    public Room()
+    {
+        _walls = [];
+        for (int i = 0; i < _height; i++) // Mapa zdefiniowana statycznie
+            for (int j = 0; j < _width; j++)
+                if ((i * j) % 3 == 2)
+                    _walls.Add((j, i));
+    }
+
+    public IEnumerable<string> GetMapRows()
+    {
+        var map = new char[_width, _height];
+        for (int i = 0; i < _width; i++)
+            for (int j = 0; j < _height; j++)
+                map[i, j] = ' ';
+        foreach (var c in _walls)
+            map[c.x, c.y] = '\u2588';
+        map[_playerPosition.x, _playerPosition.y] = '¶';
+        // TODO: przedmioty #############################
+        var toReturn = new char[_width];
+        for (int i = 0; i < _height; i++)
+        {
+            for (int j = 0; j < _width; j++)
+                toReturn[j] = map[j, i];
+            yield return new string(toReturn);
+        }
+    }
+    
+    public (int x, int y) GetPlayerPosition() => _playerPosition;
+    
+    public bool PlayerMove(char direction)
+    {
+        (int x, int y) newPos = _playerPosition;
+        switch (direction)
+        {
+            case 'w':
+                newPos.y--;
+                break;
+            case 'a':
+                newPos.x--;
+                break;
+            case 's':
+                newPos.y++;
+                break;
+            case 'd':
+                newPos.x++;
+                break;
+            default:
+                return false;
+        }
+        if (newPos.x < 0 || newPos.x >= _width || newPos.y < 0 || newPos.y >= _height)
+            return false;
+        if (_walls.Contains((newPos.x, newPos.y)))
+            return false;
+        _playerPosition = newPos;
+        return true;
+    }
+}
