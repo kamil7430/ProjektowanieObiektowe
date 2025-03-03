@@ -1,0 +1,20 @@
+﻿namespace ProjektowanieObiektowe.Items.Decorators;
+
+public abstract class Decorator(IItem item) : IItem
+{
+    protected IItem _item = item;
+
+    public virtual int Attack() => _item.Attack();
+
+    public virtual PlayerStats GetEffects() => _item.GetEffects();
+
+    public virtual float GetWeight() => _item.GetWeight();
+
+    public virtual bool IsEquipable() => _item.IsEquipable();
+
+    public virtual bool IsTwoHanded() => _item.IsTwoHanded();
+
+    public virtual char MapChar() => _item.MapChar();
+
+    public override string ToString() => _item.ToString();
+}

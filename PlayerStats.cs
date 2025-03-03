@@ -1,6 +1,6 @@
 namespace ProjektowanieObiektowe;
 
-public struct PlayerStats(int strength, int agility, int health, int luck, int aggression, int wisdom)
+public struct PlayerStats(int strength = 0, int agility = 0, int health = 0, int luck = 0, int aggression = 0, int wisdom = 0)
 {
     public int Strength { get; set; } = strength;
     public int Agility { get; set; } = agility;

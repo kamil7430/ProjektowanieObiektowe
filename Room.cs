@@ -1,4 +1,6 @@
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.Items.Decorators.AttackDecorators;
+using ProjektowanieObiektowe.Items.Decorators.StatsDecorators;
 using ProjektowanieObiektowe.Items.Junks;
 using ProjektowanieObiektowe.Items.Weapons;
 
@@ -17,9 +19,9 @@ public class Room
         _walls = [];
         for (int i = 0; i < _height; i++) // Mapa zdefiniowana statycznie
             for (int j = 0; j < _width; j++)
-                if ((i * j) % 3 == 2)
+                if ((i * j) % 4 == 2)
                     _walls.Add((j, i));
-        _items = [(5, 0, new Axe()), (0, 3, new Poppy())];
+        _items = [(5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), (0, 3, new Poppy())];
     }
 
     public IEnumerable<string> GetMapRows()
@@ -32,7 +34,7 @@ public class Room
             map[c.x, c.y] = '\u2588';
         foreach (var c in _items)
             map[c.x, c.y] = c.item.MapChar();
-        map[_playerPosition.x, _playerPosition.y] = '¶';
+        map[_playerPosition.x, _playerPosition.y] = '&'; // ten dziwny znak nie działa mi na Win11
         var toReturn = new char[_width];
         for (int i = 0; i < _height; i++)
         {
@@ -70,5 +72,12 @@ public class Room
             return false;
         _playerPosition = newPos;
         return true;
+    }
+
+    public IEnumerable<IItem> GetItemsNearPlayer()
+    {
+        foreach (var c in _items)
+            if (c.x == _playerPosition.x && c.y == _playerPosition.y)
+                yield return c.item;
     }
 }
