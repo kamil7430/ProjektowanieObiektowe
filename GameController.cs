@@ -1,3 +1,5 @@
+using ProjektowanieObiektowe.Items;
+
 namespace ProjektowanieObiektowe;
 
 public class GameController
@@ -24,6 +26,12 @@ public class GameController
                 case 'q':
                     DropItem();
                     break;
+                case 'h':
+                    EquipItem();
+                    break;
+                case 'j':
+                    UnequipItem();
+                    break;
             }
         } while (key != '`');
     }
@@ -49,6 +57,7 @@ public class GameController
             var item = items[choice];
             _room.RemoveItemFromFloor(item);
             _player.AddToInventory(item);
+            Drawer.UpdateMessage($"Picked up {item.ToString()}");
         }
         catch (FormatException)
         {
@@ -76,10 +85,65 @@ public class GameController
             var item = _player.Items[choice];
             _player.RemoveFromInventory(item);
             _room.PutItemOnFloor(item);
+            Drawer.UpdateMessage($"Dropped item {item.ToString()}");
         }
         catch (FormatException)
         {
             Drawer.UpdateMessage("This is not a valid digit.");
         }
+    }
+
+    private void EquipItem()
+    {
+        if (!_player.IsEquipableItemInInventory())
+        {
+            Drawer.UpdateMessage("There is nothing to equip!");
+            return;
+        }
+        Drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
+        Drawer.Draw(_room, _player);
+        try
+        {
+            int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
+            if (_player.Items.Count <= choice)
+            {
+                Drawer.UpdateMessage($"There is no item at index {choice}!");
+                return;
+            }
+            if (_player.TryEquip(choice, this))
+                Drawer.UpdateMessage("Item equipped!");
+            else
+                Drawer.UpdateMessage("This item is not equipable.");
+        }
+        catch (FormatException)
+        {
+            Drawer.UpdateMessage("This is not a valid input.");
+        }
+    }
+
+    public char ReadKey(string message)
+    {
+        Drawer.UpdateMessage(message);
+        Drawer.Draw(_room, _player);
+        return Console.ReadKey(true).KeyChar;
+    }
+
+    private void UnequipItem()
+    {
+        if (_player.LeftHand == null && _player.RightHand == null)
+        {
+            Drawer.UpdateMessage("There is nothing to unequip!");
+            return;
+        }
+        if (_player.TryUnequip())
+        {
+            Drawer.UpdateMessage("Two-handed item unequipped!");
+            return;
+        }
+        char key = ReadKey($"Choose which hand you want to\nunequip: l - left or r - right.");
+        if (_player.TryUnequip(key))
+            Drawer.UpdateMessage("Item unequipped!");
+        else
+            Drawer.UpdateMessage("There was nothing to unequip.");
     }
 }

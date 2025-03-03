@@ -21,7 +21,7 @@ public class Room
             for (int j = 0; j < _width; j++)
                 if ((i * j) % 4 == 2)
                     _walls.Add((j, i));
-        _items = [(5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), (0, 3, new Poppy())];
+        _items = [(5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), (0, 3, new Poppy()), (4, 4, new LuckyDecorator(new Knife()))];
     }
 
     public IEnumerable<string> GetMapRows()
