@@ -9,5 +9,7 @@ public class Axe : Weapon
         throw new NotImplementedException();
     }
 
+    public override float GetWeight() => 10.0f;
+
     public override string ToString() => "Axe";
 }

@@ -1,4 +1,5 @@
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.Items.Junks;
 using ProjektowanieObiektowe.Items.Weapons;
 
 namespace ProjektowanieObiektowe;
@@ -18,7 +19,7 @@ public class Room
             for (int j = 0; j < _width; j++)
                 if ((i * j) % 3 == 2)
                     _walls.Add((j, i));
-        _items = [(5, 0, new Axe())];
+        _items = [(5, 0, new Axe()), (0, 3, new Poppy())];
     }
 
     public IEnumerable<string> GetMapRows()

@@ -8,6 +8,8 @@ public class Spear : Weapon
     {
         throw new NotImplementedException();
     }
+    
+    public override float GetWeight() => 4.0f;
 
     public override string ToString() => "Spear";
 }

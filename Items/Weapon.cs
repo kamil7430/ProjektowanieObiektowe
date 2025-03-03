@@ -6,5 +6,6 @@ public abstract class Weapon : IItem
     public bool IsEquipable() => true;
     public abstract bool IsTwoHanded();
     public abstract int Attack();
+    public abstract float GetWeight();
     public PlayerStats GetEffects() => default;
 }

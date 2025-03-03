@@ -10,6 +10,7 @@ public class Knife : Weapon
         throw new NotImplementedException();
     }
     
+    public override float GetWeight() => 0.5f;
 
     public override string ToString() => "Knife";
 }
