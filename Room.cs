@@ -1,4 +1,5 @@
-using System.Text;
+using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.Items.Weapons;
 
 namespace ProjektowanieObiektowe;
 
@@ -7,6 +8,7 @@ public class Room
     private const int _width = 40;
     private const int _height = 20;
     private readonly List<(int x, int y)> _walls;
+    private List<(int x, int y, IItem item)> _items;
     private (int x, int y) _playerPosition = (0, 0);
 
     public Room()
@@ -16,6 +18,7 @@ public class Room
             for (int j = 0; j < _width; j++)
                 if ((i * j) % 3 == 2)
                     _walls.Add((j, i));
+        _items = [(5, 0, new Axe())];
     }
 
     public IEnumerable<string> GetMapRows()
@@ -26,8 +29,9 @@ public class Room
                 map[i, j] = ' ';
         foreach (var c in _walls)
             map[c.x, c.y] = '\u2588';
+        foreach (var c in _items)
+            map[c.x, c.y] = c.item.MapChar();
         map[_playerPosition.x, _playerPosition.y] = '¶';
-        // TODO: przedmioty #############################
         var toReturn = new char[_width];
         for (int i = 0; i < _height; i++)
         {

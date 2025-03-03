@@ -1,17 +1,15 @@
 namespace ProjektowanieObiektowe.Items.Weapons;
 
-public class Knife : IItem
+public class Knife : Weapon
 {
-    public bool IsEquipable() => true;
 
-    public bool IsTwoHanded() => false;
+    public override bool IsTwoHanded() => false;
 
-    public int Attack()
+    public override int Attack()
     {
         throw new NotImplementedException();
     }
-
-    public PlayerStats GetEffects() => default;
+    
 
     public override string ToString() => "Knife";
 }

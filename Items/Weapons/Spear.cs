@@ -1,17 +1,13 @@
 namespace ProjektowanieObiektowe.Items.Weapons;
 
-public class Spear : IItem
+public class Spear : Weapon
 {
-    public bool IsEquipable() => true;
+    public override bool IsTwoHanded() => false;
 
-    public bool IsTwoHanded() => false;
-
-    public int Attack()
+    public override int Attack()
     {
         throw new NotImplementedException();
     }
-
-    public PlayerStats GetEffects() => default;
 
     public override string ToString() => "Spear";
 }

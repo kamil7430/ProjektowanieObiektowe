@@ -1,17 +1,13 @@
 namespace ProjektowanieObiektowe.Items.Weapons;
 
-public class Longsword : IItem
+public class Longsword : Weapon
 {
-    public bool IsEquipable() => true;
-
-    public bool IsTwoHanded() => true;
+    public override bool IsTwoHanded() => true;
     
-    public int Attack()
+    public override int Attack()
     {
         throw new NotImplementedException();
     }
-
-    public PlayerStats GetEffects() => default;
 
     public override string ToString() => "Longsword";
 }
