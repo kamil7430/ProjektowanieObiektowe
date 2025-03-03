@@ -4,10 +4,10 @@ namespace ProjektowanieObiektowe;
 
 public class Player
 {
-    private PlayerStats _stats;
-    private List<IItem> _items = new();
-    private IItem? _leftHand;
-    private IItem? _rightHand;
-    private int _gold;
-    private int _coins;
+    public PlayerStats Stats { get; private set; } = new();
+    public List<IItem> Items { get; private set; } = new();
+    public IItem? LeftHand { get; private set; } = null;
+    public IItem? RightHand { get; private set; } = null;
+    public int Gold { get; private set; } = 0;
+    public int Coins { get; private set; } = 0;
 }

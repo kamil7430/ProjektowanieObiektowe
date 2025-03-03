@@ -4,18 +4,70 @@ namespace ProjektowanieObiektowe;
 
 public static class Drawer
 {
+    private const int SECOND_COLUMN = 42;
+    private const int BELOW_MAP = 21;
     private static StringBuilder _builder = new();
 
     public static void UpdateMessage(string message) => _builder.Append(message + '\n');
     
-    public static void Draw(Room room)
+    public static void Draw(Room room, Player player)
     {
         Console.Clear();
-        foreach(var napis in room.GetMapRows())
-            Console.WriteLine(napis);
-        Console.WriteLine(_builder.ToString());
-        foreach(var item in room.GetItemsNearPlayer())
-            Console.WriteLine(item.ToString());
+        foreach (var row in room.GetMapRows())
+            Console.WriteLine(row);
+        Console.SetCursorPosition(SECOND_COLUMN, 0);
+        foreach (var row in GetSecondColumnByRows(room, player))
+        {
+            Console.Write(row);
+            Console.SetCursorPosition(SECOND_COLUMN, Console.CursorTop + 1);
+        }
+        Console.SetCursorPosition(0, BELOW_MAP);
+        Console.Write(_builder.ToString());
         _builder.Clear();
+    }
+
+    private static IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
+    {
+        yield return "### Player stats ###";
+        yield return "Strength: " + player.Stats.Strength;
+        yield return "Agility: " + player.Stats.Agility;
+        yield return "Health: " + player.Stats.Health;
+        yield return "Luck: " + player.Stats.Luck;
+        yield return "Aggression: " + player.Stats.Aggression;
+        yield return "Wisdom: " + player.Stats.Wisdom;
+        yield return "";
+        yield return "### Money ###";
+        yield return "Gold: " + player.Gold;
+        yield return "Coins: " + player.Coins;
+        yield return "";
+        yield return "### Items in use ###";
+        yield return "Left hand: " + (player.LeftHand == null ? "None" : player.LeftHand.ToString());
+        yield return "Right hand: " + (player.RightHand == null ? "None" : player.RightHand.ToString());
+        yield return "";
+        yield return "### Player's equipment ###";
+        if (player.Items.Count == 0)
+            yield return "None";
+        else
+        {
+            int i = 0;
+            foreach (var item in player.Items)
+            {
+                yield return i + ". " + item.ToString();
+                i++;
+            }
+        }
+        var nearItems = room.GetItemsNearPlayer().ToList();
+        if (nearItems.Count > 0)
+        {
+            yield return "";
+            yield return "### Items lying on the floor ###";
+            int i = 0;
+            foreach (var item in nearItems)
+            {
+                yield return i + ". " + item.ToString();
+                i++;
+            }
+        }
+        yield break;
     }
 }

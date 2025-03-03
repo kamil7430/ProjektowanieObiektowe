@@ -10,7 +10,7 @@ public class GameController
         char key;
         do
         {
-            Drawer.Draw(_room);
+            Drawer.Draw(_room, _player);
             key = Console.ReadKey(true).KeyChar;
             switch (key)
             {
