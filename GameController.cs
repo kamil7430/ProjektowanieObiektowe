@@ -18,7 +18,68 @@ public class GameController
                     if(!_room.PlayerMove(key))
                         Drawer.UpdateMessage("You can't make that move!");
                     break;
+                case 'e':
+                    PickUpItem();
+                    break;
+                case 'q':
+                    DropItem();
+                    break;
             }
         } while (key != '`');
+    }
+
+    private void PickUpItem()
+    {
+        if (!_room.IsPlayerNearItems())
+        {
+            Drawer.UpdateMessage("There is nothing to pick up!");
+            return;
+        }
+        Drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to pick up.");
+        Drawer.Draw(_room, _player);
+        try
+        {
+            int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
+            var items = _room.GetItemsNearPlayer().ToList();
+            if (items.Count <= choice)
+            {
+                Drawer.UpdateMessage($"There is no item at index {choice}!");
+                return;
+            }
+            var item = items[choice];
+            _room.RemoveItemFromFloor(item);
+            _player.AddToInventory(item);
+        }
+        catch (FormatException)
+        {
+            Drawer.UpdateMessage("This is not a valid digit.");
+        }
+    }
+
+    private void DropItem()
+    {
+        if (_player.Items.Count == 0)
+        {
+            Drawer.UpdateMessage("There is nothing to drop!");
+            return;
+        }
+        Drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drop.");
+        Drawer.Draw(_room, _player);
+        try
+        {
+            int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
+            if(_player.Items.Count <= choice)
+            {
+                Drawer.UpdateMessage($"There is no item at index {choice}!");
+                return;
+            }
+            var item = _player.Items[choice];
+            _player.RemoveFromInventory(item);
+            _room.PutItemOnFloor(item);
+        }
+        catch (FormatException)
+        {
+            Drawer.UpdateMessage("This is not a valid digit.");
+        }
     }
 }

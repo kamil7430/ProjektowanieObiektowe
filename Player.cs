@@ -23,4 +23,10 @@ public class Player
     public IItem? RightHand { get; private set; } = null;
     public int Gold { get; private set; } = 0;
     public int Coins { get; private set; } = 0;
+
+    public void AddToInventory(IItem item)
+        => Items.Add(item);
+
+    public bool RemoveFromInventory(IItem item)
+        => Items.Remove(item);
 }

@@ -74,10 +74,19 @@ public class Room
         return true;
     }
 
+    public bool IsPlayerNearItems()
+        => _items.Where(c => c.x == _playerPosition.x && c.y == _playerPosition.y).Any();
+
     public IEnumerable<IItem> GetItemsNearPlayer()
     {
         foreach (var c in _items)
             if (c.x == _playerPosition.x && c.y == _playerPosition.y)
                 yield return c.item;
     }
+
+    public bool RemoveItemFromFloor(IItem item)
+        => _items.Remove((_playerPosition.x, _playerPosition.y, item));
+
+    public void PutItemOnFloor(IItem item)
+        => _items.Add((_playerPosition.x, _playerPosition.y, item));
 }
