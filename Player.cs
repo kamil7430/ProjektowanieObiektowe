@@ -4,7 +4,20 @@ namespace ProjektowanieObiektowe;
 
 public class Player
 {
-    public PlayerStats Stats { get; private set; } = new();
+    private PlayerStats _baseStats = new();
+    public PlayerStats Stats
+    {
+        get
+        {
+            PlayerStats stats = _baseStats;
+            if (LeftHand != null)
+                stats += LeftHand.GetEffects();
+            if (RightHand != null)
+                stats += RightHand.GetEffects();
+            return stats;
+        }
+        private set => _baseStats = value;
+    }
     public List<IItem> Items { get; private set; } = new();
     public IItem? LeftHand { get; private set; } = null;
     public IItem? RightHand { get; private set; } = null;
