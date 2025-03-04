@@ -2,6 +2,7 @@ using ProjektowanieObiektowe.Items;
 using ProjektowanieObiektowe.Items.Decorators.AttackDecorators;
 using ProjektowanieObiektowe.Items.Decorators.StatsDecorators;
 using ProjektowanieObiektowe.Items.Junks;
+using ProjektowanieObiektowe.Items.Moneys;
 using ProjektowanieObiektowe.Items.Weapons;
 
 namespace ProjektowanieObiektowe;
@@ -21,7 +22,7 @@ public class Room
             for (int j = 0; j < _width; j++)
                 if ((i * j) % 4 == 2)
                     _walls.Add((j, i));
-        _items = [(5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), (0, 3, new Poppy()), (4, 4, new LuckyDecorator(new Knife()))];
+        _items = [(8, 8, new Gold()), (4, 8, new Coin()), (5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), (0, 3, new Poppy()), (4, 4, new LuckyDecorator(new Knife()))];
     }
 
     public IEnumerable<string> GetMapRows()

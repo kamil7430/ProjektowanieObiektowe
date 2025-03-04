@@ -8,9 +8,13 @@ public abstract class Decorator(IItem item) : IItem
 
     public virtual PlayerStats GetEffects() => _item.GetEffects();
 
+    public virtual (int coins, int gold) GetMoneyValue() => _item.GetMoneyValue();
+
     public virtual float GetWeight() => _item.GetWeight();
 
     public virtual bool IsEquipable() => _item.IsEquipable();
+
+    public virtual bool IsMoney() => _item.IsMoney();
 
     public virtual bool IsTwoHanded() => _item.IsTwoHanded();
 

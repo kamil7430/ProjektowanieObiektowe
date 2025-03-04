@@ -25,7 +25,15 @@ public class Player
     public int Coins { get; private set; } = 0;
 
     public void AddToInventory(IItem item)
-        => Items.Add(item);
+    {
+        if(item.IsMoney())
+        {
+            Gold += item.GetMoneyValue().gold;
+            Coins += item.GetMoneyValue().coins;
+        }
+        else
+            Items.Add(item);
+    }
 
     public bool RemoveFromInventory(IItem item)
         => Items.Remove(item);
