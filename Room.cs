@@ -9,17 +9,17 @@ namespace ProjektowanieObiektowe;
 
 public class Room
 {
-    private const int _width = 40;
-    private const int _height = 20;
+    private const int WIDTH = 40;
+    private const int HEIGHT = 20;
     private readonly List<(int x, int y)> _walls;
-    private List<(int x, int y, IItem item)> _items;
+    private readonly List<(int x, int y, IItem item)> _items;
     private (int x, int y) _playerPosition = (0, 0);
 
     public Room()
     {
         _walls = [];
-        for (int i = 0; i < _height; i++) // Mapa zdefiniowana statycznie
-            for (int j = 0; j < _width; j++)
+        for (int i = 0; i < HEIGHT; i++) // Mapa zdefiniowana statycznie
+            for (int j = 0; j < WIDTH; j++)
                 if ((i * j) % 4 == 2)
                     _walls.Add((j, i));
         _items = [(8, 8, new Gold()), (4, 8, new Coin()), (5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), (0, 3, new Poppy()), (4, 4, new LuckyDecorator(new Knife()))];
@@ -27,19 +27,19 @@ public class Room
 
     public IEnumerable<string> GetMapRows()
     {
-        var map = new char[_width, _height];
-        for (int i = 0; i < _width; i++)
-            for (int j = 0; j < _height; j++)
+        var map = new char[WIDTH, HEIGHT];
+        for (int i = 0; i < WIDTH; i++)
+            for (int j = 0; j < HEIGHT; j++)
                 map[i, j] = ' ';
         foreach (var c in _walls)
             map[c.x, c.y] = '\u2588';
         foreach (var c in _items)
             map[c.x, c.y] = c.item.MapChar();
         map[_playerPosition.x, _playerPosition.y] = '&'; // ten dziwny znak nie działa mi na Win11
-        var toReturn = new char[_width];
-        for (int i = 0; i < _height; i++)
+        var toReturn = new char[WIDTH];
+        for (int i = 0; i < HEIGHT; i++)
         {
-            for (int j = 0; j < _width; j++)
+            for (int j = 0; j < WIDTH; j++)
                 toReturn[j] = map[j, i];
             yield return new string(toReturn);
         }
@@ -67,7 +67,7 @@ public class Room
             default:
                 return false;
         }
-        if (newPos.x < 0 || newPos.x >= _width || newPos.y < 0 || newPos.y >= _height)
+        if (newPos.x < 0 || newPos.x >= WIDTH || newPos.y < 0 || newPos.y >= HEIGHT)
             return false;
         if (_walls.Contains((newPos.x, newPos.y)))
             return false;
@@ -76,7 +76,7 @@ public class Room
     }
 
     public bool IsPlayerNearItems()
-        => _items.Where(c => c.x == _playerPosition.x && c.y == _playerPosition.y).Any();
+        => _items.Any(c => c.x == _playerPosition.x && c.y == _playerPosition.y);
 
     public IEnumerable<IItem> GetItemsNearPlayer()
     {

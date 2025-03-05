@@ -4,18 +4,20 @@ namespace ProjektowanieObiektowe;
 
 public static class Drawer
 {
+    private const int BELOW_KEY_LEGEND = 2;
     private const int SECOND_COLUMN = 42;
-    private const int BELOW_MAP = 21;
-    private static StringBuilder _builder = new();
+    private const int BELOW_MAP = BELOW_KEY_LEGEND + 21;
+    private static readonly StringBuilder _builder = new();
 
     public static void UpdateMessage(string message) => _builder.Append(message + '\n');
     
     public static void Draw(Room room, Player player)
     {
         Console.Clear();
+        PrintKeyLegend();
         foreach (var row in room.GetMapRows())
             Console.WriteLine(row);
-        Console.SetCursorPosition(SECOND_COLUMN, 0);
+        Console.SetCursorPosition(SECOND_COLUMN, BELOW_KEY_LEGEND);
         foreach (var row in GetSecondColumnByRows(room, player))
         {
             Console.Write(row);
@@ -70,5 +72,11 @@ public static class Drawer
             }
         }
         yield break;
+    }
+
+    private static void PrintKeyLegend()
+    {
+        Console.WriteLine("WASD - move, E - pick up item, Q - drop item");
+        Console.WriteLine("H - equip item, J - unequip item, ` - quit game");
     }
 }

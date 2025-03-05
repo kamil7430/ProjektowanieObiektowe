@@ -5,7 +5,7 @@ namespace ProjektowanieObiektowe;
 public class GameController
 {
     private readonly Room _room = new();
-    private Player _player = new();
+    private readonly Player _player = new();
 
     public void Run()
     {
