@@ -43,6 +43,7 @@ public static class Drawer
         yield return "### Items in use ###";
         yield return "Left hand: " + (player.LeftHand == null ? "None" : player.LeftHand.ToString());
         yield return "Right hand: " + (player.RightHand == null ? "None" : player.RightHand.ToString());
+        yield return "Damage: " + player.GetDamage();
         yield return "";
         yield return "### Player's equipment ###";
         if (player.Items.Count == 0)

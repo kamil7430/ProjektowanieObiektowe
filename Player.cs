@@ -24,6 +24,24 @@ public class Player
     public int Gold { get; private set; } = 0;
     public int Coins { get; private set; } = 0;
 
+    public int GetDamage()
+    {
+        int damage = 0;
+        if (LeftHand == null)
+            damage += 1; // Uderzenie pięścią zadaje minimalne obrażenia, ale jednak zadaje
+        else
+        {
+            if (LeftHand.IsTwoHanded())
+                return LeftHand.Attack();
+            damage += LeftHand.Attack();
+        }
+        if (RightHand == null)
+            damage += 1;
+        else
+            damage += RightHand.Attack();
+        return damage;
+    }
+    
     public void AddToInventory(IItem item)
     {
         if(item.IsMoney())
@@ -39,7 +57,7 @@ public class Player
         => Items.Remove(item);
 
     public bool IsEquipableItemInInventory()
-        => Items.Where(x => x.IsEquipable()).Any();
+        => Items.Any(x => x.IsEquipable());
 
     public bool TryUnequip(char hand = 'b')
     {

@@ -3,11 +3,8 @@ namespace ProjektowanieObiektowe.Items.Weapons;
 public class Longsword : Weapon
 {
     public override bool IsTwoHanded() => true;
-    
-    public override int Attack()
-    {
-        throw new NotImplementedException();
-    }
+
+    public override int Attack() => 20;
     
     public override float GetWeight() => 17.0f;
 
