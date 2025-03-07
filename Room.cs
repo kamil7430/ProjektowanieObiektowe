@@ -24,9 +24,10 @@ public class Room
                 if ((i * j) % 4 == 2)
                     _walls.Add((j, i));
         _items = [(8, 8, new Gold()), (4, 8, new Coin()), 
-            (5, 0, new LuckyDecorator(new SharpDecorator(new Axe()))), 
-            (0, 3, new Poppy()), (4, 4, new LuckyDecorator(new Knife())),
-            (1, 4, new HeavyDecorator(new SharpDecorator(new Spear())))
+            (5, 0, new LuckyDecorator(new SharpDecorator(new Axe(), 10), 5)), 
+            (0, 3, new Poppy()), (4, 4, new LuckyDecorator(new Knife(), 15)),
+            (1, 4, new HeavyDecorator(new SharpDecorator(new Spear(), 8))),
+            (1, 8, new BluntDecorator(new OfKnowledgeDecorator(new HeavyDecorator(new Longsword()), 5)))
         ];
     }
 

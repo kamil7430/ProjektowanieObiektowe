@@ -2,9 +2,14 @@
 
 public class SharpDecorator : Decorator
 {
-    public SharpDecorator(IItem item) : base(item) { }
+    private int _attack;
+    
+    public SharpDecorator(IItem item, int attack) : base(item)
+    {
+        _attack = attack;
+    }
 
-    public override int Attack() => _item.Attack() + 5;
+    public override int Attack() => _item.Attack() + _attack;
 
     public override string ToString() => "Sharp " + _item.ToString();
 }
