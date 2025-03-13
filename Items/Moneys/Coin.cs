@@ -6,5 +6,5 @@ public class Coin : Money
 
     public override string ToString() => "Coin";
 
-    public override char MapChar() => 'C';
+    public override char GetMapChar() => 'C';
 }

@@ -40,7 +40,7 @@ public class Room
         foreach (var c in _walls)
             map[c.x, c.y] = '\u2588';
         foreach (var c in _items)
-            map[c.x, c.y] = c.item.MapChar();
+            map[c.x, c.y] = c.item.GetMapChar();
         map[_playerPosition.x, _playerPosition.y] = '&'; // ten dziwny znak nie działa mi na Win11
         var toReturn = new char[WIDTH];
         for (int i = 0; i < HEIGHT; i++)

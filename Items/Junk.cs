@@ -2,7 +2,7 @@ namespace ProjektowanieObiektowe.Items;
 
 public abstract class Junk : IItem
 {
-    public virtual char MapChar() => 'J';
+    public virtual char GetMapChar() => 'J';
     public virtual bool IsEquipable() => false;
     public virtual bool IsTwoHanded() => false;
     public virtual bool IsMoney() => false;

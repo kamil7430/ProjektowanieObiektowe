@@ -2,7 +2,7 @@ namespace ProjektowanieObiektowe.Items;
 
 public abstract class Weapon : IItem
 {
-    public virtual char MapChar() => 'W';
+    public virtual char GetMapChar() => 'W';
     public virtual bool IsEquipable() => true;
     public virtual bool IsTwoHanded() => false;
     public virtual bool IsMoney() => false;

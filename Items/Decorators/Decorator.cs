@@ -18,7 +18,7 @@ public abstract class Decorator(IItem item) : IItem
 
     public virtual bool IsTwoHanded() => _item.IsTwoHanded();
 
-    public virtual char MapChar() => _item.MapChar();
+    public virtual char GetMapChar() => _item.GetMapChar();
 
     public override string ToString() => _item.ToString();
 }

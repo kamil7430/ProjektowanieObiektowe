@@ -19,5 +19,5 @@ public abstract class Money : IItem
 
     public virtual bool IsTwoHanded() => false;
 
-    public abstract char MapChar();
+    public abstract char GetMapChar();
 }
