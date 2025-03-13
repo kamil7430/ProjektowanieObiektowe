@@ -12,7 +12,7 @@ public abstract class Decorator(IItem item) : IItem
 
     public virtual float GetWeight() => _item.GetWeight();
 
-    public virtual bool IsEquipable() => _item.IsEquipable();
+    public virtual bool IsEquippable() => _item.IsEquippable();
 
     public virtual bool IsMoney() => _item.IsMoney();
 

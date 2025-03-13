@@ -13,7 +13,7 @@ public abstract class Money : IItem
 
     public virtual float GetWeight() => 0;
 
-    public virtual bool IsEquipable() => false;
+    public virtual bool IsEquippable() => false;
 
     public virtual bool IsMoney() => true;
 

@@ -95,7 +95,7 @@ public class GameController
 
     private void EquipItem()
     {
-        if (!_player.IsEquipableItemInInventory())
+        if (!_player.IsEquippableItemInInventory())
         {
             Drawer.UpdateMessage("There is nothing to equip!");
             return;
@@ -113,7 +113,7 @@ public class GameController
             if (_player.TryEquip(choice, this))
                 Drawer.UpdateMessage("Item equipped!");
             else
-                Drawer.UpdateMessage("This item is not equipable.");
+                Drawer.UpdateMessage("This item is not Equippable.");
         }
         catch (FormatException)
         {

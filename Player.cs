@@ -56,8 +56,8 @@ public class Player
     public bool RemoveFromInventory(IItem item)
         => Items.Remove(item);
 
-    public bool IsEquipableItemInInventory()
-        => Items.Any(x => x.IsEquipable());
+    public bool IsEquippableItemInInventory()
+        => Items.Any(x => x.IsEquippable());
 
     public bool TryUnequip(char hand = 'b')
     {
@@ -95,7 +95,7 @@ public class Player
     public bool TryEquip(int index, GameController game)
     {
         var item = Items[index];
-        if (!item.IsEquipable())
+        if (!item.IsEquippable())
             return false;
         if (item.IsTwoHanded())
         {
