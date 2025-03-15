@@ -1,12 +1,20 @@
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.MapBuilder;
 
 namespace ProjektowanieObiektowe;
 
 public class GameController
 {
-    private readonly Room _room = new();
-    private readonly Player _player = new();
-    private readonly Drawer _drawer = Drawer.GetInstance();
+    private readonly Room _room;
+    private readonly Player _player;
+    private readonly Drawer _drawer;
+
+    public GameController()
+    {
+        _drawer = Drawer.GetInstance();
+        _player = new();
+        _room = default; // TODO: użyć Buildera
+    }
     
     public void Run()
     {

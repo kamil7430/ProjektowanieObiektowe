@@ -3,13 +3,13 @@ using ProjektowanieObiektowe.Enemies;
 
 namespace ProjektowanieObiektowe;
 
-public struct Tile
+public class Tile
 {
     private IEnemy? _enemy;
     private List<IItem>? _items;
     public bool IsWall { get; private set; }
 
-    public Tile(bool isWall = true, IEnemy? enemy = null, IEnumerable<IItem>? items = null)
+    public Tile(bool isWall, IEnemy? enemy = null, IEnumerable<IItem>? items = null)
     {
         IsWall = isWall;
         _enemy = enemy;

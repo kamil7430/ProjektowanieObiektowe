@@ -1,4 +1,6 @@
 using System.Text;
+using ProjektowanieObiektowe.MapBuilder;
+using ProjektowanieObiektowe.MapBuilder.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe;
 
@@ -87,8 +89,5 @@ public sealed class Drawer
     }
 
     private void PrintKeyLegend()
-    {
-        Console.WriteLine("WASD - move, E - pick up item, Q - drop item");
-        Console.WriteLine("H - equip item, J - unequip item, ` - quit game");
-    }
+        => Console.WriteLine(new Director(new ManualBuilder()).Construct());
 }

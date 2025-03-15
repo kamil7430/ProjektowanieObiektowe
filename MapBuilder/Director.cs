@@ -1,0 +1,19 @@
+namespace ProjektowanieObiektowe.MapBuilder;
+
+public class Director
+{
+    private IBuilder _builder;
+
+    public Director(IBuilder builder)
+    {
+        _builder = builder;
+    }
+
+    public object Construct()
+    {
+        _builder.BuildFilledDungeon();
+        _builder.AddPaths();
+        _builder.AddModifiedWeapons();
+        return _builder.GetResult();
+    }
+}

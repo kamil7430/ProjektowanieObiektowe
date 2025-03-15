@@ -12,10 +12,9 @@ public class Room
     private Tile[,] _tiles;
     private (int x, int y) _playerPosition = (0, 0);
 
-    public Room()
+    public Room(Tile[,] tiles)
     {
-        _tiles = new Tile[WIDTH, HEIGHT];
-        _tiles[2,2].AddItemToTile(new HeavyWeaponDecorator(new SharpWeaponDecorator(new Axe(), 15)));
+        _tiles = tiles;
     }
     
     public IEnumerable<string> GetMapRows()
