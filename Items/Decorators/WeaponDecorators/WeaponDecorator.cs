@@ -2,6 +2,8 @@
 
 public abstract class WeaponDecorator(IWeapon weapon) : IWeapon
 {
+    protected const int MAX_RANDOM_ATTRIBUTE_EXCL = 21;
+    
     protected IWeapon _weapon = weapon;
 
     public virtual int Attack() => _weapon.Attack();

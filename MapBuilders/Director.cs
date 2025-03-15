@@ -12,9 +12,10 @@ public class Director
     public object Construct()
     {
         _builder.BuildFilledDungeon();
-        _builder.AddChambers();
         _builder.AddPaths();
         _builder.AddMainChamber();
+        _builder.AddItems();
+        _builder.AddModifiedWeapons();
         return _builder.GetResult();
     }
 }

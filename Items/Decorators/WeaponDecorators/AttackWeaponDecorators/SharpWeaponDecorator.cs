@@ -3,6 +3,11 @@
 public class SharpWeaponDecorator : WeaponDecorator
 {
     private int _attack;
+
+    public SharpWeaponDecorator(IWeapon weapon) : base(weapon)
+    {
+        _attack = Random.Shared.Next(MAX_RANDOM_ATTRIBUTE_EXCL);
+    }
     
     public SharpWeaponDecorator(IWeapon weapon, int attack) : base(weapon)
     {

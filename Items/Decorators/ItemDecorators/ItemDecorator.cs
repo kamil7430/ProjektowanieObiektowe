@@ -2,6 +2,8 @@
 
 public abstract class ItemDecorator(IItem item) : IItem
 {
+    protected const int MAX_RANDOM_ATTRIBUTE_EXCL = 21;
+    
     protected IItem _item = item;
 
     public virtual PlayerStats GetEffects() => _item.GetEffects();

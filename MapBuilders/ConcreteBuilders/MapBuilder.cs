@@ -1,3 +1,7 @@
+using System.Reflection;
+using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
+
 namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 public class MapBuilder : IBuilder
@@ -10,6 +14,10 @@ public class MapBuilder : IBuilder
     private const int MAX_CHAMBER_SIZE_EXCL = 7;
     private const int MIN_MAIN_CHAMBER_SIZE_INCL = 6;
     private const int MAX_MAIN_CHAMBER_SIZE_EXCL = 11;
+    private const int CHANCE_ITEM_ONE_TO = 4;
+    private const int CHANCE_WEAPON_ONE_TO = 8;
+    private const int CHANCE_MODIFIED_WEAPON_ONE_TO = 16;
+    private const int MAX_MODIFIERS = 3;
     private readonly Tile[,] _tiles = new Tile[ROOM_WIDTH, ROOM_HEIGHT];
     private readonly Random _random = new();
     
@@ -89,20 +97,50 @@ public class MapBuilder : IBuilder
                 _tiles[x + i, y + j].IsWall = false;
     }
 
-    public void AddItems()
+    private IEnumerable<Type> FindAllDerivedTypes(Type baseType)
     {
-        throw new NotImplementedException();
+        var assembly = Assembly.GetAssembly(baseType);
+        return assembly?.GetTypes().Where(t => t != baseType && baseType.IsAssignableFrom(t)) ?? [];
     }
+    
+    private void AddItemDerivedOf(IEnumerable<Type> typesToAnalyze, IEnumerable<Type>? decoratorsToAnalyze, int chance)
+    {
+        List<Type> itemTypes = new();
+        foreach (var type in typesToAnalyze)
+            itemTypes.AddRange(FindAllDerivedTypes(type));
+        List<Type>? decoratorTypes = null;
+        if (decoratorsToAnalyze != null)
+        {
+            decoratorTypes = new();
+            foreach (var type in decoratorsToAnalyze)
+                decoratorTypes.AddRange(FindAllDerivedTypes(type));
+        }
+        int x = 0, y = 0;
+        for (int i = 0; i < ROOM_WIDTH; i++)
+            for (int j = 0; j < ROOM_HEIGHT; j++)
+                if (!_tiles[i, j].IsWall && _random.Next(chance) == 0)
+                {
+                    var randomType = itemTypes[_random.Next(itemTypes.Count)];
+                    var item = Activator.CreateInstance(randomType);
+                    if (decoratorTypes != null)
+                        for (int k = _random.Next(MAX_MODIFIERS); k >= 0; k--)
+                        {
+                            var randomDecorator = decoratorTypes[_random.Next(decoratorTypes.Count)];
+                            item = Activator.CreateInstance(randomDecorator, [item]);
+                        }
+                    _tiles[i, j].AddItemToTile((IItem)item);
+                }
+    }
+
+    public void AddItems()
+        => AddItemDerivedOf([typeof(Junk), typeof(Money)], null, CHANCE_ITEM_ONE_TO);
 
     public void AddWeapons()
-    {
-        throw new NotImplementedException();
-    }
+        => AddItemDerivedOf([typeof(Weapon)], null, CHANCE_WEAPON_ONE_TO);
 
     public void AddModifiedWeapons()
-    {
-        throw new NotImplementedException();
-    }
+        => AddItemDerivedOf([typeof(Weapon)], [typeof(WeaponDecorator)], 
+            CHANCE_MODIFIED_WEAPON_ONE_TO);
 
     public void AddElixirs()
     {

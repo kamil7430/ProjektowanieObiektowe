@@ -1,10 +1,15 @@
 namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators.StatsItemDecorators;
 
-public class OfKnowledgeDecorator : ItemDecorator
+public class OfKnowledgeItemDecorator : ItemDecorator
 {
     private int _wisdom;
 
-    public OfKnowledgeDecorator(IItem item, int wisdom) : base(item)
+    public OfKnowledgeItemDecorator(IItem item) : base(item)
+    {
+        _wisdom = Random.Shared.Next(MAX_RANDOM_ATTRIBUTE_EXCL);
+    }
+    
+    public OfKnowledgeItemDecorator(IItem item, int wisdom) : base(item)
     {
         _wisdom = wisdom;
     }

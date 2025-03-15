@@ -1,10 +1,15 @@
 ﻿namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators.StatsItemDecorators;
 
-public class LuckyDecorator : ItemDecorator
+public class LuckyItemDecorator : ItemDecorator
 {
     private int _luck;
 
-    public LuckyDecorator(IItem item, int luck) : base(item)
+    public LuckyItemDecorator(IItem item) : base(item)
+    {
+        _luck = Random.Shared.Next(MAX_RANDOM_ATTRIBUTE_EXCL);
+    }
+    
+    public LuckyItemDecorator(IItem item, int luck) : base(item)
     {
         _luck = luck;
     }
