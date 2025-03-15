@@ -10,6 +10,7 @@ public sealed class Drawer
     private const int SECOND_COLUMN = Room.WIDTH + 2;
     private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 2;
     private readonly StringBuilder _builder = new();
+    private readonly string _keyLegend = (string)(new Director(new ManualBuilder()).Construct());
     private static Drawer? _instance;
 
     private Drawer() { }
@@ -28,7 +29,7 @@ public sealed class Drawer
     public void Draw(Room room, Player player)
     {
         Console.Clear();
-        PrintKeyLegend();
+        Console.WriteLine(_keyLegend);
         foreach (var row in room.GetMapRows())
             Console.WriteLine(row);
         Console.SetCursorPosition(SECOND_COLUMN, BELOW_KEY_LEGEND);
@@ -87,7 +88,4 @@ public sealed class Drawer
         }
         yield break;
     }
-
-    private void PrintKeyLegend()
-        => Console.WriteLine(new Director(new ManualBuilder()).Construct());
 }
