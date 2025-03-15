@@ -1,14 +1,14 @@
 using System.Text;
-using ProjektowanieObiektowe.MapBuilder;
-using ProjektowanieObiektowe.MapBuilder.ConcreteBuilders;
+using ProjektowanieObiektowe.MapBuilders;
+using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe;
 
 public sealed class Drawer
 {
-    private const int BELOW_KEY_LEGEND = 2;
+    private const int BELOW_KEY_LEGEND = 3;
     private const int SECOND_COLUMN = Room.WIDTH + 2;
-    private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 2;
+    private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 1;
     private readonly StringBuilder _builder = new();
     private readonly string _keyLegend = (string)(new Director(new ManualBuilder()).Construct());
     private static Drawer? _instance;
@@ -30,6 +30,7 @@ public sealed class Drawer
     {
         Console.Clear();
         Console.WriteLine(_keyLegend);
+        Console.SetCursorPosition(0, BELOW_KEY_LEGEND);
         foreach (var row in room.GetMapRows())
             Console.WriteLine(row);
         Console.SetCursorPosition(SECOND_COLUMN, BELOW_KEY_LEGEND);

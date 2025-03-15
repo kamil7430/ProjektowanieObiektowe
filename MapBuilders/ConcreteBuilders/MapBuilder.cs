@@ -1,0 +1,133 @@
+namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
+
+public class MapBuilder : IBuilder
+{
+    private const int ROOM_WIDTH = Room.WIDTH;
+    private const int ROOM_HEIGHT = Room.HEIGHT;
+    private const int MIN_CHAMBERS_INCL = 3;
+    private const int MAX_CHAMBERS_EXCL = 7;
+    private const int MIN_CHAMBER_SIZE_INCL = 2;
+    private const int MAX_CHAMBER_SIZE_EXCL = 7;
+    private const int MIN_MAIN_CHAMBER_SIZE_INCL = 6;
+    private const int MAX_MAIN_CHAMBER_SIZE_EXCL = 11;
+    private readonly Tile[,] _tiles = new Tile[ROOM_WIDTH, ROOM_HEIGHT];
+    private readonly Random _random = new();
+    
+    public void BuildEmptyDungeon()
+    {
+        for (int i = 0; i < ROOM_WIDTH; i++)
+            for (int j = 0; j < ROOM_HEIGHT; j++)
+                _tiles[i, j] = new(false);
+    }
+
+    public void BuildFilledDungeon()
+    {
+        for (int i = 0; i < ROOM_WIDTH; i++)
+            for (int j = 0; j < ROOM_HEIGHT; j++)
+                _tiles[i, j] = new(true);
+    }
+
+    private IEnumerable<(int x, int y)> AddPaths_GetUnvisitedNeighbors((int x, int y) p)
+    {
+        foreach (var (dx, dy) in new[] { (0, -2), (0, 2), (-2, 0), (2, 0) })
+        {
+            int nx = p.x + dx;
+            int ny = p.y + dy;
+            if (nx > 0 && nx < ROOM_WIDTH && ny > 0 && ny < ROOM_HEIGHT && _tiles[nx, ny].IsWall)
+                yield return (nx, ny);
+        }
+    }
+    
+    public void AddPaths()
+    {
+        Stack<(int x, int y)> stack = new();
+        stack.Push((1, 1));
+        while (stack.Count > 0)
+        {
+            var p = stack.Pop();
+            var neighbors = AddPaths_GetUnvisitedNeighbors(p).ToList();
+            if (neighbors.Count > 0)
+            {
+                stack.Push(p);
+                var neigh = neighbors[_random.Next(neighbors.Count)];
+                _tiles[(p.x + neigh.x) / 2, (p.y + neigh.y) / 2].IsWall = false;
+                _tiles[neigh.x, neigh.y].IsWall = false;
+                stack.Push(neigh);
+            }
+        }
+    }
+
+    public void AddChambers()
+    {
+        int chambers = _random.Next(MIN_CHAMBERS_INCL, MAX_CHAMBERS_EXCL);
+        for (int i = 0; i < chambers; i++)
+        {
+            int x = _random.Next(ROOM_WIDTH),
+                y = _random.Next(ROOM_HEIGHT),
+                size_x = _random.Next(MIN_CHAMBER_SIZE_INCL, MAX_CHAMBER_SIZE_EXCL),
+                size_y = _random.Next(MIN_CHAMBER_SIZE_INCL, MAX_CHAMBER_SIZE_EXCL);
+            for (int j = 0; j < size_x; j++)
+            {
+                if (x + j >= ROOM_WIDTH) break;
+                for (int k = 0; k < size_y; k++)
+                {
+                    if (y + k >= ROOM_HEIGHT) break;
+                    _tiles[x + j, y + k].IsWall = false;
+                }
+            }
+        }
+    }
+
+    public void AddMainChamber()
+    {
+        int size_x = _random.Next(MIN_MAIN_CHAMBER_SIZE_INCL, MAX_MAIN_CHAMBER_SIZE_EXCL),
+            size_y = _random.Next(MIN_MAIN_CHAMBER_SIZE_INCL, MAX_MAIN_CHAMBER_SIZE_EXCL),
+            x = (ROOM_WIDTH - size_x) / 2,
+            y = (ROOM_HEIGHT - size_y) / 2;
+        for (int i = 0; i < size_x; i++)
+            for (int j = 0; j < size_y; j++)
+                _tiles[x + i, y + j].IsWall = false;
+    }
+
+    public void AddItems()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddWeapons()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddModifiedWeapons()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddElixirs()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddEnemies()
+    {
+        throw new NotImplementedException();
+    }
+
+    public object GetResult()
+    {
+        int x = 0, y = 0;
+        while (_tiles[x, y].IsWall)
+        {
+            x++;
+            if (x == ROOM_WIDTH)
+            {
+                x = 0;
+                y++;
+                if (y == ROOM_HEIGHT)
+                    throw new PlayerInWallException();
+            }
+        }
+        return new Room(_tiles, x, y);
+    }
+}

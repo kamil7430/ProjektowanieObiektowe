@@ -7,14 +7,16 @@ namespace ProjektowanieObiektowe;
 
 public class Room
 {
-    public const int WIDTH = 40;
-    public const int HEIGHT = 20;
+    public const int WIDTH = 41;
+    public const int HEIGHT = 21;
     private Tile[,] _tiles;
-    private (int x, int y) _playerPosition = (0, 0);
+    private (int x, int y) _playerPosition;
 
-    public Room(Tile[,] tiles)
+    public Room(Tile[,] tiles, int x, int y)
     {
         _tiles = tiles;
+        _playerPosition.x = x;
+        _playerPosition.y = y;
     }
     
     public IEnumerable<string> GetMapRows()

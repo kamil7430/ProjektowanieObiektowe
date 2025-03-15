@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace ProjektowanieObiektowe.MapBuilder.ConcreteBuilders;
+namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 public class ManualBuilder : IBuilder
 {

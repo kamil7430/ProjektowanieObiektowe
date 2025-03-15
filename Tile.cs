@@ -7,7 +7,7 @@ public class Tile
 {
     private IEnemy? _enemy;
     private List<IItem>? _items;
-    public bool IsWall { get; private set; }
+    public bool IsWall { get; set; }
 
     public Tile(bool isWall, IEnemy? enemy = null, IEnumerable<IItem>? items = null)
     {

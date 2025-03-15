@@ -1,5 +1,6 @@
 using ProjektowanieObiektowe.Items;
-using ProjektowanieObiektowe.MapBuilder;
+using ProjektowanieObiektowe.MapBuilders;
+using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe;
 
@@ -13,7 +14,7 @@ public class GameController
     {
         _drawer = Drawer.GetInstance();
         _player = new();
-        _room = default; // TODO: użyć Buildera
+        _room = (Room)(new Director(new MapBuilder()).Construct());
     }
     
     public void Run()

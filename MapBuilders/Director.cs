@@ -1,4 +1,4 @@
-namespace ProjektowanieObiektowe.MapBuilder;
+namespace ProjektowanieObiektowe.MapBuilders;
 
 public class Director
 {
@@ -12,8 +12,9 @@ public class Director
     public object Construct()
     {
         _builder.BuildFilledDungeon();
+        _builder.AddChambers();
         _builder.AddPaths();
-        _builder.AddModifiedWeapons();
+        _builder.AddMainChamber();
         return _builder.GetResult();
     }
 }

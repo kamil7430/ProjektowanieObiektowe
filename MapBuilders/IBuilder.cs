@@ -1,4 +1,4 @@
-namespace ProjektowanieObiektowe.MapBuilder;
+namespace ProjektowanieObiektowe.MapBuilders;
 
 public interface IBuilder
 {
