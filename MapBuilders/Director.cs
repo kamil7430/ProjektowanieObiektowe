@@ -16,6 +16,7 @@ public class Director
         _builder.AddMainChamber();
         _builder.AddItems();
         _builder.AddModifiedWeapons();
+        _builder.AddElixirs();
         return _builder.GetResult();
     }
 }

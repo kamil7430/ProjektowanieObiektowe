@@ -1,5 +1,6 @@
 using System.Reflection;
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.Items.Decorators.ItemDecorators;
 using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
 
 namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
@@ -17,6 +18,7 @@ public class MapBuilder : IBuilder
     private const int CHANCE_ITEM_ONE_TO = 4;
     private const int CHANCE_WEAPON_ONE_TO = 8;
     private const int CHANCE_MODIFIED_WEAPON_ONE_TO = 16;
+    private const int CHANCE_ELIXIR_ONE_TO = 8;
     private const int MAX_MODIFIERS = 3;
     private readonly Tile[,] _tiles = new Tile[ROOM_WIDTH, ROOM_HEIGHT];
     private readonly Random _random = new();
@@ -143,9 +145,8 @@ public class MapBuilder : IBuilder
             CHANCE_MODIFIED_WEAPON_ONE_TO);
 
     public void AddElixirs()
-    {
-        throw new NotImplementedException();
-    }
+        => AddItemDerivedOf([typeof(Elixir)], [typeof(ItemDecorator)],
+            CHANCE_ELIXIR_ONE_TO);
 
     public void AddEnemies()
     {
