@@ -1,6 +1,6 @@
-namespace ProjektowanieObiektowe.Items.Decorators.StatsDecorators;
+namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators.StatsItemDecorators;
 
-public class QuickfingersDecorator : Decorator
+public class QuickfingersDecorator : ItemDecorator
 {
     private int _agility;
 

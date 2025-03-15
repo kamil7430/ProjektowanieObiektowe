@@ -1,6 +1,6 @@
 namespace ProjektowanieObiektowe.Items;
 
-public abstract class Weapon : IItem
+public abstract class Weapon : IWeapon
 {
     public virtual char GetMapChar() => 'W';
     public virtual bool IsEquippable() => true;

@@ -10,7 +10,6 @@ public abstract class Junk : IItem
     {
         throw new NotImplementedException();
     }
-    public virtual int Attack() => 0;
     public abstract float GetWeight();
     public virtual PlayerStats GetEffects() => default;
 }

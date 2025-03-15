@@ -1,0 +1,24 @@
+﻿namespace ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
+
+public abstract class WeaponDecorator(IWeapon weapon) : IWeapon
+{
+    protected IWeapon _weapon = weapon;
+
+    public virtual int Attack() => _weapon.Attack();
+    
+    public virtual PlayerStats GetEffects() => _weapon.GetEffects();
+
+    public virtual (int coins, int gold) GetMoneyValue() => _weapon.GetMoneyValue();
+
+    public virtual float GetWeight() => _weapon.GetWeight();
+
+    public virtual bool IsEquippable() => _weapon.IsEquippable();
+
+    public virtual bool IsMoney() => _weapon.IsMoney();
+
+    public virtual bool IsTwoHanded() => _weapon.IsTwoHanded();
+
+    public virtual char GetMapChar() => _weapon.GetMapChar();
+
+    public override string ToString() => _weapon.ToString();
+}

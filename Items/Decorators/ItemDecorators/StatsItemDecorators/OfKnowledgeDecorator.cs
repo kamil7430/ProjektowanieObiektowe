@@ -1,6 +1,6 @@
-namespace ProjektowanieObiektowe.Items.Decorators.StatsDecorators;
+namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators.StatsItemDecorators;
 
-public class OfKnowledgeDecorator : Decorator
+public class OfKnowledgeDecorator : ItemDecorator
 {
     private int _wisdom;
 

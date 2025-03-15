@@ -32,13 +32,13 @@ public class Player
         else
         {
             if (LeftHand.IsTwoHanded())
-                return LeftHand.Attack();
-            damage += LeftHand.Attack();
+                return ((IWeapon)LeftHand).Attack();
+            damage += ((IWeapon)LeftHand).Attack();
         }
         if (RightHand == null)
             damage += 1;
         else
-            damage += RightHand.Attack();
+            damage += ((IWeapon)RightHand).Attack();
         return damage;
     }
     

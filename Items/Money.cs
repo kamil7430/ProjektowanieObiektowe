@@ -2,11 +2,6 @@
 
 public abstract class Money : IItem
 {
-    public virtual int Attack()
-    {
-        throw new NotImplementedException();
-    }
-
     public virtual PlayerStats GetEffects() => default;
 
     public abstract (int coins, int gold) GetMoneyValue();

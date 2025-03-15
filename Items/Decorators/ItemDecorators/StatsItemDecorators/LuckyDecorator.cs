@@ -1,6 +1,6 @@
-﻿namespace ProjektowanieObiektowe.Items.Decorators.StatsDecorators;
+﻿namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators.StatsItemDecorators;
 
-public class LuckyDecorator : Decorator
+public class LuckyDecorator : ItemDecorator
 {
     private int _luck;
 

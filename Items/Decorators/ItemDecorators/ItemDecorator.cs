@@ -1,10 +1,8 @@
-﻿namespace ProjektowanieObiektowe.Items.Decorators;
+﻿namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators;
 
-public abstract class Decorator(IItem item) : IItem
+public abstract class ItemDecorator(IItem item) : IItem
 {
     protected IItem _item = item;
-
-    public virtual int Attack() => _item.Attack();
 
     public virtual PlayerStats GetEffects() => _item.GetEffects();
 
