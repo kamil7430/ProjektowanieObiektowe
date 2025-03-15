@@ -32,7 +32,7 @@ public class Player
         else
         {
             if (LeftHand.IsTwoHanded())
-                return ((IWeapon)LeftHand).Attack();
+                return ((IWeapon)LeftHand).Attack(); // TODO: Zmienić gdy będziemy implementować atak
             damage += ((IWeapon)LeftHand).Attack();
         }
         if (RightHand == null)

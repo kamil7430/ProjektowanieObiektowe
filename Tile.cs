@@ -22,8 +22,13 @@ public struct Tile
 
     public void RemoveItemFromTile(IItem item) => _items?.Remove(item);
 
-    public void AddItemToTile(IItem item) => _items?.Add(item);
-    
+    public void AddItemToTile(IItem item)
+    {
+        if (_items == null)
+            _items = [];
+        _items.Add(item);
+    }
+
     public char GetMapChar()
     {
         if (IsWall)

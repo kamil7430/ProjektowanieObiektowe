@@ -1,4 +1,7 @@
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
+using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators.AttackWeaponDecorators;
+using ProjektowanieObiektowe.Items.Weapons;
 
 namespace ProjektowanieObiektowe;
 
@@ -12,6 +15,7 @@ public class Room
     public Room()
     {
         _tiles = new Tile[WIDTH, HEIGHT];
+        _tiles[2,2].AddItemToTile(new HeavyWeaponDecorator(new SharpWeaponDecorator(new Axe(), 15)));
     }
     
     public IEnumerable<string> GetMapRows()
