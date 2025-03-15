@@ -2,16 +2,26 @@ using System.Text;
 
 namespace ProjektowanieObiektowe;
 
-public static class Drawer
+public sealed class Drawer
 {
     private const int BELOW_KEY_LEGEND = 2;
     private const int SECOND_COLUMN = 42;
     private const int BELOW_MAP = BELOW_KEY_LEGEND + 21;
     private static readonly StringBuilder _builder = new();
+    private static Drawer? _instance;
 
-    public static void UpdateMessage(string message) => _builder.Append(message + '\n');
+    private Drawer() { }
+
+    public static Drawer GetInstance()
+    {
+        if (_instance == null)
+            _instance = new();
+        return _instance;
+    }
     
-    public static void Draw(Room room, Player player)
+    public void UpdateMessage(string message) => _builder.Append(message + '\n');
+    
+    public void Draw(Room room, Player player)
     {
         Console.Clear();
         PrintKeyLegend();
@@ -28,7 +38,7 @@ public static class Drawer
         _builder.Clear();
     }
 
-    private static IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
+    private IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
     {
         yield return "### Player stats ###";
         yield return "Strength: " + player.Stats.Strength;
@@ -74,7 +84,7 @@ public static class Drawer
         yield break;
     }
 
-    private static void PrintKeyLegend()
+    private void PrintKeyLegend()
     {
         Console.WriteLine("WASD - move, E - pick up item, Q - drop item");
         Console.WriteLine("H - equip item, J - unequip item, ` - quit game");

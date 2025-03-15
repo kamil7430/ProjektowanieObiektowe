@@ -6,19 +6,20 @@ public class GameController
 {
     private readonly Room _room = new();
     private readonly Player _player = new();
+    private readonly Drawer _drawer = Drawer.GetInstance();
 
     public void Run()
     {
         char key;
         do
         {
-            Drawer.Draw(_room, _player);
+            _drawer.Draw(_room, _player);
             key = Console.ReadKey(true).KeyChar;
             switch (key)
             {
                 case 'w': case 'a': case 's': case 'd':
                     if(!_room.PlayerMove(key))
-                        Drawer.UpdateMessage("You can't make that move!");
+                        _drawer.UpdateMessage("You can't make that move!");
                     break;
                 case 'e':
                     PickUpItem();
@@ -40,28 +41,28 @@ public class GameController
     {
         if (!_room.IsPlayerNearItems())
         {
-            Drawer.UpdateMessage("There is nothing to pick up!");
+            _drawer.UpdateMessage("There is nothing to pick up!");
             return;
         }
-        Drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to pick up.");
-        Drawer.Draw(_room, _player);
+        _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to pick up.");
+        _drawer.Draw(_room, _player);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
             var items = _room.GetItemsNearPlayer().ToList();
             if (items.Count <= choice)
             {
-                Drawer.UpdateMessage($"There is no item at index {choice}!");
+                _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return;
             }
             var item = items[choice];
             _room.RemoveItemFromFloor(item);
             _player.AddToInventory(item);
-            Drawer.UpdateMessage($"Picked up {item.ToString()}");
+            _drawer.UpdateMessage($"Picked up {item.ToString()}");
         }
         catch (FormatException)
         {
-            Drawer.UpdateMessage("This is not a valid digit.");
+            _drawer.UpdateMessage("This is not a valid digit.");
         }
     }
 
@@ -69,27 +70,27 @@ public class GameController
     {
         if (_player.Items.Count == 0)
         {
-            Drawer.UpdateMessage("There is nothing to drop!");
+            _drawer.UpdateMessage("There is nothing to drop!");
             return;
         }
-        Drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drop.");
-        Drawer.Draw(_room, _player);
+        _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drop.");
+        _drawer.Draw(_room, _player);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
             if(_player.Items.Count <= choice)
             {
-                Drawer.UpdateMessage($"There is no item at index {choice}!");
+                _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return;
             }
             var item = _player.Items[choice];
             _player.RemoveFromInventory(item);
             _room.PutItemOnFloor(item);
-            Drawer.UpdateMessage($"Dropped item {item.ToString()}");
+            _drawer.UpdateMessage($"Dropped item {item.ToString()}");
         }
         catch (FormatException)
         {
-            Drawer.UpdateMessage("This is not a valid digit.");
+            _drawer.UpdateMessage("This is not a valid digit.");
         }
     }
 
@@ -97,34 +98,34 @@ public class GameController
     {
         if (!_player.IsEquippableItemInInventory())
         {
-            Drawer.UpdateMessage("There is nothing to equip!");
+            _drawer.UpdateMessage("There is nothing to equip!");
             return;
         }
-        Drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
-        Drawer.Draw(_room, _player);
+        _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
+        _drawer.Draw(_room, _player);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
             if (_player.Items.Count <= choice)
             {
-                Drawer.UpdateMessage($"There is no item at index {choice}!");
+                _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return;
             }
             if (_player.TryEquip(choice, this))
-                Drawer.UpdateMessage("Item equipped!");
+                _drawer.UpdateMessage("Item equipped!");
             else
-                Drawer.UpdateMessage("This item is not Equippable.");
+                _drawer.UpdateMessage("This item is not Equippable.");
         }
         catch (FormatException)
         {
-            Drawer.UpdateMessage("This is not a valid input.");
+            _drawer.UpdateMessage("This is not a valid input.");
         }
     }
 
     public char ReadKey(string message)
     {
-        Drawer.UpdateMessage(message);
-        Drawer.Draw(_room, _player);
+        _drawer.UpdateMessage(message);
+        _drawer.Draw(_room, _player);
         return Console.ReadKey(true).KeyChar;
     }
 
@@ -132,18 +133,18 @@ public class GameController
     {
         if (_player.LeftHand == null && _player.RightHand == null)
         {
-            Drawer.UpdateMessage("There is nothing to unequip!");
+            _drawer.UpdateMessage("There is nothing to unequip!");
             return;
         }
         if (_player.TryUnequip())
         {
-            Drawer.UpdateMessage("Two-handed item unequipped!");
+            _drawer.UpdateMessage("Two-handed item unequipped!");
             return;
         }
         char key = ReadKey($"Choose which hand you want to\nunequip: l - left or r - right.");
         if (_player.TryUnequip(key))
-            Drawer.UpdateMessage("Item unequipped!");
+            _drawer.UpdateMessage("Item unequipped!");
         else
-            Drawer.UpdateMessage("There was nothing to unequip.");
+            _drawer.UpdateMessage("There was nothing to unequip.");
     }
 }
