@@ -1,8 +1,7 @@
 namespace ProjektowanieObiektowe.Items;
 
-public interface IItem
+public interface IItem : IMapEntity
 {
-    public char GetMapChar();
     public bool IsEquippable();
     public bool IsTwoHanded();
     public bool IsMoney();

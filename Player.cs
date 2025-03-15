@@ -23,7 +23,7 @@ public class Player
     public IItem? RightHand { get; private set; } = null;
     public int Gold { get; private set; } = 0;
     public int Coins { get; private set; } = 0;
-
+    
     public int GetDamage()
     {
         int damage = 0;

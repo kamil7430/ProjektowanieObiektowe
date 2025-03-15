@@ -5,9 +5,9 @@ namespace ProjektowanieObiektowe;
 public sealed class Drawer
 {
     private const int BELOW_KEY_LEGEND = 2;
-    private const int SECOND_COLUMN = 42;
-    private const int BELOW_MAP = BELOW_KEY_LEGEND + 21;
-    private static readonly StringBuilder _builder = new();
+    private const int SECOND_COLUMN = Room.WIDTH + 2;
+    private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 2;
+    private readonly StringBuilder _builder = new();
     private static Drawer? _instance;
 
     private Drawer() { }
@@ -15,7 +15,9 @@ public sealed class Drawer
     public static Drawer GetInstance()
     {
         if (_instance == null)
+        {
             _instance = new();
+        }
         return _instance;
     }
     

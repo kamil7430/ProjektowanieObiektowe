@@ -7,7 +7,7 @@ public class GameController
     private readonly Room _room = new();
     private readonly Player _player = new();
     private readonly Drawer _drawer = Drawer.GetInstance();
-
+    
     public void Run()
     {
         char key;
