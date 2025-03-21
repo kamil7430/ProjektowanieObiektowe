@@ -43,7 +43,7 @@ public class MapBuilder : IBuilder
         {
             int nx = p.x + dx;
             int ny = p.y + dy;
-            if (nx > 0 && nx < ROOM_WIDTH && ny > 0 && ny < ROOM_HEIGHT && _tiles[nx, ny].IsWall)
+            if (nx > 0 && nx < ROOM_WIDTH && ny > 0 && ny < ROOM_HEIGHT && _tiles[nx, ny].IsNotPassable)
                 yield return (nx, ny);
         }
     }
@@ -120,7 +120,7 @@ public class MapBuilder : IBuilder
         int x = 0, y = 0;
         for (int i = 0; i < ROOM_WIDTH; i++)
             for (int j = 0; j < ROOM_HEIGHT; j++)
-                if (!_tiles[i, j].IsWall && _random.Next(chance) == 0)
+                if (!_tiles[i, j].IsNotPassable && _random.Next(chance) == 0)
                 {
                     var randomType = itemTypes[_random.Next(itemTypes.Count)];
                     var item = Activator.CreateInstance(randomType);
@@ -156,7 +156,7 @@ public class MapBuilder : IBuilder
     public object GetResult()
     {
         int x = 0, y = 0;
-        while (_tiles[x, y].IsWall)
+        while (_tiles[x, y].IsNotPassable)
         {
             x++;
             if (x == ROOM_WIDTH)

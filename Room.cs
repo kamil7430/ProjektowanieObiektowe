@@ -54,7 +54,7 @@ public class Room
         }
         if (newPos.x < 0 || newPos.x >= WIDTH || newPos.y < 0 || newPos.y >= HEIGHT)
             return false;
-        if (_tiles[newPos.x, newPos.y].IsWall)
+        if (_tiles[newPos.x, newPos.y].IsNotPassable)
             return false;
         _playerPosition = newPos;
         return true;

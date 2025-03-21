@@ -7,7 +7,8 @@ public class Tile
 {
     private IEnemy? _enemy;
     private List<IItem>? _items;
-    public bool IsWall { get; set; }
+    public bool IsWall { private get; set; }
+    public bool IsNotPassable { get => IsWall || _enemy != null; }
 
     public Tile(bool isWall, IEnemy? enemy = null, IEnumerable<IItem>? items = null)
     {
@@ -31,7 +32,7 @@ public class Tile
 
     public char GetMapChar()
     {
-        if (IsWall)
+        if (IsNotPassable)
             return '\u2588';
         if (_enemy != null)
             return _enemy.GetMapChar();
