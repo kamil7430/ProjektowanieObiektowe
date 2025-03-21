@@ -14,9 +14,8 @@ public class Director
         _builder.BuildFilledDungeon();
         _builder.AddPaths();
         _builder.AddMainChamber();
-        _builder.AddItems();
         _builder.AddModifiedWeapons();
-        _builder.AddElixirs();
+        _builder.AddEnemies();
         return _builder.GetResult();
     }
 }

@@ -5,15 +5,15 @@ namespace ProjektowanieObiektowe;
 
 public class Tile
 {
-    private IEnemy? _enemy;
+    public IEnemy? Enemy { get; set; }
     private List<IItem>? _items;
     public bool IsWall { private get; set; }
-    public bool IsNotPassable { get => IsWall || _enemy != null; }
+    public bool IsNotPassable => IsWall || Enemy != null;
 
     public Tile(bool isWall, IEnemy? enemy = null, IEnumerable<IItem>? items = null)
     {
         IsWall = isWall;
-        _enemy = enemy;
+        Enemy = enemy;
         _items = items?.ToList();
     }
 
@@ -32,10 +32,10 @@ public class Tile
 
     public char GetMapChar()
     {
-        if (IsNotPassable)
+        if (IsWall)
             return '\u2588';
-        if (_enemy != null)
-            return _enemy.GetMapChar();
+        if (Enemy != null)
+            return Enemy.GetMapChar();
         if (_items?.Count > 0)
             return _items.First().GetMapChar();
         return ' ';

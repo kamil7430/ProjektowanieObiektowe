@@ -1,6 +1,6 @@
 using System.Reflection;
+using ProjektowanieObiektowe.Enemies;
 using ProjektowanieObiektowe.Items;
-using ProjektowanieObiektowe.Items.Decorators.ItemDecorators;
 using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
 
 namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
@@ -20,6 +20,7 @@ public class MapBuilder : IBuilder
     private const int CHANCE_MODIFIED_WEAPON_ONE_TO = 16;
     private const int CHANCE_ELIXIR_ONE_TO = 8;
     private const int MAX_MODIFIERS = 3;
+    private const int CHANCE_ENEMY_ONE_TO = 16;
     private readonly Tile[,] _tiles = new Tile[ROOM_WIDTH, ROOM_HEIGHT];
     private readonly Random _random = new();
     
@@ -74,12 +75,12 @@ public class MapBuilder : IBuilder
         {
             int x = _random.Next(ROOM_WIDTH),
                 y = _random.Next(ROOM_HEIGHT),
-                size_x = _random.Next(MIN_CHAMBER_SIZE_INCL, MAX_CHAMBER_SIZE_EXCL),
-                size_y = _random.Next(MIN_CHAMBER_SIZE_INCL, MAX_CHAMBER_SIZE_EXCL);
-            for (int j = 0; j < size_x; j++)
+                sizeX = _random.Next(MIN_CHAMBER_SIZE_INCL, MAX_CHAMBER_SIZE_EXCL),
+                sizeY = _random.Next(MIN_CHAMBER_SIZE_INCL, MAX_CHAMBER_SIZE_EXCL);
+            for (int j = 0; j < sizeX; j++)
             {
                 if (x + j >= ROOM_WIDTH) break;
-                for (int k = 0; k < size_y; k++)
+                for (int k = 0; k < sizeY; k++)
                 {
                     if (y + k >= ROOM_HEIGHT) break;
                     _tiles[x + j, y + k].IsWall = false;
@@ -90,12 +91,12 @@ public class MapBuilder : IBuilder
 
     public void AddMainChamber()
     {
-        int size_x = _random.Next(MIN_MAIN_CHAMBER_SIZE_INCL, MAX_MAIN_CHAMBER_SIZE_EXCL),
-            size_y = _random.Next(MIN_MAIN_CHAMBER_SIZE_INCL, MAX_MAIN_CHAMBER_SIZE_EXCL),
-            x = (ROOM_WIDTH - size_x) / 2,
-            y = (ROOM_HEIGHT - size_y) / 2;
-        for (int i = 0; i < size_x; i++)
-            for (int j = 0; j < size_y; j++)
+        int sizeX = _random.Next(MIN_MAIN_CHAMBER_SIZE_INCL, MAX_MAIN_CHAMBER_SIZE_EXCL),
+            sizeY = _random.Next(MIN_MAIN_CHAMBER_SIZE_INCL, MAX_MAIN_CHAMBER_SIZE_EXCL),
+            x = (ROOM_WIDTH - sizeX) / 2,
+            y = (ROOM_HEIGHT - sizeY) / 2;
+        for (int i = 0; i < sizeX; i++)
+            for (int j = 0; j < sizeY; j++)
                 _tiles[x + i, y + j].IsWall = false;
     }
 
@@ -117,7 +118,6 @@ public class MapBuilder : IBuilder
             foreach (var type in decoratorsToAnalyze)
                 decoratorTypes.AddRange(FindAllDerivedTypes(type));
         }
-        int x = 0, y = 0;
         for (int i = 0; i < ROOM_WIDTH; i++)
             for (int j = 0; j < ROOM_HEIGHT; j++)
                 if (!_tiles[i, j].IsNotPassable && _random.Next(chance) == 0)
@@ -130,6 +130,8 @@ public class MapBuilder : IBuilder
                             var randomDecorator = decoratorTypes[_random.Next(decoratorTypes.Count)];
                             item = Activator.CreateInstance(randomDecorator, [item]);
                         }
+                    if (item == null)
+                        throw new NullReferenceException();
                     _tiles[i, j].AddItemToTile((IItem)item);
                 }
     }
@@ -145,12 +147,23 @@ public class MapBuilder : IBuilder
             CHANCE_MODIFIED_WEAPON_ONE_TO);
 
     public void AddElixirs()
-        => AddItemDerivedOf([typeof(Elixir)], [typeof(ItemDecorator)],
-            CHANCE_ELIXIR_ONE_TO);
+        => AddItemDerivedOf([typeof(Elixir)], null, CHANCE_ELIXIR_ONE_TO);
 
     public void AddEnemies()
     {
-        throw new NotImplementedException();
+        List<Type> enemiesTypes = new();
+        foreach(var type in new[] {typeof(Monster)})
+            enemiesTypes.AddRange(FindAllDerivedTypes(type));
+        for (int i = 0; i < ROOM_WIDTH; i++)
+            for (int j = 0; j < ROOM_HEIGHT; j++)
+                if (!_tiles[i, j].IsNotPassable && _random.Next(CHANCE_ENEMY_ONE_TO) == 0)
+                {
+                    var randomType = enemiesTypes[_random.Next(enemiesTypes.Count)];
+                    var enemy = Activator.CreateInstance(randomType);
+                    if (enemy == null)
+                        throw new NullReferenceException();
+                    _tiles[i, j].Enemy = (IEnemy)enemy;
+                }
     }
 
     public object GetResult()
@@ -164,7 +177,7 @@ public class MapBuilder : IBuilder
                 x = 0;
                 y++;
                 if (y == ROOM_HEIGHT)
-                    throw new PlayerInWallException();
+                    throw new PlayerNotPlaceableException();
             }
         }
         return new Room(_tiles, x, y);
