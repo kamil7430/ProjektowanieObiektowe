@@ -87,6 +87,18 @@ public sealed class Drawer
                 i++;
             }
         }
+        var nearEnemies = room.GetEnemiesNearPlayer().ToList();
+        if (nearEnemies.Count > 0)
+        {
+            yield return "";
+            yield return "### Near enemies ###";
+            int i = 0;
+            foreach (var enemy in nearEnemies)
+            {
+                yield return i + ". " + enemy.ToString();
+                i++;
+            }
+        }
         yield break;
     }
 }

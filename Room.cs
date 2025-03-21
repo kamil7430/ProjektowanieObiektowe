@@ -1,7 +1,5 @@
+using ProjektowanieObiektowe.Enemies;
 using ProjektowanieObiektowe.Items;
-using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
-using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators.AttackWeaponDecorators;
-using ProjektowanieObiektowe.Items.Weapons;
 
 namespace ProjektowanieObiektowe;
 
@@ -71,4 +69,16 @@ public class Room
 
     public void PutItemOnFloor(IItem item)
         => _tiles[_playerPosition.x, _playerPosition.y].AddItemToTile(item);
+    
+    public IEnumerable<IEnemy> GetEnemiesNearPlayer()
+    {
+        if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy != null)
+            yield return _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy!;
+        if (_playerPosition.x < WIDTH - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy != null)
+            yield return _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy!;
+        if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy != null)
+            yield return _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy!;
+        if (_playerPosition.x < HEIGHT && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
+            yield return _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!;
+    }
 }
