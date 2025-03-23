@@ -1,6 +1,6 @@
 namespace ProjektowanieObiektowe.MapBuilders;
 
-public interface IBuilder
+public interface IBuilder<T>
 {
     public void BuildEmptyDungeon();
     public void BuildFilledDungeon();
@@ -12,5 +12,5 @@ public interface IBuilder
     public void AddModifiedWeapons();
     public void AddElixirs();
     public void AddEnemies();
-    public object GetResult();
+    public T GetResult();
 }

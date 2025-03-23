@@ -2,7 +2,7 @@ using System.Text;
 
 namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
-public class ManualBuilder : IBuilder
+public class ManualBuilder : IBuilder<string>
 {
     private bool _movement = false;
     private bool _items = false;
@@ -30,7 +30,7 @@ public class ManualBuilder : IBuilder
 
     public void AddEnemies() => _enemies = true;
 
-    public object GetResult()
+    public string GetResult()
     {
         StringBuilder builder = new();
         if (_movement) builder.Append("WASD - move, ");

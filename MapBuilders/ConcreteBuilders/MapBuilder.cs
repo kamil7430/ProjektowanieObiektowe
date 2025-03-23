@@ -5,7 +5,7 @@ using ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
 
 namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
-public class MapBuilder : IBuilder
+public class MapBuilder : IBuilder<Room>
 {
     private const int ROOM_WIDTH = Room.WIDTH;
     private const int ROOM_HEIGHT = Room.HEIGHT;
@@ -166,7 +166,7 @@ public class MapBuilder : IBuilder
                 }
     }
 
-    public object GetResult()
+    public Room GetResult()
     {
         int x = 0, y = 0;
         while (_tiles[x, y].IsNotPassable)

@@ -1,15 +1,15 @@
 namespace ProjektowanieObiektowe.MapBuilders;
 
-public class Director
+public class Director<T>
 {
-    private IBuilder _builder;
+    private IBuilder<T> _builder;
 
-    public Director(IBuilder builder)
+    public Director(IBuilder<T> builder)
     {
         _builder = builder;
     }
 
-    public object Construct()
+    public T Construct()
     {
         _builder.BuildFilledDungeon();
         _builder.AddPaths();
