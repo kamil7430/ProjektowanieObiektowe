@@ -92,12 +92,8 @@ public sealed class Drawer
         {
             yield return "";
             yield return "### Near enemies ###";
-            int i = 0;
             foreach (var enemy in nearEnemies)
-            {
-                yield return i + ". " + enemy.ToString();
-                i++;
-            }
+                yield return enemy.relativePosition + ": " + enemy.enemy.ToString();
         }
         yield break;
     }

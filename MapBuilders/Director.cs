@@ -11,8 +11,7 @@ public class Director<T>
 
     public T Construct()
     {
-        _builder.BuildFilledDungeon();
-        _builder.AddPaths();
+        _builder.BuildEmptyDungeon();
         _builder.AddMainChamber();
         _builder.AddModifiedWeapons();
         _builder.AddEnemies();

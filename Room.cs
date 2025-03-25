@@ -70,15 +70,15 @@ public class Room
     public void PutItemOnFloor(IItem item)
         => _tiles[_playerPosition.x, _playerPosition.y].AddItemToTile(item);
     
-    public IEnumerable<IEnemy> GetEnemiesNearPlayer()
+    public IEnumerable<(char relativePosition, IEnemy enemy)> GetEnemiesNearPlayer()
     {
         if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy != null)
-            yield return _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy!;
+            yield return ('W', _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy!);
         if (_playerPosition.x < WIDTH - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy != null)
-            yield return _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy!;
+            yield return ('E', _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy!);
         if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy != null)
-            yield return _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy!;
-        if (_playerPosition.x < HEIGHT && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
-            yield return _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!;
+            yield return ('N', _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy!);
+        if (_playerPosition.y < HEIGHT && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
+            yield return ('S', _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!);
     }
 }
