@@ -17,10 +17,7 @@ public sealed class Drawer
 
     public static Drawer GetInstance()
     {
-        if (_instance == null)
-        {
-            _instance = new();
-        }
+        _instance ??= new();
         return _instance;
     }
     
