@@ -10,7 +10,7 @@ public sealed class Drawer
     private const int SECOND_COLUMN = Room.WIDTH + 2;
     private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 1;
     private readonly StringBuilder _builder = new();
-    private readonly string _keyLegend = new Director<string>(new ManualBuilder()).Construct();
+    private readonly string _keyLegend = Director.Construct(new ManualBuilder());
     private static Drawer? _instance;
 
     private Drawer() { }

@@ -14,7 +14,7 @@ public class GameController
     {
         _drawer = Drawer.GetInstance();
         _player = new();
-        _room = new Director<Room>(new MapBuilder()).Construct();
+        _room = Director.Construct(new MapBuilder());
     }
     
     public void Run()

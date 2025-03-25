@@ -1,20 +1,13 @@
 namespace ProjektowanieObiektowe.MapBuilders;
 
-public class Director<T>
+public static class Director
 {
-    private IBuilder<T> _builder;
-
-    public Director(IBuilder<T> builder)
+    public static T Construct<T>(IBuilder<T> builder)
     {
-        _builder = builder;
-    }
-
-    public T Construct()
-    {
-        _builder.BuildEmptyDungeon();
-        _builder.AddMainChamber();
-        _builder.AddModifiedWeapons();
-        _builder.AddEnemies();
-        return _builder.GetResult();
+        builder.BuildEmptyDungeon();
+        builder.AddMainChamber();
+        builder.AddModifiedWeapons();
+        builder.AddEnemies();
+        return builder.GetResult();
     }
 }
