@@ -78,7 +78,7 @@ public class Room
             yield return ('E', _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy!);
         if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy != null)
             yield return ('N', _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy!);
-        if (_playerPosition.y < HEIGHT && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
+        if (_playerPosition.y < HEIGHT - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
             yield return ('S', _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!);
     }
 }
