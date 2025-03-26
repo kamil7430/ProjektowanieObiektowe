@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 
 namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
@@ -33,12 +33,13 @@ public class ManualBuilder : IBuilder<string>
     public string GetResult()
     {
         StringBuilder builder = new();
-        if (_movement) builder.Append("WASD - move, ");
-        if (_items) builder.Append("E - pick up item, Q - drop item, H - equip item,\nJ - unequip item, ");
-        if (_weapons) builder.Append("? - attack, ");
-        if (_elixirs) builder.Append("? - drink elixir, ");
-        if (_enemies) builder.Append("? - examine enemy, ");
-        builder.Append("` - quit game");
+        builder.Append("### Welcome to Dungeons! ###\n");
+        if (_movement) builder.Append("You can move with WASD keys!\n");
+        if (_items) builder.Append("In the dungeon there are some items you can pick up (E),\ndrop (Q), equip (H) and unequip (J).\n");
+        if (_weapons) builder.Append("Be aware of enemies! If you meet one,\nyou can attack them with (?) key.\n");
+        if (_elixirs) builder.Append("You can also find some elixirs lying on the floor.\nIf you want to drink it, press (?) key.\n");
+        if (_enemies) builder.Append("To examine an enemy, click (?).\n");
+        builder.Append("You can quit the game with (`) key.\nPress any key to start the game!\n");
         return builder.ToString();
     }
 }

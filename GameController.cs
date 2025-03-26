@@ -19,10 +19,12 @@ public class GameController
     
     public void Run()
     {
+        _drawer.DrawManual();
+        Console.ReadKey(true);
         char key;
         do
         {
-            _drawer.Draw(_room, _player);
+            _drawer.DrawGame(_room, _player);
             key = Console.ReadKey(true).KeyChar;
             switch (key)
             {
@@ -54,7 +56,7 @@ public class GameController
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to pick up.");
-        _drawer.Draw(_room, _player);
+        _drawer.DrawGame(_room, _player);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
@@ -83,7 +85,7 @@ public class GameController
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drop.");
-        _drawer.Draw(_room, _player);
+        _drawer.DrawGame(_room, _player);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
@@ -111,7 +113,7 @@ public class GameController
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
-        _drawer.Draw(_room, _player);
+        _drawer.DrawGame(_room, _player);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
@@ -134,7 +136,7 @@ public class GameController
     public char ReadKey(string message)
     {
         _drawer.UpdateMessage(message);
-        _drawer.Draw(_room, _player);
+        _drawer.DrawGame(_room, _player);
         return Console.ReadKey(true).KeyChar;
     }
 
