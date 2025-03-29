@@ -8,7 +8,11 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DropKeyHandler : BaseKeyHandler
 {
-    public DropKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, ConsoleKey consoleKey = ConsoleKey.Q) : base(next, drawer, player, room, consoleKey) { }
+    public DropKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings)
+        : base(next, drawer, player, room)
+    {
+        _consoleKey = keyMappings.DropKey;
+    }
 
     public override void Handle(ConsoleKeyInfo consoleKeyInfo)
     {

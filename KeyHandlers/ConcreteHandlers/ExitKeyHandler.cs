@@ -10,7 +10,11 @@ public class ExitKeyHandler : BaseKeyHandler
 {
     public event EventHandler? PlayerExited;
 
-    public ExitKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, ConsoleKey consoleKey = ConsoleKey.Oem3) : base(next, drawer, player, room, consoleKey) { }
+    public ExitKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
+        : base(next, drawer, player, room)
+    {
+        _consoleKey = keyMappings.ExitKey;
+    }
 
     public override void Handle(ConsoleKeyInfo consoleKeyInfo)
     {

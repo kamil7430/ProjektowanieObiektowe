@@ -8,7 +8,11 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class MoveEastKeyHandler : BaseKeyHandler
 {
-    public MoveEastKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, ConsoleKey consoleKey = ConsoleKey.D) : base(next, drawer, player, room, consoleKey) { }
+    public MoveEastKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
+        : base(next, drawer, player, room)
+    {
+        _consoleKey = keyMappings.MoveEastKey;
+    }
 
     public override void Handle(ConsoleKeyInfo consoleKeyInfo)
     {

@@ -14,13 +14,12 @@ public abstract class BaseKeyHandler : IKeyHandler
     protected Room _room;
     protected ConsoleKey _consoleKey;
 
-    public BaseKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, ConsoleKey consoleKey)
+    protected BaseKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room)
     {
         _next = next;
         _drawer = drawer;
         _player = player;
         _room = room;
-        _consoleKey = consoleKey;
     }
 
     public abstract void Handle(ConsoleKeyInfo consoleKeyInfo);

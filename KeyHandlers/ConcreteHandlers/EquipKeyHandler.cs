@@ -9,7 +9,11 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class EquipKeyHandler : BaseKeyHandler
 {
-    public EquipKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, ConsoleKey consoleKey = ConsoleKey.H) : base(next, drawer, player, room, consoleKey) { }
+    public EquipKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings)
+        : base(next, drawer, player, room)
+    {
+        _consoleKey = keyMappings.EquipKey;
+    }
 
     public override void Handle(ConsoleKeyInfo consoleKeyInfo)
     {
