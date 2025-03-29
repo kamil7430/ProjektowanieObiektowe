@@ -33,5 +33,5 @@ public class GameController
         }
     }
 
-    public void MarkExited(object? sender, EventArgs e) => _exited = true;
+    private void MarkExited(object? sender, EventArgs e) => _exited = true;
 }
