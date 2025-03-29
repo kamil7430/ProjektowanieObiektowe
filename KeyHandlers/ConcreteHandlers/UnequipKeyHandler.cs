@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
+
+public class UnequipKeyHandler : BaseKeyHandler
+{
+    public UnequipKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, ConsoleKey consoleKey = ConsoleKey.J) : base(next, drawer, player, room, consoleKey) { }
+
+    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    {
+        if (consoleKeyInfo.Key == _consoleKey)
+            UnequipItem();
+        else
+            _next.Handle(consoleKeyInfo);
+    }
+
+    private void UnequipItem()
+    {
+        if (_player.LeftHand == null && _player.RightHand == null)
+        {
+            _drawer.UpdateMessage("There is nothing to unequip!");
+            return;
+        }
+        if (_player.TryUnequip())
+        {
+            _drawer.UpdateMessage("Two-handed item unequipped!");
+            return;
+        }
+        ConsoleKey key = ReadKey($"Choose which hand you want to\nunequip: l - left or r - right.");
+        if (_player.TryUnequip(key))
+            _drawer.UpdateMessage("Item unequipped!");
+        else
+            _drawer.UpdateMessage("There was nothing to unequip.");
+    }
+}

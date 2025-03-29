@@ -59,11 +59,11 @@ public class Player
     public bool IsEquippableItemInInventory()
         => Items.Any(x => x.IsEquippable());
 
-    public bool TryUnequip(char hand = 'b')
+    public bool TryUnequip(ConsoleKey hand = ConsoleKey.B)
     {
         switch (hand)
         {
-            case 'b':
+            case ConsoleKey.B:
                 if (LeftHand != null && LeftHand.IsTwoHanded())
                 {
                     Items.Add(LeftHand);
@@ -71,7 +71,7 @@ public class Player
                     return true;
                 }
                 return false;
-            case 'l':
+            case ConsoleKey.L:
                 if (LeftHand != null && !LeftHand.IsTwoHanded())
                 {
                     Items.Add(LeftHand);
@@ -79,7 +79,7 @@ public class Player
                     return true;
                 }
                 return false;
-            case 'r':
+            case ConsoleKey.R:
                 if (RightHand != null && !RightHand.IsTwoHanded())
                 {
                     Items.Add(RightHand);
@@ -92,11 +92,9 @@ public class Player
         }
     }
 
-    public bool TryEquip(int index, GameController game)
+    public bool TryEquip(int index, ConsoleKey key)
     {
         var item = Items[index];
-        if (!item.IsEquippable())
-            return false;
         if (item.IsTwoHanded())
         {
             Items.Remove(item);
@@ -115,10 +113,9 @@ public class Player
         }
         else
         {
-            char key = game.ReadKey($"Choose in which hand you want to\nput {item}: l - left or r - right.");
             switch (key)
             {
-                case 'l':
+                case ConsoleKey.L:
                     Items.Remove(item);
                     if (LeftHand != null)
                     {
@@ -128,7 +125,7 @@ public class Player
                     }
                     LeftHand = item;
                     return true;
-                case 'r':
+                case ConsoleKey.R:
                     Items.Remove(item);
                     if (RightHand != null)
                     {

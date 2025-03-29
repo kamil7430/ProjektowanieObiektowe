@@ -30,21 +30,21 @@ public class Room
         }
     }
     
-    public bool PlayerMove(char direction)
+    public bool PlayerMove(ConsoleKey direction)
     {
         (int x, int y) newPos = _playerPosition;
         switch (direction)
         {
-            case 'w':
+            case ConsoleKey.W:
                 newPos.y--;
                 break;
-            case 'a':
+            case ConsoleKey.A:
                 newPos.x--;
                 break;
-            case 's':
+            case ConsoleKey.S:
                 newPos.y++;
                 break;
-            case 'd':
+            case ConsoleKey.D:
                 newPos.x++;
                 break;
             default:

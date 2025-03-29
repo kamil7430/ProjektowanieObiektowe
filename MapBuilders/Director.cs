@@ -5,12 +5,13 @@ public static class Director
     public static T Construct<T>(IBuilder<T> builder)
     {
         builder.BuildFilledDungeon();
-        builder.AddPaths();
-        builder.AddMainChamber();
-        builder.AddModifiedWeapons();
-        builder.AddItems();
-        builder.AddEnemies();
         builder.AddChambers();
+        builder.AddPaths();
+        builder.AddModifiedWeapons();
+        builder.AddMainChamber();
+        builder.AddElixirs();
+        builder.AddWeapons();
+        builder.AddEnemies();
         return builder.GetResult();
     }
 }
