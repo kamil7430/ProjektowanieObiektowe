@@ -61,6 +61,7 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
         if (_weapons) ;
         if (_items)
         {
+            prev = new DropAllKeyHandler(prev, _drawer, _player, _room, _keyMappings);
             prev = new DropKeyHandler(prev, _drawer, _player, _room, _keyMappings);
             prev = new UnequipKeyHandler(prev, _drawer, _player, _room, _keyMappings);
             prev = new PickUpKeyHandler(prev, _drawer, _player, _room, _keyMappings);

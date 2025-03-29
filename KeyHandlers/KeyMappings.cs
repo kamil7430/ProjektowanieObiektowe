@@ -4,6 +4,7 @@ public class KeyMappings
 {
     public ConsoleKey ExitKey { get; set; } = ConsoleKey.F1;
     public ConsoleKey DropKey { get; set; } = ConsoleKey.Q;
+    public ConsoleKey DropAllKey { get; set; } = ConsoleKey.P;
     public ConsoleKey UnequipKey { get; set; } = ConsoleKey.J;
     public ConsoleKey PickUpKey { get; set; } = ConsoleKey.E;
     public ConsoleKey EquipKey { get; set; } = ConsoleKey.H;
