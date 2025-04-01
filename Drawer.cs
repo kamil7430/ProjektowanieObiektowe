@@ -49,6 +49,8 @@ public sealed class Drawer
 
     private IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
     {
+        yield return $"Turn: {GameController.Turn:D4}";
+        yield return "";
         yield return "### Player stats ###";
         yield return "Strength: " + player.Stats.Strength;
         yield return "Agility: " + player.Stats.Agility;

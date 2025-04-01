@@ -18,7 +18,9 @@ public class MoveEastKeyHandler : BaseKeyHandler
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
-            if (!_room.PlayerMove(ConsoleKey.D))
+            if (_room.PlayerMove(ConsoleKey.D))
+                GameController.Turn++;
+            else
                 _drawer.UpdateMessage("You can't make that move!");
         }
         else

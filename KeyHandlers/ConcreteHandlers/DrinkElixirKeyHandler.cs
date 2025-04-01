@@ -11,7 +11,10 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
     public override void Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
+        {
             _drawer.UpdateMessage($"You drank!");
+            GameController.Turn++;
+        }
         else
             _next.Handle(consoleKeyInfo);
     }
