@@ -1,7 +1,11 @@
+using ProjektowanieObiektowe.Effects;
+
 namespace ProjektowanieObiektowe.Items;
 
 public abstract class Elixir : IElixir
 {
+    public virtual bool IsElixir() => true;
+    
     public virtual char GetMapChar() => 'E';
 
     public virtual bool IsEquippable() => false;
@@ -17,5 +21,7 @@ public abstract class Elixir : IElixir
 
     public abstract float GetWeight();
 
-    public abstract PlayerStats GetEffects();
+    public virtual PlayerStats GetEffects() => default;
+
+    public abstract IElixirEffect Drink();
 }

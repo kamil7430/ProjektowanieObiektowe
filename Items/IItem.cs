@@ -2,6 +2,7 @@ namespace ProjektowanieObiektowe.Items;
 
 public interface IItem : IMapEntity
 {
+    public bool IsElixir();
     public bool IsEquippable();
     public bool IsTwoHanded();
     public bool IsMoney();

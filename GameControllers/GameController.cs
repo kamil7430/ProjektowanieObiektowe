@@ -1,17 +1,19 @@
+using ProjektowanieObiektowe.GameControllers.Subjects;
 using ProjektowanieObiektowe.KeyHandlers;
 using ProjektowanieObiektowe.MapBuilders;
 using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
-namespace ProjektowanieObiektowe;
+namespace ProjektowanieObiektowe.GameControllers;
 
 public static class GameController
 {
-    public static int Turn { get; set; } = 0;
+    public static int Turn { get; private set; } = 0;
     public static bool Exited { get; set; } = false;
     private static readonly Room _room;
     private static readonly Player _player;
     private static readonly Drawer _drawer;
     private static readonly IKeyHandler _handlerChain;
+    public static TurnSubject TurnSubject { get; private set; }
 
     static GameController()
     {
@@ -19,6 +21,7 @@ public static class GameController
         _player = new();
         _room = Director.Construct(new MapBuilder());
         _handlerChain = Director.Construct(new KeyHandlersBuilder(_drawer, _player, _room));
+        TurnSubject = new();
     }
     
     public static void Run()
@@ -32,5 +35,11 @@ public static class GameController
             key = Console.ReadKey(true);
             _handlerChain.Handle(key);
         }
+    }
+
+    public static void IncreaseTurn()
+    {
+        Turn++;
+        TurnSubject.Notify(Turn);
     }
 }

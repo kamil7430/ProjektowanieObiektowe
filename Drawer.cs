@@ -1,4 +1,5 @@
 using System.Text;
+using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.MapBuilders;
 using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
@@ -77,6 +78,18 @@ public sealed class Drawer
             foreach (var item in player.Items)
             {
                 yield return i + ". " + item.ToString();
+                i++;
+            }
+        }
+        var elixirEffects = player.ElixirEffects;
+        if (elixirEffects.Count > 0)
+        {
+            yield return "";
+            yield return "### Active elixir effects ###";
+            int i = 0;
+            foreach (var effect in elixirEffects)
+            {
+                yield return i + ". " + effect.ToString();
                 i++;
             }
         }

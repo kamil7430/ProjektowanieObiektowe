@@ -12,6 +12,8 @@ public abstract class Money : IItem
         _amount = amount;
     }
     
+    public virtual bool IsElixir() => false;
+    
     public virtual PlayerStats GetEffects() => default;
 
     public abstract (int coins, int gold) GetMoneyValue();

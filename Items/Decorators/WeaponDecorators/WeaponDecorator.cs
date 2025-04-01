@@ -6,6 +6,8 @@ public abstract class WeaponDecorator(IWeapon weapon) : IWeapon
     
     protected IWeapon _weapon = weapon;
 
+    public virtual bool IsElixir() => _weapon.IsElixir();
+    
     public virtual int Attack() => _weapon.Attack();
     
     public virtual PlayerStats GetEffects() => _weapon.GetEffects();

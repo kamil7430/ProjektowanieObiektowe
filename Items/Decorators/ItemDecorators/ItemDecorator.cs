@@ -6,6 +6,8 @@ public abstract class ItemDecorator(IItem item) : IItem
     
     protected IItem _item = item;
 
+    public virtual bool IsElixir() => _item.IsElixir();
+
     public virtual PlayerStats GetEffects() => _item.GetEffects();
 
     public virtual (int coins, int gold) GetMoneyValue() => _item.GetMoneyValue();

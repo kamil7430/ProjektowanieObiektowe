@@ -1,3 +1,4 @@
+using ProjektowanieObiektowe.Effects;
 using ProjektowanieObiektowe.Items;
 
 namespace ProjektowanieObiektowe;
@@ -14,6 +15,17 @@ public class Player
                 stats += LeftHand.GetEffects();
             if (RightHand != null && !RightHand.IsTwoHanded())
                 stats += RightHand.GetEffects();
+            List<IElixirEffect> toRemove = new();
+            foreach (var elixirEffect in ElixirEffects)
+            {
+                var elix = elixirEffect.GetEffects();
+                if (elix == null)
+                    toRemove.Add(elixirEffect);
+                else
+                    stats += elix.Value;
+            }
+            foreach (var elixirEffect in toRemove)
+                ElixirEffects.Remove(elixirEffect);
             return stats;
         }
         private set => _baseStats = value;
@@ -23,6 +35,7 @@ public class Player
     public IItem? RightHand { get; private set; } = null;
     public int Gold { get; private set; } = 0;
     public int Coins { get; private set; } = 0;
+    public List<IElixirEffect> ElixirEffects { get; private set; } = new();
     
     public int GetDamage()
     {
@@ -140,4 +153,6 @@ public class Player
             }
         }
     }
+
+    public void AddElixirEffect(IElixirEffect effect) => ElixirEffects.Add(effect);
 }

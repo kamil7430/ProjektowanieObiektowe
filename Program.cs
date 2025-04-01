@@ -1,4 +1,6 @@
-﻿namespace ProjektowanieObiektowe;
+﻿using ProjektowanieObiektowe.GameControllers;
+
+namespace ProjektowanieObiektowe;
 
 public class Program
 {

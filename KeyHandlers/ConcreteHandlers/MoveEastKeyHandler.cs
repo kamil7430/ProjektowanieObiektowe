@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.GameControllers;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
@@ -19,7 +20,7 @@ public class MoveEastKeyHandler : BaseKeyHandler
         if (consoleKeyInfo.Key == _consoleKey)
         {
             if (_room.PlayerMove(ConsoleKey.D))
-                GameController.Turn++;
+                GameController.IncreaseTurn();
             else
                 _drawer.UpdateMessage("You can't make that move!");
         }
