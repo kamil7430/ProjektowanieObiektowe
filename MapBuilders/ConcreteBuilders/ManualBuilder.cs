@@ -44,7 +44,7 @@ public class ManualBuilder : IBuilder<string>
         if (_movement) builder.Append($"You can move with {_keyMappings.MoveNorthKey}{_keyMappings.MoveWestKey}{_keyMappings.MoveSouthKey}{_keyMappings.MoveEastKey} keys!\n");
         if (_items) builder.Append($"In the dungeon there are some items you can pick up ({_keyMappings.PickUpKey}),\ndrop ({_keyMappings.DropKey}), drop all ({_keyMappings.DropAllKey}), equip ({_keyMappings.EquipKey}) and unequip ({_keyMappings.UnequipKey}).\n");
         if (_weapons) builder.Append("Be aware of enemies! If you meet one,\nyou can attack them with (?) key.\n");
-        if (_elixirs) builder.Append("You can also find some elixirs lying on the floor.\nIf you want to drink it, press (?) key.\n");
+        if (_elixirs) builder.Append($"You can also find some elixirs lying on the floor.\nIf you want to drink it, press ({_keyMappings.DrinkElixirKey}) key.\n");
         if (_enemies) builder.Append("To examine an enemy, click (?).\n");
         builder.Append($"You can quit the game with ({_keyMappings.ExitKey}) key.\nPress any key to start the game!\n");
         return builder.ToString();

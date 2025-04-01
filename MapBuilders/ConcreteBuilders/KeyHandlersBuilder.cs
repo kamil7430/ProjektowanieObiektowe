@@ -57,7 +57,10 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
         prev = new ExitKeyHandler(prev, _drawer, _player, _room, _keyMappings);
         ((ExitKeyHandler)prev).PlayerExited += _markExitDelegate;
         if (_enemies) ;
-        if (_elixirs) ;
+        if (_elixirs)
+        {
+            prev = new DrinkElixirKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+        }
         if (_weapons) ;
         if (_items)
         {

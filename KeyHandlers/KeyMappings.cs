@@ -12,6 +12,7 @@ public class KeyMappings
     public ConsoleKey MoveSouthKey { get; set; } = ConsoleKey.S;
     public ConsoleKey MoveEastKey { get; set; } = ConsoleKey.D;
     public ConsoleKey MoveNorthKey { get; set; } = ConsoleKey.W;
+    public ConsoleKey DrinkElixirKey { get; set; } = ConsoleKey.M;
     
     public KeyMappings() { }
 }
