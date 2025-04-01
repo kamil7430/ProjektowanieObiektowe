@@ -18,16 +18,13 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     private readonly Drawer _drawer;
     private readonly Player _player;
     private readonly Room _room;
-    private readonly EventHandler _markExitDelegate;
     private readonly KeyMappings _keyMappings;
 
-    public KeyHandlersBuilder(Drawer drawer, Player player, Room room, EventHandler markExitDelegate, 
-        KeyMappings? keyMappings = null)
+    public KeyHandlersBuilder(Drawer drawer, Player player, Room room, KeyMappings? keyMappings = null)
     {
         _drawer = drawer;
         _player = player;
         _room = room;
-        _markExitDelegate = markExitDelegate;
         _keyMappings = keyMappings ?? new();
     }
 
@@ -55,7 +52,6 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     {
         IKeyHandler prev = new DefaultKeyHandler();
         prev = new ExitKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-        ((ExitKeyHandler)prev).PlayerExited += _markExitDelegate;
         if (_enemies) ;
         if (_elixirs)
         {

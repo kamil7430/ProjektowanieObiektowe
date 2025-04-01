@@ -8,8 +8,6 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class ExitKeyHandler : BaseKeyHandler
 {
-    public event EventHandler? PlayerExited;
-
     public ExitKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
         : base(next, drawer, player, room)
     {
@@ -19,11 +17,8 @@ public class ExitKeyHandler : BaseKeyHandler
     public override void Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            OnPlayerExited(EventArgs.Empty);
+            GameController.Exited = true;
         else
             _next.Handle(consoleKeyInfo);
     }
-
-    private void OnPlayerExited(EventArgs e)
-        => PlayerExited?.Invoke(this, e);
 }

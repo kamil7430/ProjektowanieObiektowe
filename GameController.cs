@@ -4,34 +4,33 @@ using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe;
 
-public class GameController
+public static class GameController
 {
-    private readonly Room _room;
-    private readonly Player _player;
-    private readonly Drawer _drawer;
-    private readonly IKeyHandler _handlerChain;
-    private bool _exited;
+    public static int Turn { get; set; } = 0;
+    public static bool Exited { get; set; } = false;
+    private static readonly Room _room;
+    private static readonly Player _player;
+    private static readonly Drawer _drawer;
+    private static readonly IKeyHandler _handlerChain;
 
-    public GameController()
+    static GameController()
     {
         _drawer = Drawer.GetInstance();
         _player = new();
         _room = Director.Construct(new MapBuilder());
-        _handlerChain = Director.Construct(new KeyHandlersBuilder(_drawer, _player, _room, MarkExited));
+        _handlerChain = Director.Construct(new KeyHandlersBuilder(_drawer, _player, _room));
     }
     
-    public void Run()
+    public static void Run()
     {
         _drawer.DrawManual();
         Console.ReadKey(true);
         ConsoleKeyInfo key;
-        while (!_exited)
+        while (!Exited)
         {
             _drawer.DrawGame(_room, _player);
             key = Console.ReadKey(true);
             _handlerChain.Handle(key);
         }
     }
-
-    private void MarkExited(object? sender, EventArgs e) => _exited = true;
 }
