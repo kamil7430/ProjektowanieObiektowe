@@ -42,7 +42,7 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
             _player.AddElixirEffect(effect);
             _player.RemoveFromInventory(item);
             GameController.IncreaseTurn();
-            _drawer.UpdateMessage($"You drank {item.ToString()}");
+            _drawer.UpdateMessage($"You drank {item.ToString()}.");
         }
         catch (FormatException)
         {

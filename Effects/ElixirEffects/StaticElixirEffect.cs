@@ -6,22 +6,15 @@ public class StaticElixirEffect : BaseElixirEffect
 {
     public StaticElixirEffect(PlayerStats stats, PlayerStats duration, string name) : base(stats, duration, name) { }
 
-    public override PlayerStats? GetEffects() => _active ? _stats : null;
-
-    public override string ToString()
+    public override PlayerStats? GetEffects() 
     {
-        StringBuilder builder = new($"{_potionName}: ");
-        foreach (var propertyInfo in _duration.GetType().GetProperties())
-        {
-            var value = (int)propertyInfo.GetValue(_duration);
-            if (value != 0)
-                builder.Append($"{propertyInfo.Name} = {propertyInfo.GetValue(_stats)} [{propertyInfo.GetValue(_duration)}], ");
-        }
-        return builder.ToString();
+        CheckIfDisposed();
+        return _active ? _stats : null;
     }
 
     public override void Update(int turn)
     {
+        CheckIfDisposed();
         bool active = false;
         // Boxing structa - refleksja nie potrafi modyfikować pól structów
         object duration = _duration;
@@ -38,8 +31,6 @@ public class StaticElixirEffect : BaseElixirEffect
         }
         _duration = (PlayerStats)duration;
         if (!active)
-        {
             _active = false;
-        }
     }
 }

@@ -1,4 +1,5 @@
 using ProjektowanieObiektowe.GameControllers;
+using System.Text;
 
 namespace ProjektowanieObiektowe.Effects;
 
@@ -9,6 +10,7 @@ public abstract class BaseElixirEffect : IElixirEffect
     protected int _start;
     protected bool _active;
     protected string _potionName;
+    protected bool _disposed;
     
     protected BaseElixirEffect(PlayerStats stats, PlayerStats duration, string name)
     {
@@ -18,14 +20,46 @@ public abstract class BaseElixirEffect : IElixirEffect
         _active = true;
         _potionName = name;
         GameController.TurnSubject.Attach(this);
+        _disposed = false;
     }
 
-    ~BaseElixirEffect()
+    public void Dispose()
     {
-        GameController.TurnSubject.Detach(this);
+        Dispose(true);
+        GC.SuppressFinalize(this);
     }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!_disposed)
+        {
+            if (disposing)
+                GameController.TurnSubject.Detach(this);
+            _disposed = true;
+        }
+    }
+
+    ~BaseElixirEffect() => Dispose(false);
+
+    protected void CheckIfDisposed() 
+        => ObjectDisposedException.ThrowIf(_disposed, this);
 
     public abstract PlayerStats? GetEffects();
+
+    public virtual PlayerStats GetPermanentEffects() => default;
     
     public abstract void Update(int turn);
+
+    public override string ToString()
+    {
+        CheckIfDisposed();
+        StringBuilder builder = new($"{_potionName}: ");
+        foreach (var propertyInfo in _duration.GetType().GetProperties())
+        {
+            var value = (int)propertyInfo.GetValue(_duration);
+            if (value != 0)
+                builder.Append($"{propertyInfo.Name} += {propertyInfo.GetValue(_stats)} [{propertyInfo.GetValue(_duration)}], ");
+        }
+        return builder.ToString();
+    }
 }

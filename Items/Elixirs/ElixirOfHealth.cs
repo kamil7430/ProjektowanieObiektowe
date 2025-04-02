@@ -10,9 +10,5 @@ public class ElixirOfHealth : Elixir
     public override string ToString() => "Elixir of Health";
 
     public override IElixirEffect Drink()
-        => new StaticElixirEffect(
-            new() { Health = 15 },
-            new() { Health = 25 },
-            ToString()
-        );
+        => new PermanentElixirEffect(new() { Health = 15 });
 }

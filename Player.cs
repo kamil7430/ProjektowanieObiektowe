@@ -25,7 +25,10 @@ public class Player
                     stats += elix.Value;
             }
             foreach (var elixirEffect in toRemove)
+            {
+                elixirEffect.Dispose();
                 ElixirEffects.Remove(elixirEffect);
+            }
             return stats;
         }
         private set => _baseStats = value;
@@ -154,5 +157,9 @@ public class Player
         }
     }
 
-    public void AddElixirEffect(IElixirEffect effect) => ElixirEffects.Add(effect);
+    public void AddElixirEffect(IElixirEffect effect)
+    {
+        _baseStats += effect.GetPermanentEffects();
+        ElixirEffects.Add(effect);
+    }
 }
