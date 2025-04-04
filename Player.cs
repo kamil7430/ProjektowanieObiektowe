@@ -10,12 +10,12 @@ public class Player
     {
         get
         {
-            PlayerStats stats = _baseStats;
+            PlayerStats stats = new(_baseStats);
             if (LeftHand != null)
                 stats += LeftHand.GetEffects();
             if (RightHand != null && !RightHand.IsTwoHanded())
                 stats += RightHand.GetEffects();
-            List<IElixirEffect> toRemove = new();
+            List<IElixirEffect> toRemove = [];
             foreach (var elixirEffect in ElixirEffects)
             {
                 var elix = elixirEffect.GetEffects();
@@ -31,7 +31,6 @@ public class Player
             }
             return stats;
         }
-        private set => _baseStats = value;
     }
     public List<IItem> Items { get; private set; } = new();
     public IItem? LeftHand { get; private set; } = null;
@@ -159,6 +158,15 @@ public class Player
 
     public void AddElixirEffect(IElixirEffect effect)
     {
+        if (effect.IsAntidoteEffect())
+        {
+            while (ElixirEffects.Count > 0)
+            {
+                ElixirEffects[0].Dispose();
+                ElixirEffects.RemoveAt(0);
+            }
+            return;
+        }
         _baseStats += effect.GetPermanentEffects();
         ElixirEffects.Add(effect);
     }

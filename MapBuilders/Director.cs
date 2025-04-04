@@ -11,7 +11,6 @@ public static class Director
         builder.AddMainChamber();
         builder.AddElixirs();
         builder.AddWeapons();
-        builder.AddEnemies();
         return builder.GetResult();
     }
 }

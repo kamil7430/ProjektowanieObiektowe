@@ -47,6 +47,8 @@ public abstract class BaseElixirEffect : IElixirEffect
     public abstract PlayerStats? GetEffects();
 
     public virtual PlayerStats GetPermanentEffects() => default;
+
+    public virtual bool IsAntidoteEffect() => false;
     
     public abstract void Update(int turn);
 

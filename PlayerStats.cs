@@ -1,14 +1,35 @@
 namespace ProjektowanieObiektowe;
 
-public struct PlayerStats(int strength = 0, int agility = 0, int health = 0, int luck = 0, int aggression = 0, int wisdom = 0)
+public struct PlayerStats
 {
-    public int Strength { get; set; } = strength;
-    public int Agility { get; set; } = agility;
-    public int Health { get; set; } = health;
-    public int Luck { get; set; } = luck;
-    public int Aggression { get; set; } = aggression;
-    public int Wisdom { get; set; } = wisdom;
+    public int Strength { get; set; }
+    public int Agility { get; set; }
+    public int Health { get; set; }
+    public int Luck { get; set; }
+    public int Aggression { get; set; }
+    public int Wisdom { get; set; }
 
+    public PlayerStats(int strength = 0, int agility = 0, int health = 0, int luck = 0, int aggression = 0,
+        int wisdom = 0)
+    {
+        Strength = strength;
+        Agility = agility;
+        Health = health;
+        Luck = luck;
+        Aggression = aggression;
+        Wisdom = wisdom;
+    }
+    
+    public PlayerStats(PlayerStats ps)
+    {
+        Strength = ps.Strength;
+        Agility = ps.Agility;
+        Health = ps.Health;
+        Luck = ps.Luck;
+        Aggression = ps.Aggression;
+        Wisdom = ps.Wisdom;
+    }
+    
     public static PlayerStats operator +(PlayerStats s1, PlayerStats s2)
         => new(
             s1.Strength + s2.Strength,
