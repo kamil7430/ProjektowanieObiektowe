@@ -35,6 +35,7 @@ public static class GameController
             key = Console.ReadKey(true);
             _handlerChain.Handle(key);
         }
+        _drawer.DrawGame(_room, _player);
     }
 
     public static void IncreaseTurn()
