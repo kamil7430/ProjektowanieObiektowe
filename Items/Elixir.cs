@@ -1,3 +1,4 @@
+using ProjektowanieObiektowe.Attacks;
 using ProjektowanieObiektowe.Effects;
 
 namespace ProjektowanieObiektowe.Items;
@@ -24,4 +25,7 @@ public abstract class Elixir : IElixir
     public virtual PlayerStats GetEffects() => default;
 
     public abstract IElixirEffect Drink();
+
+    public virtual void Accept(IAttackVisitor visitor)
+        => visitor.Visit(this);
 }

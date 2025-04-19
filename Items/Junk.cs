@@ -1,6 +1,8 @@
+using ProjektowanieObiektowe.Attacks;
+
 namespace ProjektowanieObiektowe.Items;
 
-public abstract class Junk : IItem
+public abstract class Junk : IItem, INotWeapon
 {
     public virtual bool IsElixir() => false;
     public virtual char GetMapChar() => 'J';
@@ -13,4 +15,6 @@ public abstract class Junk : IItem
     }
     public abstract float GetWeight();
     public virtual PlayerStats GetEffects() => default;
+    public virtual void Accept(IAttackVisitor visitor)
+        => visitor.Visit(this);
 }

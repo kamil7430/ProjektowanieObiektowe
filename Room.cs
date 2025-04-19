@@ -81,4 +81,16 @@ public class Room
         if (_playerPosition.y < HEIGHT - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
             yield return ('S', _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!);
     }
+
+    public void RemoveEnemy(IEnemy enemy)
+    {
+        if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy == enemy)
+            _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy = null;
+        if (_playerPosition.x < WIDTH - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy == enemy)
+            _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy = null;
+        if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy == enemy)
+            _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy = null;
+        if (_playerPosition.y < HEIGHT - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy == enemy)
+            _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy = null;
+    }
 }

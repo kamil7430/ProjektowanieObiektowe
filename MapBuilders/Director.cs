@@ -4,13 +4,10 @@ public static class Director
 {
     public static T Construct<T>(IBuilder<T> builder)
     {
-        builder.BuildFilledDungeon();
-        builder.AddChambers();
-        builder.AddPaths();
+        builder.BuildEmptyDungeon();
+        builder.AddEnemies();
         builder.AddModifiedWeapons();
-        builder.AddMainChamber();
         builder.AddElixirs();
-        builder.AddWeapons();
         return builder.GetResult();
     }
 }

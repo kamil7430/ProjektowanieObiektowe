@@ -103,7 +103,8 @@ public class MapBuilder : IBuilder<Room>
     private IEnumerable<Type> FindAllDerivedTypes(Type baseType)
     {
         var assembly = Assembly.GetAssembly(baseType);
-        return assembly?.GetTypes().Where(t => t != baseType && baseType.IsAssignableFrom(t)) ?? [];
+        return assembly?.GetTypes().Where(t => t != baseType &&
+            baseType.IsAssignableFrom(t) && !t.IsAbstract) ?? [];
     }
     
     private void AddItemDerivedOf(IEnumerable<Type> typesToAnalyze, IEnumerable<Type>? decoratorsToAnalyze, int chance)

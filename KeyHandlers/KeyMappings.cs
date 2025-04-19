@@ -13,6 +13,7 @@ public class KeyMappings
     public ConsoleKey MoveEastKey { get; set; } = ConsoleKey.D;
     public ConsoleKey MoveNorthKey { get; set; } = ConsoleKey.W;
     public ConsoleKey DrinkElixirKey { get; set; } = ConsoleKey.M;
+    public ConsoleKey AttackKey { get; set; } = ConsoleKey.B;
     
     public KeyMappings() { }
 }

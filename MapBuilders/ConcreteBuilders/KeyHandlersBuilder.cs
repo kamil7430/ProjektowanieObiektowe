@@ -52,7 +52,10 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     {
         IKeyHandler prev = new DefaultKeyHandler();
         prev = new ExitKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-        if (_enemies) ;
+        if (_enemies)
+        {
+            prev = new AttackKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+        }
         if (_elixirs)
         {
             prev = new DrinkElixirKeyHandler(prev, _drawer, _player, _room, _keyMappings);

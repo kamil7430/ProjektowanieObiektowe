@@ -1,4 +1,6 @@
-﻿namespace ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
+﻿using ProjektowanieObiektowe.Attacks;
+
+namespace ProjektowanieObiektowe.Items.Decorators.WeaponDecorators;
 
 public abstract class WeaponDecorator(IWeapon weapon) : IWeapon
 {
@@ -25,4 +27,6 @@ public abstract class WeaponDecorator(IWeapon weapon) : IWeapon
     public virtual char GetMapChar() => _weapon.GetMapChar();
 
     public override string ToString() => _weapon.ToString();
+
+    public virtual void Accept(IAttackVisitor visitor) => _weapon.Accept(visitor);
 }

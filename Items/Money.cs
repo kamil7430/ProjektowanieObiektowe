@@ -1,6 +1,8 @@
-﻿namespace ProjektowanieObiektowe.Items;
+﻿using ProjektowanieObiektowe.Attacks;
 
-public abstract class Money : IItem
+namespace ProjektowanieObiektowe.Items;
+
+public abstract class Money : IItem, INotWeapon
 {
     private const int MAX_RANDOM_AMOUNT_EXCL = 31;
     protected int _amount;
@@ -27,4 +29,7 @@ public abstract class Money : IItem
     public virtual bool IsTwoHanded() => false;
 
     public abstract char GetMapChar();
+
+    public virtual void Accept(IAttackVisitor visitor)
+        => visitor.Visit(this);
 }

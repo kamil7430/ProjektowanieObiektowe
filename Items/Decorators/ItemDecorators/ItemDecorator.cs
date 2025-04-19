@@ -1,4 +1,6 @@
-﻿namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators;
+﻿using ProjektowanieObiektowe.Attacks;
+
+namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators;
 
 public abstract class ItemDecorator(IItem item) : IItem
 {
@@ -23,4 +25,6 @@ public abstract class ItemDecorator(IItem item) : IItem
     public virtual char GetMapChar() => _item.GetMapChar();
 
     public override string ToString() => _item.ToString();
+
+    public virtual void Accept(IAttackVisitor visitor) => _item.Accept(visitor);
 }

@@ -5,7 +5,15 @@ namespace ProjektowanieObiektowe;
 
 public class Player
 {
-    private PlayerStats _baseStats = new();
+    private PlayerStats _baseStats = new()
+    {
+        Strength = 15,
+        Agility = 10,
+        Health = 50,
+        Luck = 5,
+        Aggression = 0,
+        Wisdom = 10
+    };
     public PlayerStats Stats
     {
         get
@@ -31,6 +39,7 @@ public class Player
             }
             return stats;
         }
+        set => _baseStats = value;
     }
     public List<IItem> Items { get; private set; } = new();
     public IItem? LeftHand { get; private set; } = null;

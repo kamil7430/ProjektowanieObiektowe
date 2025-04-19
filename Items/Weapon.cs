@@ -1,3 +1,5 @@
+using ProjektowanieObiektowe.Attacks;
+
 namespace ProjektowanieObiektowe.Items;
 
 public abstract class Weapon : IWeapon
@@ -14,4 +16,7 @@ public abstract class Weapon : IWeapon
     public abstract int Attack();
     public abstract float GetWeight();
     public virtual PlayerStats GetEffects() => default;
+    public abstract void Accept(IAttackVisitor visitor);
+
+    public override string ToString() => "";
 }
