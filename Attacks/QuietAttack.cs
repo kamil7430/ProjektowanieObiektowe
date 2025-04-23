@@ -15,14 +15,18 @@ public class QuietAttack : AttackVisitorBase
     public override void Visit(HeavyWeapon _)
     {
         IWeapon weapon = (IWeapon)_item!;
-        _damage = weapon.Attack() / 2;
+        _damage = weapon.Attack();
+        AttackHelper.ApplyHeavyWeaponPlayerBonus(ref _damage, _player.Stats);
+        _damage /= 2;
         _defence = _player.Stats.Strength;
     }
 
     public override void Visit(LightWeapon _)
     {
         IWeapon weapon = (IWeapon)_item!;
-        _damage = weapon.Attack() * 2;
+        _damage = weapon.Attack();
+        AttackHelper.ApplyLightWeaponPlayerBonus(ref _damage, _player.Stats);
+        _damage *= 2;
         _defence = _player.Stats.Agility;
     }
 

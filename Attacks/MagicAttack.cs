@@ -28,6 +28,7 @@ public class MagicAttack : AttackVisitorBase
     {
         IWeapon weapon = (IWeapon)_item!;
         _damage = weapon.Attack();
+        AttackHelper.ApplyMagicWeaponPlayerBonus(ref _damage, _player.Stats);
         _defence = _player.Stats.Wisdom * 2;
     }
 

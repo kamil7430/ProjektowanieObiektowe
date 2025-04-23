@@ -11,6 +11,7 @@ public class NormalAttack : AttackVisitorBase
     {
         IWeapon weapon = (IWeapon)_item!;
         _damage = weapon.Attack();
+        AttackHelper.ApplyHeavyWeaponPlayerBonus(ref _damage, _player.Stats);
         _defence = _player.Stats.Strength + _player.Stats.Luck;
     }
 
@@ -18,6 +19,7 @@ public class NormalAttack : AttackVisitorBase
     {
         IWeapon weapon = (IWeapon)_item!;
         _damage = weapon.Attack();
+        AttackHelper.ApplyLightWeaponPlayerBonus(ref _damage, _player.Stats);
         _defence = _player.Stats.Agility + _player.Stats.Luck;
     }
 
