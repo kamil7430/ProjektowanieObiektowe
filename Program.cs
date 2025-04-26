@@ -8,7 +8,7 @@ public class Program
 {
     private const int MIN_PORT = 1;
     private const int MAX_PORT = 65535;
-    private const string IP_ADDRESS_REGEX = @"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}:\d{1,5}$";
+    private const string IP_ADDRESS_REGEX = @"^((\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])(?::(?:[0-9]|[1-9][0-9]{1,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$";
     
     public static void Main(string[] args)
     {
@@ -54,28 +54,17 @@ public class Program
                     mode = 'c';
                     if (args.Length > 1)
                     {
+                        if (!Regex.IsMatch(args[1], IP_ADDRESS_REGEX))
+                            Usage();
                         var arg = args[1].Split(':');
-                        if (arg.Length != 2)
-                            Usage();
                         var adrParts = arg[0].Split('.');
-                        if (adrParts.Length != 4)
-                            Usage();
-                        try
-                        {
-                            address = new([
-                                (byte)int.Parse(adrParts[0]),
-                                (byte)int.Parse(adrParts[1]),
-                                (byte)int.Parse(adrParts[2]),
-                                (byte)int.Parse(adrParts[3]),
-                            ]);
-                        }
-                        catch (ArgumentException)
-                        {
-                            Usage();
-                        }
+                        address = new([
+                            (byte)int.Parse(adrParts[0]),
+                            (byte)int.Parse(adrParts[1]),
+                            (byte)int.Parse(adrParts[2]),
+                            (byte)int.Parse(adrParts[3]),
+                        ]);
                         port = int.Parse(arg[1]);
-                        if (port is < MIN_PORT or > MAX_PORT)
-                            Usage();
                     }
                     break;
                 default:
@@ -116,31 +105,17 @@ public class Program
                         var input = Console.ReadLine();
                         if (input == null || !Regex.IsMatch(input, IP_ADDRESS_REGEX))
                         {
-                            Console.WriteLine("Something went wrong. Try again!");
+                            Console.WriteLine("This IP address or port is invalid. Try again!");
                             continue;
                         }
                         var adrParts = input.Split(['.', ':']);
-                        try
-                        {
-                            address = new([
-                                (byte)int.Parse(adrParts[0]),
-                                (byte)int.Parse(adrParts[1]),
-                                (byte)int.Parse(adrParts[2]),
-                                (byte)int.Parse(adrParts[3]),
-                            ]);
-                        }
-                        catch (ArgumentException)
-                        {
-                            Console.WriteLine("This IP address is not valid. Try again!");
-                            continue;
-                        }
+                        address = new([
+                            (byte)int.Parse(adrParts[0]),
+                            (byte)int.Parse(adrParts[1]),
+                            (byte)int.Parse(adrParts[2]),
+                            (byte)int.Parse(adrParts[3]),
+                        ]);
                         port = int.Parse(adrParts[4]);
-                        if (port is < MIN_PORT or > MAX_PORT)
-                        {
-                            Console.WriteLine($"Invalid input. Type a number between {MIN_PORT} and " + 
-                                $"{MAX_PORT} (inclusive).");
-                            continue;
-                        }
                         break;
                     }
                     return;
