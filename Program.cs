@@ -22,8 +22,8 @@ public class Program
         Console.WriteLine(address);
         Console.WriteLine(port);
         Console.ReadKey(true);
-        GameController gameController = new();
-        gameController.Run();
+        ClientGameController clientGameController = new();
+        clientGameController.Run();
     }
 
     private static void Usage()

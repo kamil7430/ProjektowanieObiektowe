@@ -4,9 +4,9 @@ using ProjektowanieObiektowe.Items;
 
 namespace ProjektowanieObiektowe;
 
-public class Player(GameController gameController)
+public class Player(ClientGameController clientGameController)
 {
-    private GameController _gameController = gameController;
+    private ClientGameController _clientGameController = clientGameController;
     private PlayerStats _baseStats = new()
     {
         Strength = 15,
@@ -184,6 +184,6 @@ public class Player(GameController gameController)
 
     public void Die()
     {
-        _gameController.Exited = true;
+        _clientGameController.Exited = true;
     }
 }
