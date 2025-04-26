@@ -2,6 +2,7 @@
 using ProjektowanieObiektowe.Enemies;
 using ProjektowanieObiektowe.Fights;
 using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.Items;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class AttackKeyHandler : BaseKeyHandler
 {
-    public AttackKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings)
+    public AttackKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings)
         : base(next, drawer, player, room)
     {
         _consoleKey = keyMappings.AttackKey;
@@ -59,6 +60,6 @@ public class AttackKeyHandler : BaseKeyHandler
                 return;
         }
         _drawer.UpdateMessage(messages);
-        GameController.IncreaseTurn();
+        GameModel.IncreaseTurn();
     }
 }

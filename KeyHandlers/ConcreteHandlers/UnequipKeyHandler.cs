@@ -8,7 +8,7 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class UnequipKeyHandler : BaseKeyHandler
 {
-    public UnequipKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
+    public UnequipKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings) 
         : base(next, drawer, player, room)
     {
         _consoleKey = keyMappings.UnequipKey;

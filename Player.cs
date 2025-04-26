@@ -1,10 +1,12 @@
 using ProjektowanieObiektowe.Effects;
+using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.Items;
 
 namespace ProjektowanieObiektowe;
 
-public class Player
+public class Player(GameController gameController)
 {
+    private GameController _gameController = gameController;
     private PlayerStats _baseStats = new()
     {
         Strength = 15,
@@ -178,5 +180,10 @@ public class Player
         }
         _baseStats += effect.GetPermanentEffects();
         ElixirEffects.Add(effect);
+    }
+
+    public void Die()
+    {
+        _gameController.Exited = true;
     }
 }

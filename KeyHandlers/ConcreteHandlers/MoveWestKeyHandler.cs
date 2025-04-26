@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class MoveWestKeyHandler : BaseKeyHandler
 {
-    public MoveWestKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
+    public MoveWestKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings) 
         : base(next, drawer, player, room)
     {
         _consoleKey = keyMappings.MoveWestKey;
@@ -20,7 +21,7 @@ public class MoveWestKeyHandler : BaseKeyHandler
         if (consoleKeyInfo.Key == _consoleKey)
         {
             if (_room.PlayerMove(ConsoleKey.A))
-                GameController.IncreaseTurn();
+                GameModel.IncreaseTurn();
             else
                 _drawer.UpdateMessage("You can't make that move!");
         }

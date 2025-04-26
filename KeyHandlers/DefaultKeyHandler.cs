@@ -10,7 +10,7 @@ public class DefaultKeyHandler : IKeyHandler
 {
     public void Handle(ConsoleKeyInfo consoleKeyInfo)
     {
-        var drawer = Drawer.GetInstance();
+        var drawer = GameView.GetInstance();
         drawer.UpdateMessage($"Key {consoleKeyInfo.KeyChar} is not valid.");
     }
 }

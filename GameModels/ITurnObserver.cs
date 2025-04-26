@@ -1,4 +1,4 @@
-namespace ProjektowanieObiektowe.GameControllers;
+namespace ProjektowanieObiektowe.GameModels;
 
 public interface ITurnObserver
 {

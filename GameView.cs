@@ -1,22 +1,23 @@
 using System.Text;
 using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.MapBuilders;
 using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe;
 
-public sealed class Drawer
+public sealed class GameView
 {
     private const int BELOW_KEY_LEGEND = 3;
     private const int SECOND_COLUMN = Room.WIDTH + 2;
     private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 1;
     private readonly StringBuilder _builder = new();
     private readonly string _keyLegend = Director.Construct(new LegendBuilder());
-    private static Drawer? _instance;
+    private static GameView? _instance;
 
-    private Drawer() { }
+    private GameView() { }
 
-    public static Drawer GetInstance()
+    public static GameView GetInstance()
     {
         _instance ??= new();
         return _instance;
@@ -50,7 +51,7 @@ public sealed class Drawer
 
     private IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
     {
-        yield return $"Turn: {GameController.Turn:D4}";
+        yield return $"Turn: {GameModel.Turn:D4}";
         yield return "";
         yield return "### Player stats ###";
         yield return "Strength: " + player.Stats.Strength;

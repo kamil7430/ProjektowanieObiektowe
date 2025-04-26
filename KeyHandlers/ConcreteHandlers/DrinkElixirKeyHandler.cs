@@ -1,11 +1,12 @@
 using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.Items;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DrinkElixirKeyHandler : BaseKeyHandler
 {
-    public DrinkElixirKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
+    public DrinkElixirKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings) 
         : base(next, drawer, player, room)
     {
         _consoleKey = keyMappings.DrinkElixirKey;
@@ -31,7 +32,6 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return;
             }
-            ConsoleKey key = default;
             var item = _player.Items[choice];
             if (!item.IsElixir())
             {
@@ -41,7 +41,7 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
             var effect = ((IElixir)item).Drink();
             _player.AddElixirEffect(effect);
             _player.RemoveFromInventory(item);
-            GameController.IncreaseTurn();
+            GameModel.IncreaseTurn();
             _drawer.UpdateMessage($"You drank {item.ToString()}.");
         }
         catch (FormatException)

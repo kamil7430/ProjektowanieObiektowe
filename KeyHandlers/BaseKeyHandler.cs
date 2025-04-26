@@ -9,12 +9,12 @@ namespace ProjektowanieObiektowe.KeyHandlers;
 public abstract class BaseKeyHandler : IKeyHandler
 {
     protected IKeyHandler _next;
-    protected Drawer _drawer;
+    protected GameView _drawer;
     protected Player _player;
     protected Room _room;
     protected ConsoleKey _consoleKey;
 
-    protected BaseKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room)
+    protected BaseKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room)
     {
         _next = next;
         _drawer = drawer;

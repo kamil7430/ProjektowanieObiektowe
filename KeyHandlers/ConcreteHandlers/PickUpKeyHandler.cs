@@ -8,7 +8,7 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class PickUpKeyHandler : BaseKeyHandler
 {
-    public PickUpKeyHandler(IKeyHandler next, Drawer drawer, Player player, Room room, KeyMappings keyMappings) 
+    public PickUpKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings) 
         : base(next, drawer, player, room)
     {
         _consoleKey = keyMappings.PickUpKey;

@@ -15,12 +15,12 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     private bool _weapons = false;
     private bool _elixirs = false;
     private bool _enemies = false;
-    private readonly Drawer _drawer;
+    private readonly GameView _drawer;
     private readonly Player _player;
     private readonly Room _room;
     private readonly KeyMappings _keyMappings;
 
-    public KeyHandlersBuilder(Drawer drawer, Player player, Room room, KeyMappings? keyMappings = null)
+    public KeyHandlersBuilder(GameView drawer, Player player, Room room, KeyMappings? keyMappings = null)
     {
         _drawer = drawer;
         _player = player;

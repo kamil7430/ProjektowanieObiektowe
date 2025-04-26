@@ -1,4 +1,6 @@
-namespace ProjektowanieObiektowe.GameControllers.Subjects;
+using ProjektowanieObiektowe.GameModels;
+
+namespace ProjektowanieObiektowe.GameModels.Subjects;
 
 public class TurnSubject
 {

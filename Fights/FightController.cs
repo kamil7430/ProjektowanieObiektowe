@@ -47,7 +47,7 @@ public static class FightController
             if (player.Stats.Health <= 0)
             {
                 builder.Append("Player has died!\nGame over!!!");
-                GameController.Exited = true;
+                player.Die();
             }
         }
 

@@ -1,46 +1,39 @@
-using ProjektowanieObiektowe.GameControllers.Subjects;
+using ProjektowanieObiektowe.GameModels;
+using ProjektowanieObiektowe.GameModels.Subjects;
 using ProjektowanieObiektowe.KeyHandlers;
 using ProjektowanieObiektowe.MapBuilders;
 using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe.GameControllers;
 
-public static class GameController
+public class GameController
 {
-    public static int Turn { get; private set; } = 0;
-    public static bool Exited { get; set; } = false;
-    private static readonly Room _room;
-    private static readonly Player _player;
-    private static readonly Drawer _drawer;
-    private static readonly IKeyHandler _handlerChain;
-    public static TurnSubject TurnSubject { get; private set; }
+    public bool Exited { get; set; } = false;
+    private readonly GameView _drawer;
+    private readonly Player _thisPlayer;
+    private readonly IKeyHandler _handlerChain;
 
-    static GameController()
+    public GameController()
     {
-        _drawer = Drawer.GetInstance();
-        _player = new();
-        _room = Director.Construct(new MapBuilder());
-        _handlerChain = Director.Construct(new KeyHandlersBuilder(_drawer, _player, _room));
-        TurnSubject = new();
+        _drawer = GameView.GetInstance();
+        _thisPlayer = new(this);
+        _handlerChain = Director.Construct(
+            new KeyHandlersBuilder(_drawer, _thisPlayer, GameModel.Room));
+        GameModel.JoinGame(_thisPlayer);
     }
     
-    public static void Run()
+    public void Run()
     {
         _drawer.DrawManual();
         Console.ReadKey(true);
         ConsoleKeyInfo key;
         while (!Exited)
         {
-            _drawer.DrawGame(_room, _player);
+            _drawer.DrawGame(GameModel.Room, _thisPlayer);
             key = Console.ReadKey(true);
             _handlerChain.Handle(key);
         }
-        _drawer.DrawGame(_room, _player);
-    }
-
-    public static void IncreaseTurn()
-    {
-        Turn++;
-        TurnSubject.Notify(Turn);
+        _drawer.DrawGame(GameModel.Room, _thisPlayer);
+        GameModel.QuitGame(_thisPlayer);
     }
 }

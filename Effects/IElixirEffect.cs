@@ -1,4 +1,4 @@
-using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.Effects;
 
