@@ -22,7 +22,7 @@ public class Program
         Console.WriteLine(address);
         Console.WriteLine(port);
         Console.ReadKey(true);
-        ClientGameController clientGameController = new();
+        ObsoleteGameController clientGameController = new();
         clientGameController.Run();
     }
 

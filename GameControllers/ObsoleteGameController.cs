@@ -6,14 +6,14 @@ using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe.GameControllers;
 
-public class ClientGameController : IGameController
+public class ObsoleteGameController : IGameController
 {
     public bool Exited { get; set; } = false;
     private readonly GameView _drawer;
     private readonly Player _thisPlayer;
     private readonly IKeyHandler _handlerChain;
 
-    public ClientGameController()
+    public ObsoleteGameController()
     {
         _drawer = GameView.GetInstance();
         _thisPlayer = new(this);
