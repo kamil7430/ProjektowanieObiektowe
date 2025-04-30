@@ -21,7 +21,7 @@ public class MoveSouthKeyHandler : BaseKeyHandler
         if (consoleKeyInfo.Key == _consoleKey)
         {
             if (_room.PlayerMove(ConsoleKey.S))
-                GameModel.IncreaseTurn();
+                GameModel.GetInstance().IncreaseTurn();
             else
                 _drawer.UpdateMessage("You can't make that move!");
         }

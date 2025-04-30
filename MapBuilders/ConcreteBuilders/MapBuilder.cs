@@ -7,8 +7,8 @@ namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 public class MapBuilder : IBuilder<Room>
 {
-    private const int ROOM_WIDTH = Room.WIDTH;
-    private const int ROOM_HEIGHT = Room.HEIGHT;
+    private const int ROOM_WIDTH = 3;
+    private const int ROOM_HEIGHT = 3;
     private const int MIN_CHAMBERS_INCL = 3;
     private const int MAX_CHAMBERS_EXCL = 7;
     private const int MIN_CHAMBER_SIZE_INCL = 2;

@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace ProjektowanieObiektowe.GameControllers;
 
-public class ClientController : IGameController
+public class ClientController
 {
     private int _port;
     private IPAddress _ipAddress;
@@ -20,8 +21,14 @@ public class ClientController : IGameController
         _ipEndPoint = new(ipAddress, port);
     }
 
-    public void Run()
+    public async Task Run()
     {
-        throw new NotImplementedException();
+        using TcpClient client = new();
+        await client.ConnectAsync(_ipEndPoint);
+        await using NetworkStream stream = client.GetStream();
+
+        var buffer = new byte[1024];
+        int received = await stream.ReadAsync(buffer);
+        Console.WriteLine(Encoding.UTF8.GetString(buffer));
     }
 }

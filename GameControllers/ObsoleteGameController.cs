@@ -6,7 +6,7 @@ using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 namespace ProjektowanieObiektowe.GameControllers;
 
-public class ObsoleteGameController : IGameController
+public class ObsoleteGameController
 {
     public bool Exited { get; set; } = false;
     private readonly GameView _drawer;
@@ -18,8 +18,8 @@ public class ObsoleteGameController : IGameController
         _drawer = GameView.GetInstance();
         _thisPlayer = new(this);
         _handlerChain = Director.Construct(
-            new KeyHandlersBuilder(_drawer, _thisPlayer, GameModel.Room));
-        GameModel.JoinGame(_thisPlayer);
+            new KeyHandlersBuilder(_drawer, _thisPlayer, GameModel.GetInstance().Room));
+        GameModel.GetInstance().JoinGame(_thisPlayer);
     }
     
     public void Run()
@@ -29,11 +29,11 @@ public class ObsoleteGameController : IGameController
         ConsoleKeyInfo key;
         while (!Exited)
         {
-            _drawer.DrawGame(GameModel.Room, _thisPlayer);
+            _drawer.DrawGame(GameModel.GetInstance().Room, _thisPlayer);
             key = Console.ReadKey(true);
             _handlerChain.Handle(key);
         }
-        _drawer.DrawGame(GameModel.Room, _thisPlayer);
-        GameModel.QuitGame(_thisPlayer);
+        _drawer.DrawGame(GameModel.GetInstance().Room, _thisPlayer);
+        GameModel.GetInstance().QuitGame(_thisPlayer);
     }
 }

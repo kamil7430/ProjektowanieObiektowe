@@ -1,13 +1,18 @@
 using ProjektowanieObiektowe.Enemies;
 using ProjektowanieObiektowe.Items;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe;
 
 public class Room
 {
-    public const int WIDTH = 41;
-    public const int HEIGHT = 21;
+    [JsonInclude]
+    public int Width;
+    [JsonInclude]
+    public int Height;
+    [JsonInclude]
     private Tile[,] _tiles;
+    [JsonInclude]
     private (int x, int y) _playerPosition;
 
     public Room(Tile[,] tiles, int x, int y)
@@ -15,14 +20,16 @@ public class Room
         _tiles = tiles;
         _playerPosition.x = x;
         _playerPosition.y = y;
+        Height = _tiles.GetLength(0);
+        Width = _tiles.GetLength(1);
     }
     
     public IEnumerable<string> GetMapRows()
     {
-        var mapRow = new char[WIDTH];
-        for (int j = 0; j < HEIGHT; j++)
+        var mapRow = new char[Width];
+        for (int j = 0; j < Height; j++)
         {
-            for (int i = 0; i < WIDTH; i++)
+            for (int i = 0; i < Width; i++)
                 mapRow[i] = _tiles[i, j].GetMapChar();
             if (j == _playerPosition.y)
                 mapRow[_playerPosition.x] = '&'; // ten dziwny znak nie działa mi na Win11
@@ -50,7 +57,7 @@ public class Room
             default:
                 return false;
         }
-        if (newPos.x < 0 || newPos.x >= WIDTH || newPos.y < 0 || newPos.y >= HEIGHT)
+        if (newPos.x < 0 || newPos.x >= Width || newPos.y < 0 || newPos.y >= Height)
             return false;
         if (_tiles[newPos.x, newPos.y].IsNotPassable)
             return false;
@@ -74,11 +81,11 @@ public class Room
     {
         if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy != null)
             yield return ('W', _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy!);
-        if (_playerPosition.x < WIDTH - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy != null)
+        if (_playerPosition.x < Width - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy != null)
             yield return ('E', _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy!);
         if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy != null)
             yield return ('N', _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy!);
-        if (_playerPosition.y < HEIGHT - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
+        if (_playerPosition.y < Height - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
             yield return ('S', _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!);
     }
 
@@ -86,11 +93,11 @@ public class Room
     {
         if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy == enemy)
             _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy = null;
-        if (_playerPosition.x < WIDTH - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy == enemy)
+        if (_playerPosition.x < Width - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy == enemy)
             _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy = null;
         if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy == enemy)
             _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy = null;
-        if (_playerPosition.y < HEIGHT - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy == enemy)
+        if (_playerPosition.y < Height - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy == enemy)
             _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy = null;
     }
 }

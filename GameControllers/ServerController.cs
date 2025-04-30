@@ -1,3 +1,4 @@
+using ProjektowanieObiektowe.GameModels;
 using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Sockets;
@@ -5,20 +6,34 @@ using System.Text;
 
 namespace ProjektowanieObiektowe.GameControllers;
 
-public class ServerController : IGameController, IDisposable
+public class ServerController : IDisposable
 {
-    private int MAX_PLAYERS = 9;
+    private const int MAX_PLAYERS = 9;
     private int _port;
     private IPEndPoint _ipEndPoint;
     private ConcurrentDictionary<int, TcpClient> _clients = [];
+    private int _nextId = 0;
     private object _clientsDictionarySyncPrimitive = new();
     private CancellationToken _cancellationToken = new();
     protected bool _disposed = false;
+    private GameModel _model = GameModel.GetInstance();
 
     public ServerController(int port)
     {
         _port = port;
         _ipEndPoint = new(IPAddress.Any, port);
+    }
+
+    public void Run()
+    {
+        Console.WriteLine(_model.Serialize());
+        Environment.Exit(-1);
+        Task.Run(() => AcceptPlayers(_cancellationToken));
+        while (true)
+        {
+            Console.WriteLine($"Mam {_clients.Count} graczy.");
+            Thread.Sleep(5000);
+        }
     }
 
     private async Task AcceptPlayers(CancellationToken token)
@@ -30,33 +45,33 @@ public class ServerController : IGameController, IDisposable
             try
             {
                 TcpClient handler = await listener.AcceptTcpClientAsync(token);
-                lock (_clientsDictionarySyncPrimitive)
-                {
-                    if (_clients.Count > MAX_PLAYERS)
-                    {
-                        handler.Close();
-                        continue;
-                    }
-                    _clients[_clients.Count] = handler;
-                }
-                await WelcomePlayer(handler);
+                await AddClient(handler);
             }
             catch (OperationCanceledException) { }
         }
         listener.Stop();
     }
 
-    private async Task WelcomePlayer(TcpClient client)
+    private async Task AddClient(TcpClient client)
     {
-        var msg = $"Jesteœ moim numerem {_clients.Count - 1}!";
-        await using NetworkStream stream = client.GetStream();
-        var bytes = Encoding.UTF8.GetBytes(msg);
-        await stream.WriteAsync(bytes);
+        lock (_clientsDictionarySyncPrimitive)
+        {
+            if (_clients.Count > MAX_PLAYERS)
+            {
+                client.Close();
+                return;
+            }
+            _clients[_nextId++] = client;
+        }
+        //var msg = $"Jesteœ moim numerem {_clients.Count - 1}!";
+        //await using NetworkStream stream = client.GetStream();
+        //var bytes = Encoding.UTF8.GetBytes(msg);
+        //await stream.WriteAsync(bytes);
     }
 
-    public void Run()
+    private async Task ServeClient(int id)
     {
-        Task.Run(() => AcceptPlayers(_cancellationToken));
+
     }
 
     public void Dispose()

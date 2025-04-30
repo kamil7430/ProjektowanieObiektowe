@@ -60,6 +60,6 @@ public class AttackKeyHandler : BaseKeyHandler
                 return;
         }
         _drawer.UpdateMessage(messages);
-        GameModel.IncreaseTurn();
+        GameModel.GetInstance().IncreaseTurn();
     }
 }

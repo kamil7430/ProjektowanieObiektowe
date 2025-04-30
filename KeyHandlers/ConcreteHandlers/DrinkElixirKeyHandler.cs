@@ -41,7 +41,7 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
             var effect = ((IElixir)item).Drink();
             _player.AddElixirEffect(effect);
             _player.RemoveFromInventory(item);
-            GameModel.IncreaseTurn();
+            GameModel.GetInstance().IncreaseTurn();
             _drawer.UpdateMessage($"You drank {item.ToString()}.");
         }
         catch (FormatException)

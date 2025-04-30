@@ -8,9 +8,9 @@ namespace ProjektowanieObiektowe;
 
 public sealed class GameView
 {
-    private const int BELOW_KEY_LEGEND = 3;
-    private const int SECOND_COLUMN = Room.WIDTH + 2;
-    private const int BELOW_MAP = BELOW_KEY_LEGEND + Room.HEIGHT + 1;
+    private int _belowKeyLegend = 3;
+    private int _secondColumn;
+    private int _belowMap;
     private readonly StringBuilder _builder = new();
     private readonly string _keyLegend = Director.Construct(new LegendBuilder());
     private static GameView? _instance;
@@ -33,25 +33,27 @@ public sealed class GameView
 
     public void DrawGame(Room room, Player player)
     {
+        _secondColumn = room.Width + 2;
+        _belowMap = _belowKeyLegend + room.Height + 1;
         Console.Clear();
         Console.WriteLine(_keyLegend);
-        Console.SetCursorPosition(0, BELOW_KEY_LEGEND);
+        Console.SetCursorPosition(0, _belowKeyLegend);
         foreach (var row in room.GetMapRows())
             Console.WriteLine(row);
-        Console.SetCursorPosition(SECOND_COLUMN, BELOW_KEY_LEGEND);
+        Console.SetCursorPosition(_secondColumn, _belowKeyLegend);
         foreach (var row in GetSecondColumnByRows(room, player))
         {
             Console.Write(row);
-            Console.SetCursorPosition(SECOND_COLUMN, Console.CursorTop + 1);
+            Console.SetCursorPosition(_secondColumn, Console.CursorTop + 1);
         }
-        Console.SetCursorPosition(0, BELOW_MAP);
+        Console.SetCursorPosition(0, _belowMap);
         Console.Write(_builder.ToString());
         _builder.Clear();
     }
 
     private IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
     {
-        yield return $"Turn: {GameModel.Turn:D4}";
+        yield return $"Turn: {GameModel.GetInstance().Turn:D4}";
         yield return "";
         yield return "### Player stats ###";
         yield return "Strength: " + player.Stats.Strength;

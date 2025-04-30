@@ -10,7 +10,7 @@ public class Program
     private const int MAX_PORT = 65535;
     private const string IP_ADDRESS_REGEX = @"^((\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])(?::(?:[0-9]|[1-9][0-9]{1,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$";
     
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         char? mode = null;
         int port = 5555;
@@ -19,11 +19,19 @@ public class Program
             ParseFromArgs(args, ref mode, ref port, ref address);
         else
             ParseFromConsole(ref mode, ref port, ref address);
-        Console.WriteLine(address);
-        Console.WriteLine(port);
-        Console.ReadKey(true);
-        ObsoleteGameController clientGameController = new();
-        clientGameController.Run();
+        switch (mode)
+        {
+            case 's':
+                var server = new ServerController(port);
+                server.Run();
+                break;
+            case 'c':
+                var client = new ClientController(address, port);
+                await client.Run();
+                break;
+            default:
+                throw new ArgumentException();
+        }
     }
 
     private static void Usage()

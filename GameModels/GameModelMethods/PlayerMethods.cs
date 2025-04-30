@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace ProjektowanieObiektowe.GameModels;
 
-public static partial class GameModel
+public sealed partial class GameModel
 {
-    public static void JoinGame(Player player)
+    public void JoinGame(Player player)
         => _players.Add(player);
 
-    public static void QuitGame(Player player)
+    public void QuitGame(Player player)
         => _players.Remove(player);
 }

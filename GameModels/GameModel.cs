@@ -5,25 +5,38 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace ProjektowanieObiektowe.GameModels;
 
-public static partial class GameModel
+public sealed partial class GameModel
 {
-    public static int Turn { get; private set; } = 0;
-    public static Room Room { get; private set; }
-    private static readonly List<Player> _players;
-    public static TurnSubject TurnSubject { get; private set; }
+    [JsonInclude]
+    public int Turn { get; private set; } = 0;
+    [JsonInclude]
+    public Room Room { get; private set; }
+    [JsonInclude]
+    private List<Player> _players;
+    [JsonIgnore]
+    public TurnSubject TurnSubject { get; private set; }
+    [JsonIgnore]
+    private static GameModel? _instance = null;
 
-    static GameModel()
+    public static GameModel GetInstance()
+    {
+        _instance ??= new();
+        return _instance;
+    }
+
+    private GameModel()
     {
         Room = Director.Construct(new MapBuilder());
         _players = new();
         TurnSubject = new();
     }
 
-    public static void IncreaseTurn()
+    public void IncreaseTurn()
     {
         Turn++;
         TurnSubject.Notify(Turn);

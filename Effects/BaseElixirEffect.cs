@@ -17,10 +17,10 @@ public abstract class BaseElixirEffect : IElixirEffect
     {
         _stats = stats;
         _duration = duration;
-        _start = GameModel.Turn;
+        _start = GameModel.GetInstance().Turn;
         _active = true;
         _potionName = name;
-        GameModel.TurnSubject.Attach(this);
+        GameModel.GetInstance().TurnSubject.Attach(this);
         _disposed = false;
     }
 
@@ -35,7 +35,7 @@ public abstract class BaseElixirEffect : IElixirEffect
         if (!_disposed)
         {
             if (disposing)
-                GameModel.TurnSubject.Detach(this);
+                GameModel.GetInstance().TurnSubject.Detach(this);
             _disposed = true;
         }
     }
