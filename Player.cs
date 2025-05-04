@@ -1,12 +1,15 @@
 using ProjektowanieObiektowe.Effects;
 using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.Items;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe;
 
 public class Player(ObsoleteGameController clientGameController)
 {
+    [JsonIgnore]
     private ObsoleteGameController _clientGameController = clientGameController;
+    [JsonInclude]
     private PlayerStats _baseStats = new()
     {
         Strength = 15,
@@ -16,6 +19,7 @@ public class Player(ObsoleteGameController clientGameController)
         Aggression = 0,
         Wisdom = 10
     };
+    [JsonIgnore]
     public PlayerStats Stats
     {
         get
@@ -43,11 +47,17 @@ public class Player(ObsoleteGameController clientGameController)
         }
         set => _baseStats = value;
     }
+    [JsonInclude]
     public List<IItem> Items { get; private set; } = new();
+    [JsonInclude]
     public IItem? LeftHand { get; private set; } = null;
+    [JsonInclude]
     public IItem? RightHand { get; private set; } = null;
+    [JsonInclude]
     public int Gold { get; private set; } = 0;
+    [JsonInclude]
     public int Coins { get; private set; } = 0;
+    [JsonInclude]
     public List<IElixirEffect> ElixirEffects { get; private set; } = new();
     
     public int GetDamage()

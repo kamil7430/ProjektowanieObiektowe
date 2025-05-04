@@ -12,7 +12,7 @@ public class ServerController : IDisposable
     private int _port;
     private IPEndPoint _ipEndPoint;
     private ConcurrentDictionary<int, TcpClient> _clients = [];
-    private int _nextId = 0;
+    private int[] _clientIds = new int[9];
     private object _clientsDictionarySyncPrimitive = new();
     private CancellationToken _cancellationToken = new();
     protected bool _disposed = false;
@@ -26,8 +26,6 @@ public class ServerController : IDisposable
 
     public void Run()
     {
-        Console.WriteLine(_model.Serialize());
-        Environment.Exit(-1);
         Task.Run(() => AcceptPlayers(_cancellationToken));
         while (true)
         {
@@ -68,6 +66,8 @@ public class ServerController : IDisposable
         //var bytes = Encoding.UTF8.GetBytes(msg);
         //await stream.WriteAsync(bytes);
     }
+
+    private int Get
 
     private async Task ServeClient(int id)
     {

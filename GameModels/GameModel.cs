@@ -18,7 +18,7 @@ public sealed partial class GameModel
     public Room Room { get; private set; }
     [JsonInclude]
     private List<Player> _players;
-    [JsonIgnore]
+    [JsonInclude]
     public TurnSubject TurnSubject { get; private set; }
     [JsonIgnore]
     private static GameModel? _instance = null;
