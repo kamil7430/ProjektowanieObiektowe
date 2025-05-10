@@ -6,15 +6,28 @@ namespace ProjektowanieObiektowe;
 
 public class Room
 {
-    [JsonInclude]
+    [JsonIgnore]
     public int Width;
-    [JsonInclude]
+    [JsonIgnore]
     public int Height;
     [JsonInclude]
     private Tile[,] _tiles;
-    [JsonInclude]
+    [JsonIgnore]
     private (int x, int y) _playerPosition;
+    [JsonInclude]
+    private int PlayerX
+    {
+        get => _playerPosition.x;
+        set => _playerPosition.x = value;
+    }
+    [JsonInclude]
+    private int PlayerY
+    {
+        get => _playerPosition.y;
+        set => _playerPosition.y = value;
+    }
 
+    [JsonConstructor]
     public Room(Tile[,] tiles, int x, int y)
     {
         _tiles = tiles;

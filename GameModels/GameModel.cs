@@ -29,7 +29,7 @@ public sealed partial class GameModel
         return _instance;
     }
 
-    private GameModel()
+    public GameModel()
     {
         Room = Director.Construct(new MapBuilder());
         _players = new();

@@ -34,6 +34,7 @@ public class ClientController
             var buffer = new byte[1_024_000];
             int bytesRead = await stream.ReadAsync(buffer, _token);
             string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+            Console.WriteLine(json);
             GameModel.GetInstance().Deserialize(json);
             GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, new Player(new ObsoleteGameController()));
         }
