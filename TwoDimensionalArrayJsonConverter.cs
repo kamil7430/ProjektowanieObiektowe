@@ -35,9 +35,9 @@ public class TwoDimensionalArrayJsonConverter<T> : JsonConverter<T[,]>
         foreach (var array in jsonDoc.RootElement.EnumerateArray())
         {
             int column = 0;
-            foreach (var number in array.EnumerateArray())
+            foreach (var element in array.EnumerateArray())
             {
-                grid[row, column] = JsonSerializer.Deserialize<T>(number.GetString());
+                grid[row, column] = JsonSerializer.Deserialize<T>(element.GetString());
                 column++;
             }
             row++;

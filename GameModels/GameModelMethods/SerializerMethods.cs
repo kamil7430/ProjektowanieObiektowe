@@ -16,8 +16,8 @@ public sealed partial class GameModel
         Converters = { new TwoDimensionalArrayJsonConverter<Tile>() }
     };
 
-    public string Serialize()
-        => JsonSerializer.Serialize(this, _jsonSerializerOptions);
+    public byte[] Serialize()
+        => JsonSerializer.SerializeToUtf8Bytes(this, _jsonSerializerOptions);
 
     public void Deserialize(string json)
     {
