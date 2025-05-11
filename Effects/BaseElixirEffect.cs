@@ -1,18 +1,37 @@
 using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.GameModels;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe.Effects;
 
 public abstract class BaseElixirEffect : IElixirEffect
 {
+    [JsonInclude]
     protected PlayerStats _stats;
+    [JsonInclude]
     protected PlayerStats _duration;
+    [JsonInclude]
     protected int _start;
+    [JsonInclude]
     protected bool _active;
+    [JsonInclude]
     protected string _potionName;
+    [JsonInclude]
     protected bool _disposed;
-    
+
+    [JsonConstructor]
+    protected BaseElixirEffect(PlayerStats _stats, PlayerStats _duration, int _start,
+        bool _active, string _potionName, bool _disposed)
+    {
+        this._stats = _stats;
+        this._duration = _duration;
+        this._start = _start;
+        this._active = _active;
+        this._potionName = _potionName;
+        this._disposed = _disposed;
+    }
+
     protected BaseElixirEffect(PlayerStats stats, PlayerStats duration, string name)
     {
         _stats = stats;

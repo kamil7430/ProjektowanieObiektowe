@@ -16,10 +16,10 @@ public class ObsoleteGameController
     public ObsoleteGameController()
     {
         _drawer = GameView.GetInstance();
-        _thisPlayer = new(this);
+        _thisPlayer = new();
         _handlerChain = Director.Construct(
             new KeyHandlersBuilder(_drawer, _thisPlayer, GameModel.GetInstance().Room));
-        GameModel.GetInstance().JoinGame(_thisPlayer);
+        //GameModel.GetInstance().JoinGame(_thisPlayer);
     }
     
     public void Run()
@@ -34,6 +34,6 @@ public class ObsoleteGameController
             _handlerChain.Handle(key);
         }
         _drawer.DrawGame(GameModel.GetInstance().Room, _thisPlayer);
-        GameModel.GetInstance().QuitGame(_thisPlayer);
+        //GameModel.GetInstance().QuitGame(_thisPlayer);
     }
 }

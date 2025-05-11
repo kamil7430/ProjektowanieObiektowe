@@ -8,9 +8,9 @@ namespace ProjektowanieObiektowe.GameModels;
 
 public sealed partial class GameModel
 {
-    public void JoinGame(Player player)
-        => _players.Add(player);
+    public void JoinGame(int id, Player player)
+        => Room.Players.Add(id, player);
 
-    public void QuitGame(Player player)
-        => _players.Remove(player);
+    public void QuitGame(int id)
+        => Room.Players.Remove(id);
 }

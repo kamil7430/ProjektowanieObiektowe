@@ -25,6 +25,6 @@ public sealed partial class GameModel
             ?? throw new JsonException();
         Turn = model.Turn;
         Room = model.Room;
-        _players = model._players;
+        TurnSubject = model.TurnSubject;
     }
 }

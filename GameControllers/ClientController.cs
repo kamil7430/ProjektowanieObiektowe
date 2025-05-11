@@ -12,7 +12,7 @@ public class ClientController
     private int _port;
     private IPAddress _ipAddress;
     private IPEndPoint _ipEndPoint;
-    private CancellationToken _token;
+    private CancellationToken _token = new();
 
     public ClientController(IPAddress ipAddress, int port)
     {
@@ -36,7 +36,7 @@ public class ClientController
             string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
             Console.WriteLine(json);
             GameModel.GetInstance().Deserialize(json);
-            GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, new Player(new ObsoleteGameController()));
+            GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, new Player());
             Thread.Sleep(1000);
         }
     }

@@ -1,10 +1,18 @@
 using ProjektowanieObiektowe.GameModels;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe.GameModels.Subjects;
 
 public class TurnSubject
 {
-    private readonly List<ITurnObserver> _observers = new();
+    [JsonInclude]
+    private readonly List<ITurnObserver> _observers;
+
+    [JsonConstructor]
+    public TurnSubject(List<ITurnObserver> _observers = null!)
+    {
+        this._observers = _observers ?? [];
+    }
 
     public void Attach(ITurnObserver turnObserver) => _observers.Add(turnObserver);
 

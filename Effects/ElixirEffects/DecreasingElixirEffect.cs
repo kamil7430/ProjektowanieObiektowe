@@ -1,13 +1,30 @@
 ﻿using System;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe.Effects.ElixirEffects;
 
 public class DecreasingElixirEffect : BaseElixirEffect
 {
+    [JsonInclude]
     private int _turnsElapsed;
+    [JsonInclude]
     private int _maxDuration;
+    [JsonInclude]
     private PlayerStats _baseStats;
+    [JsonInclude]
     private PlayerStats _baseDuration;
+
+    [JsonConstructor]
+    private DecreasingElixirEffect(PlayerStats _stats, PlayerStats _duration, int _start,
+        bool _active, string _potionName, bool _disposed, int _turnsElapsed, int _maxDuration,
+        PlayerStats _baseStats, PlayerStats _baseDuration)
+        : base(_stats, _duration, _start, _active, _potionName, _disposed) 
+    {
+        this._turnsElapsed = _turnsElapsed;
+        this._maxDuration = _maxDuration;
+        this._baseStats = _baseStats;
+        this._baseDuration = _baseDuration;
+    }
 
     public DecreasingElixirEffect(PlayerStats stats, PlayerStats duration, string name) : base(stats, duration, name) 
     {

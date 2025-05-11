@@ -7,34 +7,21 @@ namespace ProjektowanieObiektowe;
 public class Room
 {
     [JsonInclude]
-    public int Width;
+    public int Width { get; private set; }
     [JsonInclude]
-    public int Height;
+    public int Height { get; private set; }
     [JsonInclude]
     private Tile[,] _tiles;
-    [JsonIgnore]
-    private (int x, int y) _playerPosition;
     [JsonInclude]
-    private int PlayerX
-    {
-        get => _playerPosition.x;
-        set => _playerPosition.x = value;
-    }
-    [JsonInclude]
-    private int PlayerY
-    {
-        get => _playerPosition.y;
-        set => _playerPosition.y = value;
-    }
+    public Dictionary<int, Player> Players { get; private set; }
 
     [JsonConstructor]
-    public Room(int Width, int Height, Tile[,] _tiles, int PlayerX, int PlayerY)
+    public Room(int Width, int Height, Tile[,] _tiles, Dictionary<int, Player> Players = null!)
     {
         this.Width = Width;
         this.Height = Height;
         this._tiles = _tiles;
-        _playerPosition.x = PlayerX;
-        _playerPosition.y = PlayerY;
+        this.Players = Players ?? [];
     }
     
     public IEnumerable<string> GetMapRows()
@@ -44,15 +31,16 @@ public class Room
         {
             for (int i = 0; i < Width; i++)
                 mapRow[i] = _tiles[i, j].GetMapChar();
-            if (j == _playerPosition.y)
-                mapRow[_playerPosition.x] = '&'; // ten dziwny znak nie działa mi na Win11
+            foreach (var player in Players)
+                if (j == player.Value.PlayerPosition.y)
+                    mapRow[player.Value.PlayerPosition.x] = '&'; // ten dziwny znak nie działa mi na Win11
             yield return new string(mapRow);
         }
     }
     
-    public bool PlayerMove(ConsoleKey direction)
+    public bool PlayerMove(int id, ConsoleKey direction)
     {
-        (int x, int y) newPos = _playerPosition;
+        (int x, int y) newPos = Players[id].PlayerPosition;
         switch (direction)
         {
             case ConsoleKey.W:
@@ -74,43 +62,43 @@ public class Room
             return false;
         if (_tiles[newPos.x, newPos.y].IsNotPassable)
             return false;
-        _playerPosition = newPos;
+        Players[id].PlayerPosition = newPos;
         return true;
     }
 
-    public bool IsPlayerNearItems()
-        => _tiles[_playerPosition.x, _playerPosition.y].AreItemsOnTile();
+    public bool IsPlayerNearItems(int id)
+        => _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y].AreItemsOnTile();
 
-    public IEnumerable<IItem> GetItemsNearPlayer()
-        => _tiles[_playerPosition.x, _playerPosition.y].GetItemsOnTile();
+    public IEnumerable<IItem> GetItemsNearPlayer(int id)
+        => _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y].GetItemsOnTile();
 
-    public void RemoveItemFromFloor(IItem item)
-        => _tiles[_playerPosition.x, _playerPosition.y].RemoveItemFromTile(item);
+    public void RemoveItemFromFloor(int id, IItem item)
+        => _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y].RemoveItemFromTile(item);
 
-    public void PutItemOnFloor(IItem item)
-        => _tiles[_playerPosition.x, _playerPosition.y].AddItemToTile(item);
+    public void PutItemOnFloor(int id, IItem item)
+        => _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y].AddItemToTile(item);
     
-    public IEnumerable<(char relativePosition, IEnemy enemy)> GetEnemiesNearPlayer()
+    public IEnumerable<(char relativePosition, IEnemy enemy)> GetEnemiesNearPlayer(int id)
     {
-        if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy != null)
-            yield return ('W', _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy!);
-        if (_playerPosition.x < Width - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy != null)
-            yield return ('E', _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy!);
-        if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy != null)
-            yield return ('N', _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy!);
-        if (_playerPosition.y < Height - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy != null)
-            yield return ('S', _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy!);
+        if (Players[id].PlayerPosition.x > 0 && _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].Enemy != null)
+            yield return ('W', _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].Enemy!);
+        if (Players[id].PlayerPosition.x < Width - 1 && _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].Enemy != null)
+            yield return ('E', _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].Enemy!);
+        if (Players[id].PlayerPosition.y > 0 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].Enemy != null)
+            yield return ('N', _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].Enemy!);
+        if (Players[id].PlayerPosition.y < Height - 1 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy != null)
+            yield return ('S', _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy!);
     }
 
-    public void RemoveEnemy(IEnemy enemy)
+    public void RemoveEnemy(int id, IEnemy enemy)
     {
-        if (_playerPosition.x > 0 && _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy == enemy)
-            _tiles[_playerPosition.x - 1, _playerPosition.y].Enemy = null;
-        if (_playerPosition.x < Width - 1 && _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy == enemy)
-            _tiles[_playerPosition.x + 1, _playerPosition.y].Enemy = null;
-        if (_playerPosition.y > 0 && _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy == enemy)
-            _tiles[_playerPosition.x, _playerPosition.y - 1].Enemy = null;
-        if (_playerPosition.y < Height - 1 && _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy == enemy)
-            _tiles[_playerPosition.x, _playerPosition.y + 1].Enemy = null;
+        if (Players[id].PlayerPosition.x > 0 && _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].Enemy == enemy)
+            _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].Enemy = null;
+        if (Players[id].PlayerPosition.x < Width - 1 && _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].Enemy == enemy)
+            _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].Enemy = null;
+        if (Players[id].PlayerPosition.y > 0 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].Enemy == enemy)
+            _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].Enemy = null;
+        if (Players[id].PlayerPosition.y < Height - 1 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy == enemy)
+            _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy = null;
     }
 }

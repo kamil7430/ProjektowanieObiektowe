@@ -5,10 +5,10 @@ using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe;
 
-public class Player(ObsoleteGameController clientGameController)
+public class Player
 {
     [JsonIgnore]
-    private ObsoleteGameController _clientGameController = clientGameController;
+    private ObsoleteGameController _clientGameController;
     [JsonInclude]
     private PlayerStats _baseStats = new()
     {
@@ -59,7 +59,29 @@ public class Player(ObsoleteGameController clientGameController)
     public int Coins { get; private set; } = 0;
     [JsonInclude]
     public List<IElixirEffect> ElixirEffects { get; private set; } = new();
-    
+    [JsonInclude]
+    public (int x, int y) PlayerPosition { get; set; }
+
+    [JsonConstructor]
+    public Player(PlayerStats _baseStats, List<IItem> Items, IItem? LeftHand, IItem? RightHand, 
+        int Gold, int Coins, List<IElixirEffect> ElixirEffects, (int, int) PlayerPosition)
+    {
+        _clientGameController = new();
+        this._baseStats = _baseStats;
+        this.Items = Items;
+        this.LeftHand = LeftHand;
+        this.RightHand = RightHand;
+        this.Gold = Gold;
+        this.Coins = Coins;
+        this.ElixirEffects = ElixirEffects;
+        this.PlayerPosition = PlayerPosition;
+    }
+
+    public Player()
+    {
+        _clientGameController = new();
+    }
+
     public int GetDamage()
     {
         int damage = 0;

@@ -181,6 +181,6 @@ public class MapBuilder : IBuilder<Room>
                     throw new PlayerNotPlaceableException();
             }
         }
-        return new Room(ROOM_WIDTH, ROOM_HEIGHT, _tiles, x, y);
+        return new Room(ROOM_WIDTH, ROOM_HEIGHT, _tiles);
     }
 }

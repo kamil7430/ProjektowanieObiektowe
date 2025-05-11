@@ -17,8 +17,6 @@ public sealed partial class GameModel
     [JsonInclude]
     public Room Room { get; private set; }
     [JsonInclude]
-    private List<Player> _players;
-    [JsonInclude]
     public TurnSubject TurnSubject { get; private set; }
     [JsonIgnore]
     private static GameModel? _instance = null;
@@ -32,7 +30,6 @@ public sealed partial class GameModel
     public GameModel()
     {
         Room = Director.Construct(new MapBuilder());
-        _players = new();
         TurnSubject = new();
     }
 
