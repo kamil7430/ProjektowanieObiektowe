@@ -1,10 +1,13 @@
-﻿namespace ProjektowanieObiektowe.Items.Moneys;
+﻿using System.Text.Json.Serialization;
+
+namespace ProjektowanieObiektowe.Items.Moneys;
 
 public class Gold : Money
 {
     public Gold() : base(-1) { }
-    
-    public Gold(int amount = -1) : base(amount) { }
+
+    [JsonConstructor]
+    public Gold(int _amount = -1) : base(_amount) { }
     
     public override (int coins, int gold) GetMoneyValue() => (0, _amount);
 

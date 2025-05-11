@@ -1,7 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace ProjektowanieObiektowe.Items.Decorators.WeaponDecorators.StatsWeaponDecorators;
 
 public class OfKnowledgeWeaponDecorator : WeaponDecorator
 {
+    [JsonInclude]
     private int _wisdom;
 
     public OfKnowledgeWeaponDecorator(IWeapon weapon) : base(weapon)
@@ -9,9 +12,10 @@ public class OfKnowledgeWeaponDecorator : WeaponDecorator
         _wisdom = Random.Shared.Next(MAX_RANDOM_ATTRIBUTE_EXCL);
     }
 
-    public OfKnowledgeWeaponDecorator(IWeapon weapon, int wisdom) : base(weapon)
+    [JsonConstructor]
+    public OfKnowledgeWeaponDecorator(IWeapon _weapon, int _wisdom) : base(_weapon)
     {
-        _wisdom = wisdom;
+        this._wisdom = _wisdom;
     }
 
     public override PlayerStats GetEffects()

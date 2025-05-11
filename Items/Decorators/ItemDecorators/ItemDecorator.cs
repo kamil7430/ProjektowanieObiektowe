@@ -1,12 +1,15 @@
 ﻿using ProjektowanieObiektowe.Attacks;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe.Items.Decorators.ItemDecorators;
 
-public abstract class ItemDecorator(IItem item) : IItem
+public abstract class ItemDecorator(IItem _item) : IItem
 {
+    [JsonIgnore]
     protected const int MAX_RANDOM_ATTRIBUTE_EXCL = 21;
-    
-    protected IItem _item = item;
+
+    [JsonInclude]
+    protected IItem _item = _item;
 
     public virtual bool IsElixir() => _item.IsElixir();
 

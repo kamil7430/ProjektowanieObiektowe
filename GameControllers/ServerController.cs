@@ -72,15 +72,18 @@ public class ServerController : IDisposable
     {
         try
         {
-            while (!token.IsCancellationRequested && _clients.TryGetValue(id, out var client) && client.Connected)
+            while (!token.IsCancellationRequested && _clients.TryGetValue(id, out var client))
             {
                 await using NetworkStream stream = client.GetStream();
-                var buffer = new byte[10240];
-                int received = await stream.ReadAsync(buffer, token);
-                string json = Encoding.UTF8.GetString(buffer, 0, received);
-                Console.WriteLine(json);
-                var request = JsonSerializer.Deserialize<ClientRequest>(json);
-                await request.Handle(stream, token);
+                var buffer = new byte[10_240];
+                while (!token.IsCancellationRequested && client.Connected)
+                {
+                    int received = await stream.ReadAsync(buffer, token);
+                    string json = Encoding.UTF8.GetString(buffer, 0, received);
+                    Console.WriteLine(json);
+                    var request = JsonSerializer.Deserialize<ClientRequest>(json);
+                    await request.Handle(stream, token);
+                }
             }
         }
         catch (OperationCanceledException) { }
@@ -88,6 +91,7 @@ public class ServerController : IDisposable
         {
             Console.WriteLine(e);
         }
+        Console.WriteLine("wychodze");
         RemoveClient(id);
     }
 

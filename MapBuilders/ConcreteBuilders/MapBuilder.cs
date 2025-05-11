@@ -7,8 +7,8 @@ namespace ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 
 public class MapBuilder : IBuilder<Room>
 {
-    private const int ROOM_WIDTH = 3;
-    private const int ROOM_HEIGHT = 3;
+    private const int ROOM_WIDTH = 41;
+    private const int ROOM_HEIGHT = 21;
     private const int MIN_CHAMBERS_INCL = 3;
     private const int MAX_CHAMBERS_EXCL = 7;
     private const int MIN_CHAMBER_SIZE_INCL = 2;
@@ -181,6 +181,6 @@ public class MapBuilder : IBuilder<Room>
                     throw new PlayerNotPlaceableException();
             }
         }
-        return new Room(_tiles, x, y);
+        return new Room(ROOM_WIDTH, ROOM_HEIGHT, _tiles, x, y);
     }
 }

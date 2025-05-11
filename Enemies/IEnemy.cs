@@ -1,5 +1,10 @@
+using ProjektowanieObiektowe.Enemies.Monsters;
+using System.Text.Json.Serialization;
+
 namespace ProjektowanieObiektowe.Enemies;
 
+[JsonDerivedType(typeof(Goblin), 0)]
+[JsonDerivedType(typeof(Ork), 1)]
 public interface IEnemy : IMapEntity
 {
     public int Health { get; set; }

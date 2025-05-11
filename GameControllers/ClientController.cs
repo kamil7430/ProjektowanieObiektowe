@@ -37,6 +37,7 @@ public class ClientController
             Console.WriteLine(json);
             GameModel.GetInstance().Deserialize(json);
             GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, new Player(new ObsoleteGameController()));
+            Thread.Sleep(1000);
         }
     }
 }

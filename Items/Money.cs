@@ -1,17 +1,21 @@
 ﻿using ProjektowanieObiektowe.Attacks;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe.Items;
 
 public abstract class Money : IItem, INotWeapon
 {
+    [JsonIgnore]
     private const int MAX_RANDOM_AMOUNT_EXCL = 31;
+    [JsonInclude]
     protected int _amount;
 
-    protected Money(int amount = -1)
+    [JsonConstructor]
+    protected Money(int _amount = -1)
     {
-        if (amount < 0)
-            amount = Random.Shared.Next(MAX_RANDOM_AMOUNT_EXCL);
-        _amount = amount;
+        if (_amount < 0)
+            _amount = Random.Shared.Next(MAX_RANDOM_AMOUNT_EXCL);
+        this._amount = _amount;
     }
     
     public virtual bool IsElixir() => false;

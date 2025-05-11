@@ -1,8 +1,11 @@
+using System.Text.Json.Serialization;
+
 namespace ProjektowanieObiektowe.Items.Decorators.WeaponDecorators.AttackWeaponDecorators;
 
 public class BluntWeaponDecorator : WeaponDecorator
 {
-    public BluntWeaponDecorator(IWeapon weapon) : base(weapon) { }
+    [JsonConstructor]
+    public BluntWeaponDecorator(IWeapon _weapon) : base(_weapon) { }
 
     public override int Attack() => (int)Math.Ceiling((double)_weapon.Attack() / 2);
 

@@ -1,7 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace ProjektowanieObiektowe.Items.Decorators.WeaponDecorators.StatsWeaponDecorators;
 
 public class QuickfingersWeaponDecorator : WeaponDecorator
 {
+    [JsonInclude]
     private int _agility;
 
     public QuickfingersWeaponDecorator(IWeapon weapon) : base(weapon)
@@ -9,9 +12,10 @@ public class QuickfingersWeaponDecorator : WeaponDecorator
         _agility = Random.Shared.Next(MAX_RANDOM_ATTRIBUTE_EXCL);
     }
 
-    public QuickfingersWeaponDecorator(IWeapon weapon, int agility) : base(weapon)
+    [JsonConstructor]
+    public QuickfingersWeaponDecorator(IWeapon _weapon, int _agility) : base(_weapon)
     {
-        _agility = agility;
+        this._agility = _agility;
     }
 
     public override PlayerStats GetEffects()

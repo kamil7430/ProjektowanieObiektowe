@@ -6,9 +6,9 @@ namespace ProjektowanieObiektowe;
 
 public class Room
 {
-    [JsonIgnore]
+    [JsonInclude]
     public int Width;
-    [JsonIgnore]
+    [JsonInclude]
     public int Height;
     [JsonInclude]
     private Tile[,] _tiles;
@@ -28,13 +28,13 @@ public class Room
     }
 
     [JsonConstructor]
-    public Room(Tile[,] tiles, int x, int y)
+    public Room(int Width, int Height, Tile[,] _tiles, int PlayerX, int PlayerY)
     {
-        _tiles = tiles;
-        _playerPosition.x = x;
-        _playerPosition.y = y;
-        Height = _tiles.GetLength(0);
-        Width = _tiles.GetLength(1);
+        this.Width = Width;
+        this.Height = Height;
+        this._tiles = _tiles;
+        _playerPosition.x = PlayerX;
+        _playerPosition.y = PlayerY;
     }
     
     public IEnumerable<string> GetMapRows()

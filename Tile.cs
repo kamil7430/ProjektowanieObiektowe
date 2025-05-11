@@ -1,20 +1,26 @@
 using ProjektowanieObiektowe.Items;
 using ProjektowanieObiektowe.Enemies;
+using System.Text.Json.Serialization;
 
 namespace ProjektowanieObiektowe;
 
 public class Tile
 {
+    [JsonInclude]
     public IEnemy? Enemy { get; set; }
+    [JsonInclude]
     private List<IItem>? _items;
+    [JsonInclude]
     public bool IsWall { private get; set; }
+    [JsonIgnore]
     public bool IsNotPassable => IsWall || Enemy != null;
 
-    public Tile(bool isWall, IEnemy? enemy = null, IEnumerable<IItem>? items = null)
+    [JsonConstructor]
+    public Tile(bool IsWall, IEnemy? Enemy = null, List<IItem>? _items = null)
     {
-        IsWall = isWall;
-        Enemy = enemy;
-        _items = items?.ToList();
+        this.IsWall = IsWall;
+        this.Enemy = Enemy;
+        this._items = _items;
     }
 
     public bool AreItemsOnTile() => _items?.Count > 0;

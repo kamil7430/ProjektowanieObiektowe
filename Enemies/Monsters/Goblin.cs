@@ -1,8 +1,14 @@
+using System.Text.Json.Serialization;
+
 namespace ProjektowanieObiektowe.Enemies.Monsters;
 
 public class Goblin : Monster
 {
     public override string ToString() => ShortName + base.ToString();
+
+    [JsonConstructor]
+    public Goblin(string ShortName, int Health, int Attack, int Armor) 
+        : base(ShortName, Health, Attack, Armor) { }
 
     public Goblin()
     {
