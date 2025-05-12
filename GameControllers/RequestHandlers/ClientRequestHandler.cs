@@ -26,8 +26,10 @@ public static class ClientRequestHandler
     private static async Task HandleGameStatus(NetworkStream stream, CancellationToken token)
     {
         var model = GameModel.GetInstance().Serialize();
+        var jsonSize = JsonSerializer.SerializeToUtf8Bytes(model.Length);
         try
         {
+            await stream.WriteAsync(jsonSize, token);
             await stream.WriteAsync(model, token);
         }
         catch (OperationCanceledException) { }

@@ -31,7 +31,7 @@ public class EquipKeyHandler : BaseKeyHandler
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
-        _drawer.DrawGame(_room, _id);
+        _drawer.DrawGame(_id);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());

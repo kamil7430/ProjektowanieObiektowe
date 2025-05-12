@@ -31,8 +31,9 @@ public sealed class GameView
         Console.Write(Director.Construct(new ManualBuilder()));
     }
 
-    public void DrawGame(Room room, int id)
+    public void DrawGame(int id)
     {
+        Room room = GameModel.GetInstance().Room;
         Player player = GameModel.GetInstance().Room.Players[id];
         _secondColumn = room.Width + 2;
         _belowMap = _belowKeyLegend + room.Height + 1;

@@ -31,7 +31,7 @@ public class AttackKeyHandler : BaseKeyHandler
     private void BeginAttack()
     {
         _drawer.UpdateMessage("Type a letter corresponding to the direction\nof the enemy you want to attack.");
-        _drawer.DrawGame(_room, _id);
+        _drawer.DrawGame(_id);
         char direction = Console.ReadKey(true).KeyChar.ToString().ToUpper()[0];
         (char, IEnemy)? enemyTuple = _room.GetEnemiesNearPlayer(_id).FirstOrDefault(x => x.relativePosition == direction);
         if (enemyTuple.Value.Item2 == null)

@@ -30,7 +30,7 @@ public abstract class BaseKeyHandler : IKeyHandler
     protected ConsoleKey ReadKey(string message)
     {
         _drawer.UpdateMessage(message);
-        _drawer.DrawGame(_room, _id);
+        _drawer.DrawGame(_id);
         return Console.ReadKey(true).Key;
     }
 }

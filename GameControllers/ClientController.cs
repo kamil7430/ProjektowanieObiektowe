@@ -39,12 +39,20 @@ public class ClientController
     {
         var request = new ClientRequest(ClientRequestType.GameStatus);
         await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
-        var buffer = new byte[1_024_000];
+        var buffer = new byte[64_000];
         int bytesRead = await stream.ReadAsync(buffer, _token);
-        string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
-        //Console.WriteLine(json);
+        int jsonSize = JsonSerializer.Deserialize<int>(Encoding.UTF8.GetString(buffer, 0, bytesRead));
+        StringBuilder jsonBuilder = new();
+        int sumOfBytes = 0;
+        while (sumOfBytes < jsonSize)
+        {
+            bytesRead = await stream.ReadAsync(buffer, _token);
+            jsonBuilder.Append(Encoding.UTF8.GetString(buffer, 0, bytesRead));
+            sumOfBytes += bytesRead;
+        }
+        string json = jsonBuilder.ToString();
         GameModel.GetInstance().Deserialize(json);
-        GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, _id);
+        GameView.GetInstance().DrawGame(_id);
         if (GameModel.GetInstance().Room.Players[_id].Stats.Health <= 0)
             return false;
         Thread.Sleep(1000);
@@ -59,6 +67,6 @@ public class ClientController
         int bytesRead = await stream.ReadAsync(buffer, _token);
         string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
         var reply = JsonSerializer.Deserialize<InitialRequestReply>(json);
-        _id = reply.Id;
+        _id = reply?.Id ?? throw new IOException();
     }
 }

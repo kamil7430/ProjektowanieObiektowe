@@ -30,7 +30,7 @@ public class PickUpKeyHandler : BaseKeyHandler
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to pick up.");
-        _drawer.DrawGame(_room, _id);
+        _drawer.DrawGame(_id);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
