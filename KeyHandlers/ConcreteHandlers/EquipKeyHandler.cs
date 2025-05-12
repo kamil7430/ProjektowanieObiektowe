@@ -9,8 +9,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class EquipKeyHandler : BaseKeyHandler
 {
-    public EquipKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings)
-        : base(next, drawer, player, room)
+    public EquipKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings)
+        : base(next, drawer, id, room)
     {
         _consoleKey = keyMappings.EquipKey;
     }
@@ -31,7 +31,7 @@ public class EquipKeyHandler : BaseKeyHandler
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
-        _drawer.DrawGame(_room, _player);
+        _drawer.DrawGame(_room, _id);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());

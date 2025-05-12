@@ -2,8 +2,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DropAllKeyHandler : BaseKeyHandler
 {
-    public DropAllKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, player, room)
+    public DropAllKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
+        : base(next, drawer, id, room)
     {
         _consoleKey = keyMappings.DropAllKey;
     }
@@ -22,7 +22,7 @@ public class DropAllKeyHandler : BaseKeyHandler
             {
                 var item = _player.Items[0];
                 _player.RemoveFromInventory(item);
-                _room.PutItemOnFloor(item);
+                _room.PutItemOnFloor(_id, item);
                 count++;
             }
             _drawer.UpdateMessage($"Dropped {count} items.");

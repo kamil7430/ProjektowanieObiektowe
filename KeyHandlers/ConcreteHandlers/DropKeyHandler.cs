@@ -8,8 +8,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DropKeyHandler : BaseKeyHandler
 {
-    public DropKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings)
-        : base(next, drawer, player, room)
+    public DropKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings)
+        : base(next, drawer, id, room)
     {
         _consoleKey = keyMappings.DropKey;
     }
@@ -30,7 +30,7 @@ public class DropKeyHandler : BaseKeyHandler
             return;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drop.");
-        _drawer.DrawGame(_room, _player);
+        _drawer.DrawGame(_room, _id);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
@@ -41,7 +41,7 @@ public class DropKeyHandler : BaseKeyHandler
             }
             var item = _player.Items[choice];
             _player.RemoveFromInventory(item);
-            _room.PutItemOnFloor(item);
+            _room.PutItemOnFloor(_id, item);
             _drawer.UpdateMessage($"Dropped item {item.ToString()}");
         }
         catch (FormatException)

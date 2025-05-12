@@ -31,8 +31,9 @@ public sealed class GameView
         Console.Write(Director.Construct(new ManualBuilder()));
     }
 
-    public void DrawGame(Room room, Player player)
+    public void DrawGame(Room room, int id)
     {
+        Player player = GameModel.GetInstance().Room.Players[id];
         _secondColumn = room.Width + 2;
         _belowMap = _belowKeyLegend + room.Height + 1;
         Console.Clear();
@@ -41,7 +42,7 @@ public sealed class GameView
         foreach (var row in room.GetMapRows())
             Console.WriteLine(row);
         Console.SetCursorPosition(_secondColumn, _belowKeyLegend);
-        foreach (var row in GetSecondColumnByRows(room, player))
+        foreach (var row in GetSecondColumnByRows(room, id))
         {
             Console.Write(row);
             Console.SetCursorPosition(_secondColumn, Console.CursorTop + 1);
@@ -51,8 +52,9 @@ public sealed class GameView
         _builder.Clear();
     }
 
-    private IEnumerable<string> GetSecondColumnByRows(Room room, Player player)
+    private IEnumerable<string> GetSecondColumnByRows(Room room, int id)
     {
+        Player player = GameModel.GetInstance().Room.Players[id];
         yield return $"Turn: {GameModel.GetInstance().Turn:D4}";
         yield return "";
         yield return "### Player stats ###";
@@ -96,7 +98,7 @@ public sealed class GameView
                 i++;
             }
         }
-        var nearItems = room.GetItemsNearPlayer().ToList();
+        var nearItems = room.GetItemsNearPlayer(id).ToList();
         if (nearItems.Count > 0)
         {
             yield return "";
@@ -108,7 +110,7 @@ public sealed class GameView
                 i++;
             }
         }
-        var nearEnemies = room.GetEnemiesNearPlayer().ToList();
+        var nearEnemies = room.GetEnemiesNearPlayer(id).ToList();
         if (nearEnemies.Count > 0)
         {
             yield return "";

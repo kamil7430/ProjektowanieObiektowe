@@ -7,8 +7,6 @@ namespace ProjektowanieObiektowe;
 
 public class Player
 {
-    [JsonIgnore]
-    private ObsoleteGameController _clientGameController;
     [JsonInclude]
     private PlayerStats _baseStats = new()
     {
@@ -66,7 +64,6 @@ public class Player
     public Player(PlayerStats _baseStats, List<IItem> Items, IItem? LeftHand, IItem? RightHand, 
         int Gold, int Coins, List<IElixirEffect> ElixirEffects, (int, int) PlayerPosition)
     {
-        _clientGameController = new();
         this._baseStats = _baseStats;
         this.Items = Items;
         this.LeftHand = LeftHand;
@@ -77,9 +74,9 @@ public class Player
         this.PlayerPosition = PlayerPosition;
     }
 
-    public Player()
+    public Player((int, int) playerPosition)
     {
-        _clientGameController = new();
+        PlayerPosition = playerPosition;
     }
 
     public int GetDamage()
@@ -212,10 +209,5 @@ public class Player
         }
         _baseStats += effect.GetPermanentEffects();
         ElixirEffects.Add(effect);
-    }
-
-    public void Die()
-    {
-        _clientGameController.Exited = true;
     }
 }

@@ -14,8 +14,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class AttackKeyHandler : BaseKeyHandler
 {
-    public AttackKeyHandler(IKeyHandler next, GameView drawer, Player player, Room room, KeyMappings keyMappings)
-        : base(next, drawer, player, room)
+    public AttackKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings)
+        : base(next, drawer, id, room)
     {
         _consoleKey = keyMappings.AttackKey;
     }
@@ -31,9 +31,9 @@ public class AttackKeyHandler : BaseKeyHandler
     private void BeginAttack()
     {
         _drawer.UpdateMessage("Type a letter corresponding to the direction\nof the enemy you want to attack.");
-        _drawer.DrawGame(_room, _player);
+        _drawer.DrawGame(_room, _id);
         char direction = Console.ReadKey(true).KeyChar.ToString().ToUpper()[0];
-        (char, IEnemy)? enemyTuple = _room.GetEnemiesNearPlayer().Where(x => x.relativePosition == direction).FirstOrDefault();
+        (char, IEnemy)? enemyTuple = _room.GetEnemiesNearPlayer(_id).FirstOrDefault(x => x.relativePosition == direction);
         if (enemyTuple.Value.Item2 == null)
         {
             _drawer.UpdateMessage($"There is no enemy in direction of \"{direction}\"!");
@@ -44,15 +44,15 @@ public class AttackKeyHandler : BaseKeyHandler
         switch (attackType)
         {
             case ConsoleKey.D1:
-                messages = FightController.Fight(enemyTuple.Value.Item2, _player, 
+                messages = FightController.Fight(enemyTuple.Value.Item2, _id, 
                     _room, new NormalAttackVisitorFactory());
                 break;
             case ConsoleKey.D2:
-                messages = FightController.Fight(enemyTuple.Value.Item2, _player,
+                messages = FightController.Fight(enemyTuple.Value.Item2, _id,
                     _room, new QuietAttackVisitorFactory());
                 break;
             case ConsoleKey.D3:
-                messages = FightController.Fight(enemyTuple.Value.Item2, _player,
+                messages = FightController.Fight(enemyTuple.Value.Item2, _id,
                     _room, new MagicAttackVisitorFactory());
                 break;
             default:

@@ -7,14 +7,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.Fights;
 
 public static class FightController
 {
-    public static string Fight<T>(IEnemy enemy, Player player, Room room, 
+    public static string Fight<T>(IEnemy enemy, int id, Room room, 
         IAttackVisitorFactory<T> factory) where T : IAttackVisitor
     {
+        Player player = GameModel.GetInstance().Room.Players[id];
         StringBuilder builder = new();
         builder.Append($"Player uses {factory.ToString()} attack!\n");
 
@@ -36,7 +38,7 @@ public static class FightController
         if (enemy.Health <= 0)
         {
             builder.Append($"{enemy.ShortName} has died!");
-            room.RemoveEnemy(enemy);
+            room.RemoveEnemy(id, enemy);
         }
         else
         {
@@ -47,7 +49,6 @@ public static class FightController
             if (player.Stats.Health <= 0)
             {
                 builder.Append("Player has died!\nGame over!!!");
-                player.Die();
             }
         }
 

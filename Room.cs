@@ -101,4 +101,15 @@ public class Room
         if (Players[id].PlayerPosition.y < Height - 1 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy == enemy)
             _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy = null;
     }
+
+    public (int x, int y) GetRandomPassableTile()
+    {
+        (int x, int y) pos;
+        do
+        {
+            pos.x = Random.Shared.Next(Width);
+            pos.y = Random.Shared.Next(Height);
+        } while (!_tiles[pos.x, pos.y].IsNotPassable);
+        return pos;
+    }
 }

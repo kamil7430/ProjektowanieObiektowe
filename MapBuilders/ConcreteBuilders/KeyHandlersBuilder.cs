@@ -16,14 +16,14 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     private bool _elixirs = false;
     private bool _enemies = false;
     private readonly GameView _drawer;
-    private readonly Player _player;
+    private readonly int _id;
     private readonly Room _room;
     private readonly KeyMappings _keyMappings;
 
-    public KeyHandlersBuilder(GameView drawer, Player player, Room room, KeyMappings? keyMappings = null)
+    public KeyHandlersBuilder(GameView drawer, int id, Room room, KeyMappings? keyMappings = null)
     {
         _drawer = drawer;
-        _player = player;
+        _id = id;
         _room = room;
         _keyMappings = keyMappings ?? new();
     }
@@ -51,30 +51,30 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     public IKeyHandler GetResult()
     {
         IKeyHandler prev = new DefaultKeyHandler();
-        prev = new ExitKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+        prev = new ExitKeyHandler(prev, _drawer, _id, _room, _keyMappings);
         if (_enemies)
         {
-            prev = new AttackKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+            prev = new AttackKeyHandler(prev, _drawer, _id, _room, _keyMappings);
         }
         if (_elixirs)
         {
-            prev = new DrinkElixirKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+            prev = new DrinkElixirKeyHandler(prev, _drawer, _id, _room, _keyMappings);
         }
         if (_weapons) ;
         if (_items)
         {
-            prev = new DropAllKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new DropKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new UnequipKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new PickUpKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new EquipKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+            prev = new DropAllKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new DropKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new UnequipKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new PickUpKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new EquipKeyHandler(prev, _drawer, _id, _room, _keyMappings);
         }
         if (_movement)
         {
-            prev = new MoveWestKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new MoveSouthKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new MoveEastKeyHandler(prev, _drawer, _player, _room, _keyMappings);
-            prev = new MoveNorthKeyHandler(prev, _drawer, _player, _room, _keyMappings);
+            prev = new MoveWestKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new MoveSouthKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new MoveEastKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new MoveNorthKeyHandler(prev, _drawer, _id, _room, _keyMappings);
         }
         return prev;
     }

@@ -4,11 +4,13 @@ using System.Text;
 using System.Text.Json;
 using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.TcpRequests;
+using ProjektowanieObiektowe.TcpRequests.ReplyStructs;
 
 namespace ProjektowanieObiektowe.GameControllers;
 
 public class ClientController
 {
+    private int _id;
     private int _port;
     private IPAddress _ipAddress;
     private IPEndPoint _ipEndPoint;
@@ -26,18 +28,37 @@ public class ClientController
         using TcpClient client = new();
         await client.ConnectAsync(_ipEndPoint, _token);
         await using NetworkStream stream = client.GetStream();
+        await InitializeController(stream);
+        bool inGame;
+        do
+            inGame = await MainLoop(stream);
+        while (inGame);
+    }
 
-        while (true)
-        {
-            var request = new ClientRequest(ClientRequestType.GameStatus);
-            await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
-            var buffer = new byte[1_024_000];
-            int bytesRead = await stream.ReadAsync(buffer, _token);
-            string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
-            Console.WriteLine(json);
-            GameModel.GetInstance().Deserialize(json);
-            GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, new Player());
-            Thread.Sleep(1000);
-        }
+    private async Task<bool> MainLoop(NetworkStream stream)
+    {
+        var request = new ClientRequest(ClientRequestType.GameStatus);
+        await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
+        var buffer = new byte[1_024_000];
+        int bytesRead = await stream.ReadAsync(buffer, _token);
+        string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+        //Console.WriteLine(json);
+        GameModel.GetInstance().Deserialize(json);
+        GameView.GetInstance().DrawGame(GameModel.GetInstance().Room, _id);
+        if (GameModel.GetInstance().Room.Players[_id].Stats.Health <= 0)
+            return false;
+        Thread.Sleep(1000);
+        return true;
+    }
+
+    private async Task InitializeController(NetworkStream stream)
+    {
+        var request = new ClientRequest(ClientRequestType.Initial);
+        await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
+        var buffer = new byte[1_024];
+        int bytesRead = await stream.ReadAsync(buffer, _token);
+        string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+        var reply = JsonSerializer.Deserialize<InitialRequestReply>(json);
+        _id = reply.Id;
     }
 }

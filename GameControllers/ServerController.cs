@@ -17,10 +17,9 @@ public class ServerController : IDisposable
     private IPEndPoint _ipEndPoint;
     private ConcurrentDictionary<int, TcpClient> _clients = [];
     private int _nextId = -1;
-    private object _clientsDictionarySyncPrimitive = new();
+    private Lock _clientsDictionaryLock = new();
     private CancellationToken _cancellationToken = new();
     protected bool _disposed = false;
-    private GameModel _model = GameModel.GetInstance();
 
     public ServerController(int port)
     {
@@ -56,7 +55,7 @@ public class ServerController : IDisposable
 
     private void AddClient(TcpClient client)
     {
-        lock (_clientsDictionarySyncPrimitive)
+        lock (_clientsDictionaryLock)
         {
             if (_clients.Count > MAX_PLAYERS)
             {
@@ -72,6 +71,7 @@ public class ServerController : IDisposable
     {
         try
         {
+            GameModel.GetInstance().JoinGame(id);
             var client = _clients[id];
             await using NetworkStream stream = client.GetStream();
             var buffer = new byte[10_240];
@@ -80,17 +80,22 @@ public class ServerController : IDisposable
                 int received = await stream.ReadAsync(buffer, token);
                 string json = Encoding.UTF8.GetString(buffer, 0, received);
                 var request = JsonSerializer.Deserialize<ClientRequest>(json);
-                await request.Handle(stream, token);
+                await request.Handle(id, stream, token);
             }
         }
         catch (OperationCanceledException) { }
         catch (IOException) { }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+        }
         RemoveClient(id);
     }
 
     private void RemoveClient(int id)
     {
-        lock (_clientsDictionarySyncPrimitive)
+        GameModel.GetInstance().QuitGame(id);
+        lock (_clientsDictionaryLock)
         {
             if (!_clients.Remove(id, out var client))
                 return;
@@ -111,7 +116,7 @@ public class ServerController : IDisposable
         {
             if (disposing)
             {
-                lock (_clientsDictionarySyncPrimitive)
+                lock (_clientsDictionaryLock)
                 {
                     foreach (var client in _clients)
                         client.Value.Close();
