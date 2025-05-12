@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.GameModels;
+using ProjektowanieObiektowe.TcpRequests;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
@@ -16,16 +17,15 @@ public class MoveSouthKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.MoveSouthKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
             if (_room.PlayerMove(_id, ConsoleKey.S))
-                GameModel.GetInstance().IncreaseTurn();
-            else
-                _drawer.UpdateMessage("You can't make that move!");
+                return new(ClientRequestType.MoveSouth);
+            _drawer.UpdateMessage("You can't make that move!");
+            return null;
         }
-        else
-            _next.Handle(consoleKeyInfo);
+        return _next.Handle(consoleKeyInfo);
     }
 }

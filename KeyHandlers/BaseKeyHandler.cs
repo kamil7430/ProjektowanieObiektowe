@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ProjektowanieObiektowe.GameModels;
+using ProjektowanieObiektowe.TcpRequests;
 
 namespace ProjektowanieObiektowe.KeyHandlers;
 
@@ -25,7 +26,7 @@ public abstract class BaseKeyHandler : IKeyHandler
         _room = room;
     }
 
-    public abstract void Handle(ConsoleKeyInfo consoleKeyInfo);
+    public abstract ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo);
 
     protected ConsoleKey ReadKey(string message)
     {

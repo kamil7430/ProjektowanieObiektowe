@@ -6,9 +6,13 @@ public struct ClientRequest
 {
     [JsonInclude]
     public ClientRequestType Type;
+    [JsonInclude]
+    public object?[]? Arguments;
 
-    public ClientRequest(ClientRequestType type)
+    [JsonConstructor]
+    public ClientRequest(ClientRequestType Type, object?[]? Arguments = null)
     {
-        Type = type;
+        this.Type = Type;
+        this.Arguments = Arguments;
     }
 }

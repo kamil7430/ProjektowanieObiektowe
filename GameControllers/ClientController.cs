@@ -86,7 +86,9 @@ public class ClientController
     {
         GameView.GetInstance().UpdateMessage("Now it's your turn!");
         GameView.GetInstance().DrawGame(_id);
-        ConsoleKeyInfo key = Console.ReadKey(true);
-        await _handlerChain.Handle(key);
+        ClientRequest? request = null;
+        while (request == null)
+            request = _handlerChain.Handle(Console.ReadKey(true));
+        await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
     }
 }

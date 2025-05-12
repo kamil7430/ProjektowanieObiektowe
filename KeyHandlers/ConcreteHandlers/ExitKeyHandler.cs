@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.TcpRequests;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
@@ -15,11 +16,13 @@ public class ExitKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.ExitKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
+        {
             _player.Stats = new PlayerStats() { Health = -1 };
-        else
-            _next.Handle(consoleKeyInfo);
+            return null;
+        }
+        return _next.Handle(consoleKeyInfo);
     }
 }
