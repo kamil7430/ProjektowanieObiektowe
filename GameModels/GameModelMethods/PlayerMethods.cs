@@ -21,4 +21,7 @@ public sealed partial class GameModel
         if (!Room.Players.ContainsKey(CurrentTurnPlayerId))
             SetNextPlayerTurn();
     }
+
+    public void Move(int id, ConsoleKey direction)
+        => Room.PlayerMove(id, direction);
 }

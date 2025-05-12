@@ -13,17 +13,29 @@ public static class ClientRequestHandler
         switch (request.Type)
         {
             case ClientRequestType.GameStatus:
-                await HandleGameStatus(stream, token);
+                await HandleGameStatusRequest(stream, token);
                 break;
             case ClientRequestType.Initial:
                 await HandleInitialRequest(id, stream, token);
+                break;
+            case ClientRequestType.MoveEast:
+                HandleMoveRequest(id, ConsoleKey.D);
+                break;
+            case ClientRequestType.MoveNorth:
+                HandleMoveRequest(id, ConsoleKey.W);
+                break;
+            case ClientRequestType.MoveSouth:
+                HandleMoveRequest(id, ConsoleKey.S);
+                break;
+            case ClientRequestType.MoveWest:
+                HandleMoveRequest(id, ConsoleKey.A);
                 break;
             default:
                 throw new NotSupportedException();
         }
     }
 
-    private static async Task HandleGameStatus(NetworkStream stream, CancellationToken token)
+    private static async Task HandleGameStatusRequest(NetworkStream stream, CancellationToken token)
     {
         var model = GameModel.GetInstance().Serialize();
         var jsonSize = JsonSerializer.SerializeToUtf8Bytes(model.Length);
@@ -44,4 +56,7 @@ public static class ClientRequestHandler
         }
         catch (OperationCanceledException) { }
     }
+
+    private static void HandleMoveRequest(int id, ConsoleKey direction)
+        => GameModel.GetInstance().Move(id, direction);
 }
