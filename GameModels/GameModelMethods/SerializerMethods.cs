@@ -13,7 +13,8 @@ public sealed partial class GameModel
     [JsonIgnore]
     private JsonSerializerOptions _jsonSerializerOptions = new()
     {
-        Converters = { new TwoDimensionalArrayJsonConverter<Tile>() }
+        Converters = { new TwoDimensionalArrayJsonConverter<Tile>() },
+        IncludeFields = true
     };
 
     public byte[] Serialize()

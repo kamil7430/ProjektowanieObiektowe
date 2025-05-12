@@ -1,4 +1,5 @@
 using ProjektowanieObiektowe.Enemies;
+using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.Items;
 using System.Text.Json.Serialization;
 
@@ -26,18 +27,17 @@ public class Room
     
     public IEnumerable<string> GetMapRows()
     {
-        var mapRow = new char[Width];
+        var map = new char[Width, Height];
         for (int j = 0; j < Height; j++)
-        {
             for (int i = 0; i < Width; i++)
-                mapRow[i] = _tiles[i, j].GetMapChar();
-            foreach (var player in Players)
-                if (j == player.Value.PlayerPosition.y)
-                    mapRow[player.Value.PlayerPosition.x] = '&'; // ten dziwny znak nie działa mi na Win11
-            yield return new string(mapRow);
-        }
+                map[i, j] = _tiles[i, j].GetMapChar();
+        int playerCount = 0;
+        foreach (var player in Players)
+            map[player.Value.PlayerPosition.x, player.Value.PlayerPosition.y] = playerCount++.ToString()[0];
+        for (int i = 0; i < Height; i++)
+            yield return new string(Enumerable.Range(0, Width).Select(x => map[x, i]).ToArray());
     }
-    
+
     public bool PlayerMove(int id, ConsoleKey direction)
     {
         (int x, int y) newPos = Players[id].PlayerPosition;

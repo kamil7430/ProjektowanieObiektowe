@@ -3,6 +3,9 @@ using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using ProjektowanieObiektowe.GameModels;
+using ProjektowanieObiektowe.KeyHandlers;
+using ProjektowanieObiektowe.MapBuilders;
+using ProjektowanieObiektowe.MapBuilders.ConcreteBuilders;
 using ProjektowanieObiektowe.TcpRequests;
 using ProjektowanieObiektowe.TcpRequests.ReplyStructs;
 
@@ -15,12 +18,15 @@ public class ClientController
     private IPAddress _ipAddress;
     private IPEndPoint _ipEndPoint;
     private CancellationToken _token = new();
+    private readonly IKeyHandler _handlerChain;
 
     public ClientController(IPAddress ipAddress, int port)
     {
         _port = port;
         _ipAddress = ipAddress;
         _ipEndPoint = new(ipAddress, port);
+        _handlerChain = Director.Construct(new KeyHandlersBuilder(
+            GameView.GetInstance(), _id, GameModel.GetInstance().Room));
     }
 
     public async Task Run()
@@ -54,7 +60,13 @@ public class ClientController
         GameModel.GetInstance().Deserialize(json);
         GameView.GetInstance().DrawGame(_id);
         if (GameModel.GetInstance().Room.Players[_id].Stats.Health <= 0)
+        {
+            GameView.GetInstance().UpdateMessage("You died!");
+            GameView.GetInstance().DrawGame(_id);
             return false;
+        }
+        if (GameModel.GetInstance().CurrentTurnPlayerId == _id)
+            await PerformMove(stream);
         Thread.Sleep(1000);
         return true;
     }
@@ -68,5 +80,13 @@ public class ClientController
         string json = Encoding.UTF8.GetString(buffer, 0, bytesRead);
         var reply = JsonSerializer.Deserialize<InitialRequestReply>(json);
         _id = reply?.Id ?? throw new IOException();
+    }
+
+    private async Task PerformMove(NetworkStream stream)
+    {
+        GameView.GetInstance().UpdateMessage("Now it's your turn!");
+        GameView.GetInstance().DrawGame(_id);
+        ConsoleKeyInfo key = Console.ReadKey(true);
+        await _handlerChain.Handle(key);
     }
 }
