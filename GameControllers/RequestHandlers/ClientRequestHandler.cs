@@ -30,6 +30,12 @@ public static class ClientRequestHandler
             case ClientRequestType.MoveWest:
                 HandleMoveRequest(id, ConsoleKey.A);
                 break;
+            case ClientRequestType.DrinkElixir:
+                HandleDrinkElixirRequest(id, request);
+                break;
+            case ClientRequestType.DropAll:
+                HandleDropAllRequest(id);
+                break;
             default:
                 throw new NotSupportedException();
         }
@@ -59,4 +65,10 @@ public static class ClientRequestHandler
 
     private static void HandleMoveRequest(int id, ConsoleKey direction)
         => GameModel.GetInstance().Move(id, direction);
+
+    private static void HandleDrinkElixirRequest(int id, ClientRequest request)
+        => GameModel.GetInstance().Drink(id, (int)request.Arguments[0]);
+
+    private static void HandleDropAllRequest(int id)
+        => GameModel.GetInstance().DropAll(id);
 }

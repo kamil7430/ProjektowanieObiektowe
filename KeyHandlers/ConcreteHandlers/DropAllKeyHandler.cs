@@ -1,3 +1,5 @@
+using ProjektowanieObiektowe.TcpRequests;
+
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DropAllKeyHandler : BaseKeyHandler
@@ -8,26 +10,17 @@ public class DropAllKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.DropAllKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
             if (_player.Items.Count == 0)
             {
                 _drawer.UpdateMessage("There is nothing to drop!");
-                return;
+                return null;
             }
-            int count = 0;
-            while (_player.Items.Count > 0)
-            {
-                var item = _player.Items[0];
-                _player.RemoveFromInventory(item);
-                _room.PutItemOnFloor(_id, item);
-                count++;
-            }
-            _drawer.UpdateMessage($"Dropped {count} items.");
+            return new ClientRequest(ClientRequestType.DropAll);
         }
-        else
-            _next.Handle(consoleKeyInfo);
+        return _next.Handle(consoleKeyInfo);
     }
 }

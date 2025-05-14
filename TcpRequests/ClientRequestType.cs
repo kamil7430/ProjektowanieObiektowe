@@ -7,5 +7,7 @@ public enum ClientRequestType
     MoveEast,
     MoveNorth,
     MoveSouth,
-    MoveWest
+    MoveWest,
+    DrinkElixir,
+    DropAll,
 }

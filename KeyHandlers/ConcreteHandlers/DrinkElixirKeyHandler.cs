@@ -1,6 +1,7 @@
 using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.TcpRequests;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
@@ -12,15 +13,14 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.DrinkElixirKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            DrinkElixir();
-        else
-            _next.Handle(consoleKeyInfo);
+            return DrinkElixir();
+        return _next.Handle(consoleKeyInfo);
     }
     
-    private void DrinkElixir()
+    private ClientRequest? DrinkElixir()
     {
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drink.");
         _drawer.DrawGame(_id);
@@ -30,23 +30,25 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
             if (_player.Items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
-                return;
+                return null;
             }
             var item = _player.Items[choice];
             if (!item.IsElixir())
             {
-                _drawer.UpdateMessage("This item is not a elixir.");
-                return;
+                _drawer.UpdateMessage("This item is not an elixir.");
+                return null;
             }
-            var effect = ((IElixir)item).Drink();
-            _player.AddElixirEffect(effect);
-            _player.RemoveFromInventory(item);
-            GameModel.GetInstance().IncreaseTurn();
             _drawer.UpdateMessage($"You drank {item.ToString()}.");
+            return new ClientRequest()
+            {
+                Type = ClientRequestType.DrinkElixir,
+                Arguments = [choice],
+            };
         }
         catch (FormatException)
         {
             _drawer.UpdateMessage("This is not a valid input.");
         }
+        return null;
     }
 }
