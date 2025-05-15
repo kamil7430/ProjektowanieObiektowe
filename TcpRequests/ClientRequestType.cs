@@ -10,4 +10,9 @@ public enum ClientRequestType
     MoveWest,
     DrinkElixir,
     DropAll,
+    DropItem,
+    EquipItem,
+    PickUpItem,
+    UnequipItem,
+    Attack
 }

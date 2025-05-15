@@ -1,4 +1,5 @@
 ﻿using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.TcpRequests;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,20 +16,19 @@ public class EquipKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.EquipKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            EquipItem();
-        else
-            _next.Handle(consoleKeyInfo);
+            return EquipItem();
+        return _next.Handle(consoleKeyInfo);
     }
 
-    private void EquipItem()
+    private ClientRequest? EquipItem()
     {
         if (!_player.IsEquippableItemInInventory())
         {
             _drawer.UpdateMessage("There is nothing to equip!");
-            return;
+            return null;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to equip.");
         _drawer.DrawGame(_id);
@@ -38,24 +38,33 @@ public class EquipKeyHandler : BaseKeyHandler
             if (_player.Items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
-                return;
+                return null;
             }
             ConsoleKey key = default;
             if (!_player.Items[choice].IsEquippable())
             {
                 _drawer.UpdateMessage("This item is not equippable.");
-                return;
+                return null;
             }    
             if (!_player.Items[choice].IsTwoHanded())
                 key = ReadKey($"Choose in which hand you want to\nput {_player.Items[choice]}: l - left or r - right.");
             if (_player.TryEquip(choice, key))
+            {
                 _drawer.UpdateMessage("Item equipped!");
-            else
-                _drawer.UpdateMessage("This item is not equippable.");
+                return new ClientRequest()
+                {
+                    Type = ClientRequestType.EquipItem,
+                    Arguments = [choice, (int)key]
+                };
+            }
+            _drawer.UpdateMessage("This item is not equippable.");
+            return null;
+            
         }
         catch (FormatException)
         {
             _drawer.UpdateMessage("This is not a valid input.");
         }
+        return null;
     }
 }

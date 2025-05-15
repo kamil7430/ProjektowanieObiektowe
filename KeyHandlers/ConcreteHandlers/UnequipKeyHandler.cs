@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProjektowanieObiektowe.TcpRequests;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,30 +15,36 @@ public class UnequipKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.UnequipKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            UnequipItem();
-        else
-            _next.Handle(consoleKeyInfo);
+            return UnequipItem();
+        return _next.Handle(consoleKeyInfo);
     }
 
-    private void UnequipItem()
+    private ClientRequest? UnequipItem()
     {
         if (_player.LeftHand == null && _player.RightHand == null)
         {
             _drawer.UpdateMessage("There is nothing to unequip!");
-            return;
+            return null;
         }
         if (_player.TryUnequip())
         {
             _drawer.UpdateMessage("Two-handed item unequipped!");
-            return;
+            return null;
         }
         ConsoleKey key = ReadKey($"Choose which hand you want to\nunequip: l - left or r - right.");
         if (_player.TryUnequip(key))
+        {
             _drawer.UpdateMessage("Item unequipped!");
-        else
-            _drawer.UpdateMessage("There was nothing to unequip.");
+            return new ClientRequest()
+            {
+                Type = ClientRequestType.UnequipItem,
+                Arguments = [(int)key]
+            };
+        }
+        _drawer.UpdateMessage("There was nothing to unequip.");
+        return null;
     }
 }

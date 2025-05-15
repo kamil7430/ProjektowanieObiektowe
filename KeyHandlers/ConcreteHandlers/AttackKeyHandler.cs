@@ -4,6 +4,7 @@ using ProjektowanieObiektowe.Fights;
 using ProjektowanieObiektowe.GameControllers;
 using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.Items;
+using ProjektowanieObiektowe.TcpRequests;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,15 +21,14 @@ public class AttackKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.AttackKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            BeginAttack();
-        else
-            _next.Handle(consoleKeyInfo);
+            return BeginAttack();
+        return _next.Handle(consoleKeyInfo);
     }
 
-    private void BeginAttack()
+    private ClientRequest? BeginAttack()
     {
         _drawer.UpdateMessage("Type a letter corresponding to the direction\nof the enemy you want to attack.");
         _drawer.DrawGame(_id);
@@ -37,29 +37,30 @@ public class AttackKeyHandler : BaseKeyHandler
         if (enemyTuple.Value.Item2 == null)
         {
             _drawer.UpdateMessage($"There is no enemy in direction of \"{direction}\"!");
-            return;
+            return null;
         }
         ConsoleKey attackType = ReadKey("Choose type of attack:\n1. Normal\n2. Quiet\n3. Magic");
         string messages = "";
+        ClientRequest? request = null;
         switch (attackType)
         {
             case ConsoleKey.D1:
-                messages = FightController.Fight(enemyTuple.Value.Item2, _id, 
+                (request, messages) = FightController.Fight(direction, enemyTuple.Value.Item2, _id, 
                     _room, new NormalAttackVisitorFactory());
                 break;
             case ConsoleKey.D2:
-                messages = FightController.Fight(enemyTuple.Value.Item2, _id,
+                (request, messages) = FightController.Fight(direction, enemyTuple.Value.Item2, _id,
                     _room, new QuietAttackVisitorFactory());
                 break;
             case ConsoleKey.D3:
-                messages = FightController.Fight(enemyTuple.Value.Item2, _id,
+                (request, messages) = FightController.Fight(direction, enemyTuple.Value.Item2, _id,
                     _room, new MagicAttackVisitorFactory());
                 break;
             default:
                 _drawer.UpdateMessage("This is not a valid input.");
-                return;
+                return null;
         }
         _drawer.UpdateMessage(messages);
-        GameModel.GetInstance().IncreaseTurn();
+        return request;
     }
 }

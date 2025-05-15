@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProjektowanieObiektowe.TcpRequests;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,20 +15,19 @@ public class PickUpKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.PickUpKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            PickUpItem();
-        else
-            _next.Handle(consoleKeyInfo);
+            return PickUpItem();
+        return _next.Handle(consoleKeyInfo);
     }
 
-    private void PickUpItem()
+    private ClientRequest? PickUpItem()
     {
         if (!_room.IsPlayerNearItems(_id))
         {
             _drawer.UpdateMessage("There is nothing to pick up!");
-            return;
+            return null;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to pick up.");
         _drawer.DrawGame(_id);
@@ -38,16 +38,19 @@ public class PickUpKeyHandler : BaseKeyHandler
             if (items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
-                return;
+                return null;
             }
-            var item = items[choice];
-            _room.RemoveItemFromFloor(_id, item);
-            _player.AddToInventory(item);
-            _drawer.UpdateMessage($"Picked up {item.ToString()}");
+            _drawer.UpdateMessage($"Picked up {items[choice].ToString()}");
+            return new ClientRequest()
+            {
+                Type = ClientRequestType.PickUpItem,
+                Arguments = [choice]
+            };
         }
         catch (FormatException)
         {
             _drawer.UpdateMessage("This is not a valid digit.");
         }
+        return null;
     }
 }

@@ -8,13 +8,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ProjektowanieObiektowe.GameModels;
+using ProjektowanieObiektowe.TcpRequests;
 
 namespace ProjektowanieObiektowe.Fights;
 
 public static class FightController
 {
-    public static string Fight<T>(IEnemy enemy, int id, Room room, 
-        IAttackVisitorFactory<T> factory) where T : IAttackVisitor
+    public static (ClientRequest?, string) Fight<T>(char direction, IEnemy enemy, int id, 
+        Room room, IAttackVisitorFactory<T> factory) where T : IAttackVisitor
     {
         Player player = GameModel.GetInstance().Room.Players[id];
         StringBuilder builder = new();
@@ -33,6 +34,7 @@ public static class FightController
 
         // Deal damage to enemy
         int dealtToEnemy = Math.Max(damage - enemy.Armor, 0);
+        PlayerStats dealtToPlayer = new();
         enemy.Health -= dealtToEnemy;
         builder.Append($"Dealt {dealtToEnemy} damage to {enemy.ShortName}!\n");
         if (enemy.Health <= 0)
@@ -43,7 +45,7 @@ public static class FightController
         else
         {
             // Deal damage to player
-            var dealtToPlayer = new PlayerStats() { Health = Math.Max(enemy.Attack - defence, 0) };
+            dealtToPlayer = new PlayerStats() { Health = Math.Max(enemy.Attack - defence, 0) };
             player.Stats -= dealtToPlayer;
             builder.Append($"{enemy.ShortName} dealt {dealtToPlayer.Health} damage to player!\n");
             if (player.Stats.Health <= 0)
@@ -52,6 +54,11 @@ public static class FightController
             }
         }
 
-        return builder.ToString();
+        var request = new ClientRequest()
+        {
+            Type = ClientRequestType.Attack,
+            Arguments = [direction, dealtToEnemy, dealtToPlayer.Health]
+        };
+        return (request, builder.ToString());
     }
 }

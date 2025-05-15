@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProjektowanieObiektowe.TcpRequests;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,20 +15,19 @@ public class DropKeyHandler : BaseKeyHandler
         _consoleKey = keyMappings.DropKey;
     }
 
-    public override void Handle(ConsoleKeyInfo consoleKeyInfo)
+    public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-            DropItem();
-        else
-            _next.Handle(consoleKeyInfo);
+            return DropItem();
+        return _next.Handle(consoleKeyInfo);
     }
 
-    private void DropItem()
+    private ClientRequest? DropItem()
     {
         if (_player.Items.Count == 0)
         {
             _drawer.UpdateMessage("There is nothing to drop!");
-            return;
+            return null;
         }
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drop.");
         _drawer.DrawGame(_id);
@@ -37,16 +37,19 @@ public class DropKeyHandler : BaseKeyHandler
             if (_player.Items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
-                return;
+                return null;
             }
-            var item = _player.Items[choice];
-            _player.RemoveFromInventory(item);
-            _room.PutItemOnFloor(_id, item);
-            _drawer.UpdateMessage($"Dropped item {item.ToString()}");
+            _drawer.UpdateMessage($"Dropped item {_player.Items[choice].ToString()}");
+            return new ClientRequest()
+            {
+                Type = ClientRequestType.DropItem,
+                Arguments = [choice]
+            };
         }
         catch (FormatException)
         {
             _drawer.UpdateMessage("This is not a valid digit.");
         }
+        return null;
     }
 }

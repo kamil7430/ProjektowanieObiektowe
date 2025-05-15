@@ -18,15 +18,13 @@ public class ClientController
     private IPAddress _ipAddress;
     private IPEndPoint _ipEndPoint;
     private CancellationToken _token = new();
-    private readonly IKeyHandler _handlerChain;
+    private IKeyHandler? _handlerChain = null;
 
     public ClientController(IPAddress ipAddress, int port)
     {
         _port = port;
         _ipAddress = ipAddress;
         _ipEndPoint = new(ipAddress, port);
-        _handlerChain = Director.Construct(new KeyHandlersBuilder(
-            GameView.GetInstance(), _id, GameModel.GetInstance().Room));
     }
 
     public async Task Run()
@@ -58,6 +56,8 @@ public class ClientController
         }
         string json = jsonBuilder.ToString();
         GameModel.GetInstance().Deserialize(json);
+        _handlerChain ??= Director.Construct(new KeyHandlersBuilder(
+            GameView.GetInstance(), _id, GameModel.GetInstance().Room));
         GameView.GetInstance().DrawGame(_id);
         if (GameModel.GetInstance().Room.Players[_id].Stats.Health <= 0)
         {
@@ -87,6 +87,8 @@ public class ClientController
         GameView.GetInstance().UpdateMessage("Now it's your turn!");
         GameView.GetInstance().DrawGame(_id);
         ClientRequest? request = null;
+        while (Console.KeyAvailable)
+            Console.ReadKey(true);
         while (request == null)
             request = _handlerChain.Handle(Console.ReadKey(true));
         await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);

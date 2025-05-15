@@ -1,10 +1,13 @@
-﻿using ProjektowanieObiektowe.Items;
+﻿using ProjektowanieObiektowe.Enemies;
+using ProjektowanieObiektowe.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace ProjektowanieObiektowe.GameModels;
 
@@ -49,5 +52,51 @@ public sealed partial class GameModel
             player.RemoveFromInventory(item);
             Room.PutItemOnFloor(id, item);
         }
+        IncreaseTurn();
+    }
+
+    public void DropItem(int id, int itemIndex)
+    {
+        Player player = Room.Players[id];
+        var item = player.Items[itemIndex];
+        player.RemoveFromInventory(item);
+        Room.PutItemOnFloor(id, item);
+        IncreaseTurn();
+    }
+
+    public void EquipItem(int id, int itemIndex, ConsoleKey hand)
+    {
+        Room.Players[id].TryEquip(itemIndex, hand);
+        IncreaseTurn();
+    }
+
+    public void PickUpItem(int id, int itemIndex)
+    {
+        var items = Room.GetItemsNearPlayer(id).ToList();
+        var item = items[itemIndex];
+        Room.RemoveItemFromFloor(id, item);
+        Room.Players[id].AddToInventory(item);
+        IncreaseTurn();
+    }
+
+    public void UnequipItem(int id, ConsoleKey hand)
+    {
+        Room.Players[id].TryUnequip(hand);
+        IncreaseTurn();
+    }
+
+    public void Attack(int id, char direction, int dealtToEnemy, int dealtToPlayerInt)
+    {
+        IEnemy enemy = Room.GetEnemiesNearPlayer(id).FirstOrDefault(x => x.relativePosition == direction).enemy;
+        enemy.Health -= dealtToEnemy;
+        if (enemy.Health <= 0)
+            Room.RemoveEnemy(id, enemy);
+        else
+        {
+            Player player = Room.Players[id];
+            var dealtToPlayer = new PlayerStats() { Health = dealtToPlayerInt };
+            player.Stats -= dealtToPlayer;
+        }
+        IncreaseTurn();
     }
 }
