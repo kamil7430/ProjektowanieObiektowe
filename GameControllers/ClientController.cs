@@ -67,7 +67,7 @@ public class ClientController
         }
         if (GameModel.GetInstance().CurrentTurnPlayerId == _id)
             await PerformMove(stream);
-        Thread.Sleep(1000);
+        Thread.Sleep(250);
         return true;
     }
 
@@ -90,7 +90,11 @@ public class ClientController
         while (Console.KeyAvailable)
             Console.ReadKey(true);
         while (request == null)
+        {
             request = _handlerChain.Handle(Console.ReadKey(true));
+            GameView.GetInstance().DrawGame(_id);
+            GameView.GetInstance().ClearMessages();
+        }
         await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
     }
 }

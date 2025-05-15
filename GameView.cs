@@ -23,7 +23,11 @@ public sealed class GameView
         return _instance;
     }
     
-    public void UpdateMessage(string message) => _builder.Append(message + '\n');
+    public void UpdateMessage(string message) 
+        => _builder.Append(message + '\n');
+
+    public void ClearMessages()
+        => _builder.Clear();
 
     public void DrawManual()
     {
@@ -50,7 +54,6 @@ public sealed class GameView
         }
         Console.SetCursorPosition(0, _belowMap);
         Console.Write(_builder.ToString());
-        _builder.Clear();
     }
 
     private IEnumerable<string> GetSecondColumnByRows(Room room, int id)

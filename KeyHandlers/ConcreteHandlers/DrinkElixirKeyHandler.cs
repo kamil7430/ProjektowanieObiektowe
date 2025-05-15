@@ -22,6 +22,8 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
     
     private ClientRequest? DrinkElixir()
     {
+        _room = GameModel.GetInstance().Room;
+        _player = _room.Players[_id];
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drink.");
         _drawer.DrawGame(_id);
         try
