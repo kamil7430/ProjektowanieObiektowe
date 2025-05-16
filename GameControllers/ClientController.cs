@@ -43,19 +43,16 @@ public class ClientController
     {
         var request = new ClientRequest(ClientRequestType.GameStatus);
         await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
-        var buffer = new byte[64_000];
-        int bytesRead = await stream.ReadAsync(buffer, _token);
-        int jsonSize = JsonSerializer.Deserialize<int>(Encoding.UTF8.GetString(buffer, 0, bytesRead));
-        StringBuilder jsonBuilder = new();
+        var jsonSizeBuffer = new byte[sizeof(int)];
         int sumOfBytes = 0;
+        while (sumOfBytes < sizeof(int))
+            sumOfBytes = await stream.ReadAsync(jsonSizeBuffer, sumOfBytes, sizeof(int) - sumOfBytes, _token);
+        int jsonSize = BitConverter.ToInt32(jsonSizeBuffer);
+        var buffer = new byte[jsonSize];
+        sumOfBytes = 0;
         while (sumOfBytes < jsonSize)
-        {
-            bytesRead = await stream.ReadAsync(buffer, _token);
-            jsonBuilder.Append(Encoding.UTF8.GetString(buffer, 0, bytesRead));
-            sumOfBytes += bytesRead;
-        }
-        string json = jsonBuilder.ToString();
-        GameModel.GetInstance().Deserialize(json);
+            sumOfBytes = await stream.ReadAsync(buffer, sumOfBytes, jsonSize - sumOfBytes, _token);
+        GameModel.GetInstance().Deserialize(buffer);
         _handlerChain ??= Director.Construct(new KeyHandlersBuilder(
             GameView.GetInstance(), _id, GameModel.GetInstance().Room));
         GameView.GetInstance().DrawGame(_id);
@@ -84,16 +81,15 @@ public class ClientController
 
     private async Task PerformMove(NetworkStream stream)
     {
-        GameView.GetInstance().UpdateMessage("Now it's your turn!");
         GameView.GetInstance().DrawGame(_id);
         ClientRequest? request = null;
         while (Console.KeyAvailable)
             Console.ReadKey(true);
         while (request == null)
         {
-            request = _handlerChain.Handle(Console.ReadKey(true));
-            GameView.GetInstance().DrawGame(_id);
             GameView.GetInstance().ClearMessages();
+            request = _handlerChain!.Handle(Console.ReadKey(true));
+            GameView.GetInstance().DrawGame(_id);
         }
         await stream.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(request), _token);
     }

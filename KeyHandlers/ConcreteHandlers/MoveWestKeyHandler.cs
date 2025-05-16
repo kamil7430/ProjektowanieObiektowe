@@ -11,8 +11,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class MoveWestKeyHandler : BaseKeyHandler
 {
-    public MoveWestKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public MoveWestKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.MoveWestKey;
     }
@@ -21,7 +21,7 @@ public class MoveWestKeyHandler : BaseKeyHandler
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
-            if (_room.PlayerMove(_id, ConsoleKey.A))
+            if (GameModel.GetInstance().Room.PlayerMove(_id, ConsoleKey.A))
                 return new(ClientRequestType.MoveWest);
             _drawer.UpdateMessage("You can't make that move!");
             return null;

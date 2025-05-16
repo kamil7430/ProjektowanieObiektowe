@@ -7,8 +7,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DrinkElixirKeyHandler : BaseKeyHandler
 {
-    public DrinkElixirKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public DrinkElixirKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.DrinkElixirKey;
     }
@@ -22,19 +22,19 @@ public class DrinkElixirKeyHandler : BaseKeyHandler
     
     private ClientRequest? DrinkElixir()
     {
-        _room = GameModel.GetInstance().Room;
-        _player = _room.Players[_id];
+        Room room = GameModel.GetInstance().Room;
+        Player player = room.Players[_id];
         _drawer.UpdateMessage("Type a digit corresponding to the item\nyou want to drink.");
         _drawer.DrawGame(_id);
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
-            if (_player.Items.Count <= choice)
+            if (player.Items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return null;
             }
-            var item = _player.Items[choice];
+            var item = player.Items[choice];
             if (!item.IsElixir())
             {
                 _drawer.UpdateMessage("This item is not an elixir.");

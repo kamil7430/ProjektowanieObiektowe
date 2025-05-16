@@ -15,8 +15,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class AttackKeyHandler : BaseKeyHandler
 {
-    public AttackKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings)
-        : base(next, drawer, id, room)
+    public AttackKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings)
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.AttackKey;
     }
@@ -30,10 +30,11 @@ public class AttackKeyHandler : BaseKeyHandler
 
     private ClientRequest? BeginAttack()
     {
+        Room room = GameModel.GetInstance().Room;
         _drawer.UpdateMessage("Type a letter corresponding to the direction\nof the enemy you want to attack.");
         _drawer.DrawGame(_id);
         char direction = Console.ReadKey(true).KeyChar.ToString().ToUpper()[0];
-        (char, IEnemy)? enemyTuple = _room.GetEnemiesNearPlayer(_id).FirstOrDefault(x => x.relativePosition == direction);
+        (char, IEnemy)? enemyTuple = room.GetEnemiesNearPlayer(_id).FirstOrDefault(x => x.relativePosition == direction);
         if (enemyTuple.Value.Item2 == null)
         {
             _drawer.UpdateMessage($"There is no enemy in direction of \"{direction}\"!");
@@ -46,15 +47,15 @@ public class AttackKeyHandler : BaseKeyHandler
         {
             case ConsoleKey.D1:
                 (request, messages) = FightController.Fight(direction, enemyTuple.Value.Item2, _id, 
-                    _room, new NormalAttackVisitorFactory());
+                    room, new NormalAttackVisitorFactory());
                 break;
             case ConsoleKey.D2:
                 (request, messages) = FightController.Fight(direction, enemyTuple.Value.Item2, _id,
-                    _room, new QuietAttackVisitorFactory());
+                    room, new QuietAttackVisitorFactory());
                 break;
             case ConsoleKey.D3:
                 (request, messages) = FightController.Fight(direction, enemyTuple.Value.Item2, _id,
-                    _room, new MagicAttackVisitorFactory());
+                    room, new MagicAttackVisitorFactory());
                 break;
             default:
                 _drawer.UpdateMessage("This is not a valid input.");

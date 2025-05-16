@@ -51,30 +51,30 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     public IKeyHandler GetResult()
     {
         IKeyHandler prev = new DefaultKeyHandler();
-        prev = new ExitKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+        prev = new ExitKeyHandler(prev, _drawer, _id, _keyMappings);
         if (_enemies)
         {
-            prev = new AttackKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new AttackKeyHandler(prev, _drawer, _id, _keyMappings);
         }
         if (_elixirs)
         {
-            prev = new DrinkElixirKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new DrinkElixirKeyHandler(prev, _drawer, _id, _keyMappings);
         }
         if (_weapons) ;
         if (_items)
         {
-            prev = new DropAllKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new DropKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new UnequipKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new PickUpKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new EquipKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new DropAllKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new DropKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new UnequipKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new PickUpKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new EquipKeyHandler(prev, _drawer, _id, _keyMappings);
         }
         if (_movement)
         {
-            prev = new MoveWestKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new MoveSouthKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new MoveEastKeyHandler(prev, _drawer, _id, _room, _keyMappings);
-            prev = new MoveNorthKeyHandler(prev, _drawer, _id, _room, _keyMappings);
+            prev = new MoveWestKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new MoveSouthKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new MoveEastKeyHandler(prev, _drawer, _id, _keyMappings);
+            prev = new MoveNorthKeyHandler(prev, _drawer, _id, _keyMappings);
         }
         return prev;
     }

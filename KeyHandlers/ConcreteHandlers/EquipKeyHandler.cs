@@ -5,13 +5,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class EquipKeyHandler : BaseKeyHandler
 {
-    public EquipKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings)
-        : base(next, drawer, id, room)
+    public EquipKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings)
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.EquipKey;
     }
@@ -25,7 +26,8 @@ public class EquipKeyHandler : BaseKeyHandler
 
     private ClientRequest? EquipItem()
     {
-        if (!_player.IsEquippableItemInInventory())
+        Player player = GameModel.GetInstance().Room.Players[_id];
+        if (!player.IsEquippableItemInInventory())
         {
             _drawer.UpdateMessage("There is nothing to equip!");
             return null;
@@ -35,20 +37,20 @@ public class EquipKeyHandler : BaseKeyHandler
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
-            if (_player.Items.Count <= choice)
+            if (player.Items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return null;
             }
             ConsoleKey key = default;
-            if (!_player.Items[choice].IsEquippable())
+            if (!player.Items[choice].IsEquippable())
             {
                 _drawer.UpdateMessage("This item is not equippable.");
                 return null;
             }    
-            if (!_player.Items[choice].IsTwoHanded())
-                key = ReadKey($"Choose in which hand you want to\nput {_player.Items[choice]}: l - left or r - right.");
-            if (_player.TryEquip(choice, key))
+            if (!player.Items[choice].IsTwoHanded())
+                key = ReadKey($"Choose in which hand you want to\nput {player.Items[choice]}: l - left or r - right.");
+            if (player.TryEquip(choice, key))
             {
                 _drawer.UpdateMessage("Item equipped!");
                 return new ClientRequest()

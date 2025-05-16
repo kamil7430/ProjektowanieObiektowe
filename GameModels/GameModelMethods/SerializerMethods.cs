@@ -20,7 +20,7 @@ public sealed partial class GameModel
     public byte[] Serialize()
         => JsonSerializer.SerializeToUtf8Bytes(this, _jsonSerializerOptions);
 
-    public void Deserialize(string json)
+    public void Deserialize(byte[] json)
     {
         var model = JsonSerializer.Deserialize<GameModel>(json, _jsonSerializerOptions) 
             ?? throw new JsonException();

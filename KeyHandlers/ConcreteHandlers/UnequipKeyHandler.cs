@@ -4,13 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class UnequipKeyHandler : BaseKeyHandler
 {
-    public UnequipKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public UnequipKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.UnequipKey;
     }
@@ -24,18 +25,23 @@ public class UnequipKeyHandler : BaseKeyHandler
 
     private ClientRequest? UnequipItem()
     {
-        if (_player.LeftHand == null && _player.RightHand == null)
+        Player player = GameModel.GetInstance().Room.Players[_id];
+        if (player.LeftHand == null && player.RightHand == null)
         {
             _drawer.UpdateMessage("There is nothing to unequip!");
             return null;
         }
-        if (_player.TryUnequip())
+        if (player.TryUnequip())
         {
             _drawer.UpdateMessage("Two-handed item unequipped!");
-            return null;
+            return new ClientRequest()
+            {
+                Type = ClientRequestType.UnequipItem,
+                Arguments = [(int)ConsoleKey.B]
+            };
         }
         ConsoleKey key = ReadKey($"Choose which hand you want to\nunequip: l - left or r - right.");
-        if (_player.TryUnequip(key))
+        if (player.TryUnequip(key))
         {
             _drawer.UpdateMessage("Item unequipped!");
             return new ClientRequest()

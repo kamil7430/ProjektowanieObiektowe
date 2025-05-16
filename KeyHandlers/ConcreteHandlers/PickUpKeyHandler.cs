@@ -4,13 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class PickUpKeyHandler : BaseKeyHandler
 {
-    public PickUpKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public PickUpKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.PickUpKey;
     }
@@ -24,7 +25,8 @@ public class PickUpKeyHandler : BaseKeyHandler
 
     private ClientRequest? PickUpItem()
     {
-        if (!_room.IsPlayerNearItems(_id))
+        Room room = GameModel.GetInstance().Room;
+        if (!room.IsPlayerNearItems(_id))
         {
             _drawer.UpdateMessage("There is nothing to pick up!");
             return null;
@@ -34,7 +36,7 @@ public class PickUpKeyHandler : BaseKeyHandler
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
-            var items = _room.GetItemsNearPlayer(_id).ToList();
+            var items = room.GetItemsNearPlayer(_id).ToList();
             if (items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");

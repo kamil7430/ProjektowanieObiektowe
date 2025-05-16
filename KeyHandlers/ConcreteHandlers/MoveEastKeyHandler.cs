@@ -11,8 +11,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class MoveEastKeyHandler : BaseKeyHandler
 {
-    public MoveEastKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public MoveEastKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.MoveEastKey;
     }
@@ -21,7 +21,7 @@ public class MoveEastKeyHandler : BaseKeyHandler
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
-            if (_room.PlayerMove(_id, ConsoleKey.D))
+            if (GameModel.GetInstance().Room.PlayerMove(_id, ConsoleKey.D))
                 return new(ClientRequestType.MoveEast);
             _drawer.UpdateMessage("You can't make that move!");
             return null;

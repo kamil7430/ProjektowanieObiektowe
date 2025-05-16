@@ -11,8 +11,8 @@ namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class MoveSouthKeyHandler : BaseKeyHandler
 {
-    public MoveSouthKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public MoveSouthKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.MoveSouthKey;
     }
@@ -21,7 +21,7 @@ public class MoveSouthKeyHandler : BaseKeyHandler
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
-            if (_room.PlayerMove(_id, ConsoleKey.S))
+            if (GameModel.GetInstance().Room.PlayerMove(_id, ConsoleKey.S))
                 return new(ClientRequestType.MoveSouth);
             _drawer.UpdateMessage("You can't make that move!");
             return null;

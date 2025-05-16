@@ -60,7 +60,8 @@ public sealed class GameView
     {
         Player player = GameModel.GetInstance().Room.Players[id];
         yield return $"Turn: {GameModel.GetInstance().Turn:D4}";
-        yield return $"Now moves: {GameModel.GetInstance().CurrentTurnPlayerId}";
+        yield return $"Now moves: {GameModel.GetInstance().CurrentTurnPlayerId} " +
+            (GameModel.GetInstance().CurrentTurnPlayerId == id ? "(It's your turn!)" : "");
         yield return "";
         yield return "### Player stats ###";
         yield return "Strength: " + player.Stats.Strength;

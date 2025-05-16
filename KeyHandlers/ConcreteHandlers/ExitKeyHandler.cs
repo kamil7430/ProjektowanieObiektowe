@@ -4,14 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ProjektowanieObiektowe.GameControllers;
+using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.TcpRequests;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class ExitKeyHandler : BaseKeyHandler
 {
-    public ExitKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings) 
-        : base(next, drawer, id, room)
+    public ExitKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings) 
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.ExitKey;
     }
@@ -20,7 +21,7 @@ public class ExitKeyHandler : BaseKeyHandler
     {
         if (consoleKeyInfo.Key == _consoleKey)
         {
-            _player.Stats = new PlayerStats() { Health = -1 };
+            GameModel.GetInstance().Room.Players[_id].Stats = new PlayerStats() { Health = -1 };
             return null;
         }
         return _next.Handle(consoleKeyInfo);

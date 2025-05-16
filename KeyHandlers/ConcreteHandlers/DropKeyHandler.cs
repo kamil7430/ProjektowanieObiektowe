@@ -4,13 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe.KeyHandlers.ConcreteHandlers;
 
 public class DropKeyHandler : BaseKeyHandler
 {
-    public DropKeyHandler(IKeyHandler next, GameView drawer, int id, Room room, KeyMappings keyMappings)
-        : base(next, drawer, id, room)
+    public DropKeyHandler(IKeyHandler next, GameView drawer, int id, KeyMappings keyMappings)
+        : base(next, drawer, id)
     {
         _consoleKey = keyMappings.DropKey;
     }
@@ -24,7 +25,8 @@ public class DropKeyHandler : BaseKeyHandler
 
     private ClientRequest? DropItem()
     {
-        if (_player.Items.Count == 0)
+        Player player = GameModel.GetInstance().Room.Players[_id];
+        if (player.Items.Count == 0)
         {
             _drawer.UpdateMessage("There is nothing to drop!");
             return null;
@@ -34,12 +36,12 @@ public class DropKeyHandler : BaseKeyHandler
         try
         {
             int choice = int.Parse(Console.ReadKey(true).KeyChar.ToString());
-            if (_player.Items.Count <= choice)
+            if (player.Items.Count <= choice)
             {
                 _drawer.UpdateMessage($"There is no item at index {choice}!");
                 return null;
             }
-            _drawer.UpdateMessage($"Dropped item {_player.Items[choice].ToString()}");
+            _drawer.UpdateMessage($"Dropped item {player.Items[choice].ToString()}");
             return new ClientRequest()
             {
                 Type = ClientRequestType.DropItem,
