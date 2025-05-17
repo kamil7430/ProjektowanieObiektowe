@@ -53,8 +53,7 @@ public class ClientController
         while (sumOfBytes < jsonSize)
             sumOfBytes = await stream.ReadAsync(buffer, sumOfBytes, jsonSize - sumOfBytes, _token);
         GameModel.GetInstance().Deserialize(buffer);
-        _handlerChain ??= Director.Construct(new KeyHandlersBuilder(
-            GameView.GetInstance(), _id, GameModel.GetInstance().Room));
+        _handlerChain ??= Director.Construct(new KeyHandlersBuilder(GameView.GetInstance(), _id));
         GameView.GetInstance().DrawGame(_id);
         if (GameModel.GetInstance().Room.Players[_id].Stats.Health <= 0)
         {

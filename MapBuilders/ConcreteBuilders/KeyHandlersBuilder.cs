@@ -17,14 +17,12 @@ public class KeyHandlersBuilder : IBuilder<IKeyHandler>
     private bool _enemies = false;
     private readonly GameView _drawer;
     private readonly int _id;
-    private readonly Room _room;
     private readonly KeyMappings _keyMappings;
 
-    public KeyHandlersBuilder(GameView drawer, int id, Room room, KeyMappings? keyMappings = null)
+    public KeyHandlersBuilder(GameView drawer, int id, KeyMappings? keyMappings = null)
     {
         _drawer = drawer;
         _id = id;
-        _room = room;
         _keyMappings = keyMappings ?? new();
     }
 
