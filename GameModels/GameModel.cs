@@ -60,4 +60,9 @@ public sealed partial class GameModel
         }
         CurrentTurnPlayerId = Room.Players.First().Key;
     }
+
+    public int GetCurrentPlayerNumber()
+    {
+
+    }
 }

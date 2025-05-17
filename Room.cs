@@ -31,7 +31,7 @@ public class Room
         for (int j = 0; j < Height; j++)
             for (int i = 0; i < Width; i++)
                 map[i, j] = _tiles[i, j].GetMapChar();
-        int playerCount = 0;
+        int playerCount = 1;
         foreach (var player in Players)
             map[player.Value.PlayerPosition.x, player.Value.PlayerPosition.y] = playerCount++.ToString()[0];
         for (int i = 0; i < Height; i++)

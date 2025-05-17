@@ -23,7 +23,7 @@ public sealed partial class GameModel
     public void QuitGame(int id)
     {
         Room.Players.Remove(id);
-        if (!Room.Players.ContainsKey(CurrentTurnPlayerId))
+        if (Room.Players.Count > 0 && !Room.Players.ContainsKey(CurrentTurnPlayerId))
             SetNextPlayerTurn();
     }
 

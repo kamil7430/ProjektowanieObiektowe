@@ -16,6 +16,7 @@ public class ServerController : IDisposable
     private int _port;
     private IPEndPoint _ipEndPoint;
     private ConcurrentDictionary<int, TcpClient> _clients = [];
+    private int _clientsCount = 0;
     private int _nextId = -1;
     private Lock _clientsDictionaryLock = new();
     private CancellationToken _cancellationToken = new();
@@ -32,9 +33,19 @@ public class ServerController : IDisposable
         Task.Run(() => AcceptPlayers(_cancellationToken), _cancellationToken);
         while (true)
         {
-            Console.WriteLine($"Mam {_clients.Count} graczy.");
-            Thread.Sleep(5000);
+            PrintServerStatus();
+            Thread.Sleep(1000);
         }
+    }
+
+    private void PrintServerStatus()
+    {
+        Console.Clear();
+        Console.WriteLine($"Players on server: {_clientsCount}\nPlayer list:");
+        foreach (var pair in _clients)
+            Console.WriteLine($"[{pair.Key}] {pair.Value}");
+        Console.WriteLine($"Turn: {GameModel.GetInstance().Turn}");
+        Console.WriteLine($"Now moves: {GameModel.GetInstance().CurrentTurnPlayerId}");
     }
 
     private async Task AcceptPlayers(CancellationToken token)
@@ -57,12 +68,13 @@ public class ServerController : IDisposable
     {
         lock (_clientsDictionaryLock)
         {
-            if (_clients.Count > MAX_PLAYERS)
+            if (_clientsCount > MAX_PLAYERS)
             {
                 client.Close();
                 return;
             }
             _clients[++_nextId] = client;
+            _clientsCount++;
             Task.Run(() => ServeClient(_nextId, _cancellationToken), _cancellationToken);
         }
     }
@@ -88,19 +100,28 @@ public class ServerController : IDisposable
         catch (Exception e)
         {
             Console.WriteLine(e);
+            Environment.Exit(-1);
         }
         RemoveClient(id);
     }
 
     private void RemoveClient(int id)
     {
-        GameModel.GetInstance().QuitGame(id);
-        lock (_clientsDictionaryLock)
+        try
         {
-            if (!_clients.Remove(id, out var client))
-                return;
-            if (client.Connected)
+            GameModel.GetInstance().QuitGame(id);
+            lock (_clientsDictionaryLock)
+            {
+                _clientsCount--;
+                if (!_clients.Remove(id, out var client))
+                    return;
                 client.Close();
+            }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            Environment.Exit(-1);
         }
     }
     
