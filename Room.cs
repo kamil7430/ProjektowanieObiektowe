@@ -2,6 +2,7 @@ using ProjektowanieObiektowe.Enemies;
 using ProjektowanieObiektowe.GameModels;
 using ProjektowanieObiektowe.Items;
 using System.Text.Json.Serialization;
+using ProjektowanieObiektowe.GameControllers;
 
 namespace ProjektowanieObiektowe;
 
@@ -14,15 +15,25 @@ public class Room
     [JsonInclude]
     private Tile[,] _tiles;
     [JsonInclude]
-    public Dictionary<int, Player> Players { get; private set; }
+    public Player?[] Players { get; private set; }
 
     [JsonConstructor]
-    public Room(int Width, int Height, Tile[,] _tiles, Dictionary<int, Player> Players = null!)
+    public Room(int Width, int Height, Tile[,] _tiles, Player?[]? Players = null)
     {
         this.Width = Width;
         this.Height = Height;
         this._tiles = _tiles;
-        this.Players = Players ?? [];
+        this.Players = Players ?? new Player?[ServerController.MAX_PLAYERS];
+    }
+
+    public int GetPlayersCount()
+        => Players.Count(x => x != null);
+
+    public IEnumerable<int> GetPlayersIndexes()
+    {
+        for (int i = 0; i < Players.Length; i++)
+            if (Players[i] != null)
+                yield return i;
     }
     
     public IEnumerable<string> GetMapRows()
@@ -32,8 +43,9 @@ public class Room
             for (int i = 0; i < Width; i++)
                 map[i, j] = _tiles[i, j].GetMapChar();
         int playerCount = 1;
-        foreach (var player in Players)
-            map[player.Value.PlayerPosition.x, player.Value.PlayerPosition.y] = playerCount++.ToString()[0];
+        for (int i = 0; i < ServerController.MAX_PLAYERS; i++)
+            if (Players[i] != null)
+                map[Players[i].PlayerPosition.x, Players[i].PlayerPosition.y] = playerCount++.ToString()[0];
         for (int i = 0; i < Height; i++)
             yield return new string(Enumerable.Range(0, Width).Select(x => map[x, i]).ToArray());
     }

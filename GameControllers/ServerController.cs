@@ -12,13 +12,12 @@ namespace ProjektowanieObiektowe.GameControllers;
 
 public class ServerController : IDisposable
 {
-    private const int MAX_PLAYERS = 9;
+    public const int MAX_PLAYERS = 9;
     private int _port;
     private IPEndPoint _ipEndPoint;
-    private ConcurrentDictionary<int, TcpClient> _clients = [];
+    private TcpClient?[] _clients = new TcpClient[MAX_PLAYERS];
     private int _clientsCount = 0;
-    private int _nextId = -1;
-    private Lock _clientsDictionaryLock = new();
+    private Lock _clientsArrayLock = new();
     private CancellationToken _cancellationToken = new();
     protected bool _disposed = false;
 
@@ -42,8 +41,8 @@ public class ServerController : IDisposable
     {
         Console.Clear();
         Console.WriteLine($"Players on server: {_clientsCount}\nPlayer list:");
-        foreach (var pair in _clients)
-            Console.WriteLine($"[{pair.Key}] {pair.Value}");
+        for (int i = 0; i < MAX_PLAYERS; i++)
+            Console.WriteLine($"[{i + 1}] {_clients[i]?.ToString() ?? "Free"}");
         Console.WriteLine($"Turn: {GameModel.GetInstance().Turn}");
         Console.WriteLine($"Now moves: {GameModel.GetInstance().CurrentTurnPlayerId}");
     }
@@ -66,16 +65,17 @@ public class ServerController : IDisposable
 
     private void AddClient(TcpClient client)
     {
-        lock (_clientsDictionaryLock)
+        lock (_clientsArrayLock)
         {
-            if (_clientsCount > MAX_PLAYERS)
+            int index = GetFreeIndexInClientsArray();
+            if (index == -1)
             {
                 client.Close();
                 return;
             }
-            _clients[++_nextId] = client;
+            _clients[index] = client;
             _clientsCount++;
-            Task.Run(() => ServeClient(_nextId, _cancellationToken), _cancellationToken);
+            Task.Run(() => ServeClient(index, _cancellationToken), _cancellationToken);
         }
     }
 
@@ -97,6 +97,7 @@ public class ServerController : IDisposable
         }
         catch (OperationCanceledException) { }
         catch (IOException) { }
+        catch (JsonException) { }
         catch (Exception e)
         {
             Console.WriteLine(e);
@@ -110,12 +111,11 @@ public class ServerController : IDisposable
         try
         {
             GameModel.GetInstance().QuitGame(id);
-            lock (_clientsDictionaryLock)
+            lock (_clientsArrayLock)
             {
                 _clientsCount--;
-                if (!_clients.Remove(id, out var client))
-                    return;
-                client.Close();
+                _clients[id]?.Close();
+                _clients[id] = null;
             }
         }
         catch (Exception e)
@@ -123,6 +123,19 @@ public class ServerController : IDisposable
             Console.WriteLine(e);
             Environment.Exit(-1);
         }
+    }
+
+    private int GetFreeIndexInClientsArray()
+    {
+        lock (_clientsArrayLock)
+        {
+            if (_clientsCount == MAX_PLAYERS)
+                return -1;
+            for (int i = 0; i < MAX_PLAYERS; i++)
+                if (_clients[i] == null)
+                    return i;
+        }
+        throw new Exception("_clientCount does not match actual client count!");
     }
     
     public void Dispose()
@@ -137,10 +150,10 @@ public class ServerController : IDisposable
         {
             if (disposing)
             {
-                lock (_clientsDictionaryLock)
+                lock (_clientsArrayLock)
                 {
                     foreach (var client in _clients)
-                        client.Value.Close();
+                        client?.Close();
                 }
             }
             _disposed = true;

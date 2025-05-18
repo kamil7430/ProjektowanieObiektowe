@@ -15,15 +15,15 @@ public sealed partial class GameModel
 {
     public void JoinGame(int id)
     {
-        Room.Players.Add(id, new(Room.GetRandomPassableTile()));
-        if (!Room.Players.ContainsKey(CurrentTurnPlayerId))
+        Room.Players[id] = new(Room.GetRandomPassableTile());
+        if (CurrentTurnPlayerId == -1 || Room.Players[id] == null)
             SetNextPlayerTurn();
     }
 
     public void QuitGame(int id)
     {
-        Room.Players.Remove(id);
-        if (Room.Players.Count > 0 && !Room.Players.ContainsKey(CurrentTurnPlayerId))
+        Room.Players[id] = null;
+        if (Room.GetPlayersCount() > 0 && Room.Players[CurrentTurnPlayerId] == null)
             SetNextPlayerTurn();
     }
 

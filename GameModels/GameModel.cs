@@ -50,7 +50,7 @@ public sealed partial class GameModel
 
     private void SetNextPlayerTurn()
     {
-        foreach (var key in Room.Players.Keys)
+        foreach (var key in Room.GetPlayersIndexes())
         {
             if (key > CurrentTurnPlayerId)
             {
@@ -58,11 +58,6 @@ public sealed partial class GameModel
                 return;
             }
         }
-        CurrentTurnPlayerId = Room.Players.First().Key;
-    }
-
-    public int GetCurrentPlayerNumber()
-    {
-
+        CurrentTurnPlayerId = Room.GetPlayersIndexes().First();
     }
 }

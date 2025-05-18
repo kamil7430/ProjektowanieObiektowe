@@ -20,10 +20,7 @@ public class ExitKeyHandler : BaseKeyHandler
     public override ClientRequest? Handle(ConsoleKeyInfo consoleKeyInfo)
     {
         if (consoleKeyInfo.Key == _consoleKey)
-        {
-            GameModel.GetInstance().Room.Players[_id].Stats = new PlayerStats() { Health = -1 };
-            return null;
-        }
+            Environment.Exit(0);
         return _next.Handle(consoleKeyInfo);
     }
 }
