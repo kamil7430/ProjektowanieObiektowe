@@ -39,7 +39,7 @@ public abstract class BaseElixirEffect : IElixirEffect
         _start = GameModel.GetInstance().Turn;
         _active = true;
         _potionName = name;
-        GameModel.GetInstance().TurnSubject.Attach(this);
+        GameModel.GetInstance().TurnSubject.AttachSerializable(this);
         _disposed = false;
     }
 
@@ -54,7 +54,7 @@ public abstract class BaseElixirEffect : IElixirEffect
         if (!_disposed)
         {
             if (disposing)
-                GameModel.GetInstance().TurnSubject.Detach(this);
+                GameModel.GetInstance().TurnSubject.DetachSerializable(this);
             _disposed = true;
         }
     }

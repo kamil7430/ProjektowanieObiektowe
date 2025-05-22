@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using ProjektowanieObiektowe.Enemies.Behaviours.ConcreteBehaviours;
 
 namespace ProjektowanieObiektowe.Enemies.Monsters;
 
@@ -16,5 +17,6 @@ public class Goblin : Monster
         Attack = Random.Shared.Next(5, 15);
         Armor = Random.Shared.Next(10);
         ShortName = "Goblin";
+        Behaviour = new PassiveEnemyBehaviour(this);
     }
 }

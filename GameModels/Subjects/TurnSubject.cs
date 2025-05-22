@@ -6,21 +6,30 @@ namespace ProjektowanieObiektowe.GameModels.Subjects;
 public class TurnSubject
 {
     [JsonInclude]
-    private readonly List<ITurnObserver> _observers;
+    private readonly List<ITurnObserver> _serializableObservers;
+    [JsonIgnore]
+    private readonly List<ITurnObserver> _nonserializableObservers;
 
     [JsonConstructor]
-    public TurnSubject(List<ITurnObserver> _observers = null!)
+    public TurnSubject(List<ITurnObserver>? _serializableObservers = null)
     {
-        this._observers = _observers ?? [];
+        this._serializableObservers = _serializableObservers ?? [];
+        _nonserializableObservers = [];
     }
 
-    public void Attach(ITurnObserver turnObserver) => _observers.Add(turnObserver);
+    public void AttachSerializable(ITurnObserver turnObserver) => _serializableObservers.Add(turnObserver);
+    
+    public void AttachNonserializable(ITurnObserver turnObserver) => _nonserializableObservers.Add(turnObserver);
 
-    public void Detach(ITurnObserver turnObserver) => _observers.Remove(turnObserver);
+    public void DetachSerializable(ITurnObserver turnObserver) => _serializableObservers.Remove(turnObserver);
+    
+    public void DetachNonserializable(ITurnObserver turnObserver) => _nonserializableObservers.Remove(turnObserver);
 
     public void Notify(int turn)
     {
-        foreach (var observer in _observers)
+        foreach (var observer in _serializableObservers)
+            observer.Update(turn);
+        foreach (var observer in _nonserializableObservers)
             observer.Update(turn);
     }
 }

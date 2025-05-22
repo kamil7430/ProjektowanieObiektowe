@@ -8,7 +8,7 @@ namespace ProjektowanieObiektowe.Effects;
 [JsonDerivedType(typeof(DecreasingElixirEffect), 1)]
 [JsonDerivedType(typeof(PermanentElixirEffect), 2)]
 [JsonDerivedType(typeof(StaticElixirEffect), 3)]
-public interface IElixirEffect : ITurnObserver, IDisposable
+public interface IElixirEffect : ITurnObserver
 {
     public PlayerStats? GetEffects();
     public PlayerStats GetPermanentEffects();

@@ -34,11 +34,13 @@ public sealed partial class GameModel
         _instance = this;
     }
 
-    public GameModel()
+    private GameModel()
     {
-        Room = Director.Construct(new MapBuilder());
         TurnSubject = new();
+        Room = Director.Construct(new MapBuilder());
         CurrentTurnPlayerId = -1;
+        foreach (var entity in Room.GetEnemiesPositions().Keys)
+            TurnSubject.AttachNonserializable(entity.Behaviour);
     }
 
     public void IncreaseTurn()

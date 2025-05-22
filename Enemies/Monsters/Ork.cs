@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using ProjektowanieObiektowe.Enemies.Behaviours.ConcreteBehaviours;
 
 namespace ProjektowanieObiektowe.Enemies.Monsters;
 
@@ -16,5 +17,6 @@ public class Ork : Monster
         Attack = Random.Shared.Next(5, 10);
         Armor = Random.Shared.Next(15, 20);
         ShortName = "Ork";
+        Behaviour = new PassiveEnemyBehaviour(this);
     }
 }

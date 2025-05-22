@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using ProjektowanieObiektowe.Enemies.Behaviours;
+using BindingFlags = System.Reflection.BindingFlags;
 
 namespace ProjektowanieObiektowe.Enemies;
 
@@ -12,9 +14,11 @@ public abstract class Monster : IEnemy
     public int Attack { get; set; }
     [JsonInclude]
     public int Armor { get; set; }
+    [JsonIgnore]
+    public IEnemyBehaviour Behaviour { get; set; }
 
     [JsonConstructor]
-    public Monster(string shortName, int health, int attack, int armor)
+    protected Monster(string shortName, int health, int attack, int armor)
     {
         ShortName = shortName;
         Health = health;

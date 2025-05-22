@@ -16,6 +16,8 @@ public class Room
     private Tile[,] _tiles;
     [JsonInclude]
     public Player?[] Players { get; private set; }
+    [JsonIgnore] 
+    private Dictionary<IEnemy, (int x, int y)>? _enemiesPositions = null;
 
     [JsonConstructor]
     public Room(int Width, int Height, Tile[,] _tiles, Player?[]? Players = null)
@@ -26,6 +28,43 @@ public class Room
         this.Players = Players ?? new Player?[ServerController.MAX_PLAYERS];
     }
 
+    public Dictionary<IEnemy, (int x, int y)> GetEnemiesPositions()
+    {
+        if (_enemiesPositions == null)
+        {
+            _enemiesPositions = [];
+            for (int i = 0; i < Width; i++)
+                for (int j = 0; j < Height; j++)
+                    if (_tiles[i, j].Enemy != null)
+                        _enemiesPositions[_tiles[i, j].Enemy!] = (i, j);
+        }
+        return _enemiesPositions;
+    }
+
+    public bool MoveEnemy(IEnemy enemy, int x, int y)
+    {
+        if (_tiles[x, y].IsNotPassable)
+            return false;
+        var oldPosition = GetEnemiesPositions()[enemy];
+        _tiles[oldPosition.x, oldPosition.y].Enemy = null;
+        _tiles[x, y].Enemy = enemy;
+        _enemiesPositions![enemy] = (x, y);
+        return true;
+    }
+
+    public IEnumerable<(int x, int y)> GetPassableTilesNear(IEnemy enemy)
+    {
+        var position = GetEnemiesPositions()[enemy];
+        if (position.x > 0 && !_tiles[position.x - 1, position.y].IsNotPassable)
+            yield return (position.x - 1, position.y);
+        if (position.x < Width - 1 && !_tiles[position.x + 1, position.y].IsNotPassable)
+            yield return (position.x + 1, position.y);
+        if (position.y > 0 && !_tiles[position.x, position.y - 1].IsNotPassable)
+            yield return (position.x, position.y - 1);
+        if (position.y < Height - 1 && !_tiles[position.x, position.y + 1].IsNotPassable)
+            yield return (position.x, position.y + 1);
+    }
+    
     public int GetPlayersCount()
         => Players.Count(x => x != null);
 
