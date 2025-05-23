@@ -11,7 +11,7 @@ public class Tile
     [JsonInclude]
     private List<IItem>? _items;
     [JsonInclude]
-    public bool IsWall { private get; set; }
+    public bool IsWall { get; set; }
     [JsonIgnore]
     public bool IsNotPassable => IsWall || Enemy != null;
 

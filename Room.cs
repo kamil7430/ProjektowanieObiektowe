@@ -28,6 +28,57 @@ public class Room
         this.Players = Players ?? new Player?[ServerController.MAX_PLAYERS];
     }
 
+    public (int x, int y) GetMovementDirection((int x, int y) from, (int x, int y) to)
+    {
+
+    }
+
+    public SortedList<int, int> GetPlayersWithinDistance((int x, int y) position, int distance)
+    {
+        if (_tiles[position.x, position.y].IsWall)
+            throw new InvalidOperationException();
+
+        SortedList<int, int> players = [];
+        var visited = new bool[Width, Height];
+        Queue<((int x, int y) position, int distance)> queue = [];
+        visited[position.x, position.y] = true;
+        queue.Enqueue((position, 0));
+
+        while (queue.Count > 0)
+        {
+            var (pos, dist) = queue.Dequeue();
+            for (int i = 0; i < Players.Length; i++)
+                if (Players[i] != null && Players[i]!.PlayerPosition == pos)
+                {
+                    players.Add(dist, i);
+                    break;
+                }
+            if (dist == distance)
+                continue;
+            if (pos.x > 0 && !visited[pos.x - 1, pos.y] && !_tiles[pos.x - 1, pos.y].IsNotPassable)
+            {
+                visited[pos.x - 1, pos.y] = true;
+                queue.Enqueue(((pos.x - 1, pos.y), dist + 1));
+            }
+            if (pos.x < Width - 1 && !visited[pos.x + 1, pos.y] && !_tiles[pos.x + 1, pos.y].IsNotPassable)
+            {
+                visited[pos.x + 1, pos.y] = true;
+                queue.Enqueue(((pos.x + 1, pos.y), dist + 1));
+            }
+            if (pos.y > 0 && !visited[pos.x, pos.y - 1] && !_tiles[pos.x, pos.y - 1].IsNotPassable)
+            {
+                visited[pos.x, pos.y - 1] = true;
+                queue.Enqueue(((pos.x, pos.y - 1), dist + 1));
+            }
+            if (pos.y < Height - 1 && !visited[pos.x, pos.y + 1] && !_tiles[pos.x, pos.y + 1].IsNotPassable)
+            {
+                visited[pos.x, pos.y + 1] = true;
+                queue.Enqueue(((pos.x, pos.y + 1), dist + 1));
+            }
+        }
+        return players;
+    }
+
     public Dictionary<IEnemy, (int x, int y)> GetEnemiesPositions()
     {
         if (_enemiesPositions == null)
