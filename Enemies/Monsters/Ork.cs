@@ -17,6 +17,6 @@ public class Ork : Monster
         Attack = Random.Shared.Next(5, 10);
         Armor = Random.Shared.Next(15, 20);
         ShortName = "Ork";
-        Behaviour = new PassiveEnemyBehaviour(this);
+        Behaviour = new FollowPlayerEnemyBehaviour(this, 5);
     }
 }

@@ -28,9 +28,57 @@ public class Room
         this.Players = Players ?? new Player?[ServerController.MAX_PLAYERS];
     }
 
-    public (int x, int y) GetMovementDirection((int x, int y) from, (int x, int y) to)
+    public List<(int x, int y)> GetPath((int x, int y) from, (int x, int y) to, int distance)
     {
+        if (_tiles[from.x, from.y].IsWall || _tiles[to.x, to.y].IsWall)
+            throw new InvalidOperationException();
 
+        List<(int x, int y)> currentPath = [];
+        List<(int x, int y)>? pathToReturn = null;
+
+        BFS(from, 0);
+
+        return pathToReturn ?? throw new InvalidOperationException();
+
+        void BFS((int x, int y) pos, int dist)
+        {
+            if (pathToReturn != null)
+                return;
+            if (pos == to)
+            {
+                currentPath.Add(pos);
+                pathToReturn = new(currentPath);
+                return;
+            }
+            if (dist == distance)
+                return;
+            currentPath.Add(pos);
+            if (pos.x > 0 && !currentPath.Contains((pos.x - 1, pos.y)) && !_tiles[pos.x - 1, pos.y].IsNotPassable)
+            {
+                BFS((pos.x - 1, pos.y), dist + 1);
+                if (pathToReturn != null)
+                    return;
+            }
+            if (pos.x < Width - 1 && !currentPath.Contains((pos.x + 1, pos.y)) && !_tiles[pos.x + 1, pos.y].IsNotPassable)
+            {
+                BFS((pos.x + 1, pos.y), dist + 1);
+                if (pathToReturn != null)
+                    return;
+            }
+            if (pos.y > 0 && !currentPath.Contains((pos.x, pos.y - 1)) && !_tiles[pos.x, pos.y - 1].IsNotPassable)
+            {
+                BFS((pos.x, pos.y - 1), dist + 1);
+                if (pathToReturn != null)
+                    return;
+            }
+            if (pos.y < Height - 1 && !currentPath.Contains((pos.x, pos.y + 1)) && !_tiles[pos.x, pos.y + 1].IsNotPassable)
+            {
+                BFS((pos.x, pos.y + 1), dist + 1);
+                if (pathToReturn != null)
+                    return;
+            }
+            currentPath.Remove(pos);
+        }
     }
 
     public SortedList<int, int> GetPlayersWithinDistance((int x, int y) position, int distance)

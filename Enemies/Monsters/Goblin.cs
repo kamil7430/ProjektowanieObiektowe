@@ -17,6 +17,6 @@ public class Goblin : Monster
         Attack = Random.Shared.Next(5, 15);
         Armor = Random.Shared.Next(10);
         ShortName = "Goblin";
-        Behaviour = new PassiveEnemyBehaviour(this);
+        Behaviour = new FollowPlayerEnemyBehaviour(this, 5);
     }
 }

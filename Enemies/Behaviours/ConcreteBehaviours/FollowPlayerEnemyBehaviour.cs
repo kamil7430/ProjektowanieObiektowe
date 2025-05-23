@@ -29,9 +29,13 @@ public class FollowPlayerEnemyBehaviour : BaseEnemyBehaviour
         var playersInSight = room.GetPlayersWithinDistance(entityPosition, _sightDistance);
         if (playersInSight.Count == 0)
             return;
-        var playerToFollow = playersInSight.First().Value;
-
-
-        _shouldMove = false;
+        var (distance, playerToFollow) = playersInSight.First();
+        var playerPosition = room.Players[playerToFollow]!.PlayerPosition;
+        var path = room.GetPath(entityPosition, playerPosition, distance);
+        if (path.Count <= 2)
+            return;
+        var nextMove = path[1];
+        if (room.MoveEnemy(_entity, nextMove.x, nextMove.y))
+            _shouldMove = false;
     }
 }
