@@ -6,6 +6,7 @@ namespace ProjektowanieObiektowe.Enemies;
 
 [JsonDerivedType(typeof(Goblin), 0)]
 [JsonDerivedType(typeof(Ork), 1)]
+[JsonDerivedType(typeof(Skeleton), 2)]
 public interface IEnemy : IMapEntity
 {
     [JsonInclude]

@@ -5,8 +5,6 @@ namespace ProjektowanieObiektowe.Enemies.Monsters;
 
 public class Ork : Monster
 {
-    public override string ToString() => ShortName + base.ToString();
-
     [JsonConstructor]
     public Ork(string ShortName, int Health, int Attack, int Armor)
         : base(ShortName, Health, Attack, Armor) { }
@@ -17,6 +15,6 @@ public class Ork : Monster
         Attack = Random.Shared.Next(5, 10);
         Armor = Random.Shared.Next(15, 20);
         ShortName = "Ork";
-        Behaviour = new FollowPlayerEnemyBehaviour(this, 5);
+        Behaviour = new PassiveEnemyBehaviour(this);
     }
 }

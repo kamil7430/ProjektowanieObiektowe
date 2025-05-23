@@ -30,5 +30,5 @@ public abstract class Monster : IEnemy
 
     public char GetMapChar() => 'M';
 
-    public override string ToString() => $" [H: {Health}, D: {Attack}, A: {Armor}]";
+    public override string ToString() => $"{ShortName} [H: {Health}, D: {Attack}, A: {Armor}]";
 }
