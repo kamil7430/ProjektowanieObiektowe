@@ -7,7 +7,7 @@ namespace ProjektowanieObiektowe.Enemies;
 [JsonDerivedType(typeof(Goblin), 0)]
 [JsonDerivedType(typeof(Ork), 1)]
 [JsonDerivedType(typeof(Skeleton), 2)]
-public interface IEnemy : IMapEntity
+public interface IEnemy : IMapEntity, IDisposable
 {
     [JsonInclude]
     public int Health { get; set; }
@@ -18,5 +18,7 @@ public interface IEnemy : IMapEntity
     [JsonInclude]
     public string ShortName { get; set; }
     [JsonIgnore]
-    public IEnemyBehaviour Behaviour { get; set; }
+    public IEnemyBehaviour Behaviour { get; }
+
+    public void ChangeBehaviour(IEnemyBehaviour behaviour);
 }

@@ -7,6 +7,7 @@ using System.Numerics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using ProjektowanieObiektowe.Enemies.Behaviours.ConcreteBehaviours;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace ProjektowanieObiektowe.GameModels;
@@ -93,6 +94,8 @@ public sealed partial class GameModel
             Room.RemoveEnemy(id, enemy);
         else
         {
+            if (enemy.Health <= 20)
+                enemy.ChangeBehaviour(new RunAwayFromPlayerEnemyBehaviour(enemy, 5));
             Player player = Room.Players[id];
             var dealtToPlayer = new PlayerStats() { Health = dealtToPlayerInt };
             player.Stats -= dealtToPlayer;

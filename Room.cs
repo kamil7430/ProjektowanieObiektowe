@@ -243,13 +243,13 @@ public class Room
     public void RemoveEnemy(int id, IEnemy enemy)
     {
         if (Players[id].PlayerPosition.x > 0 && _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].Enemy == enemy)
-            _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].Enemy = null;
+            _tiles[Players[id].PlayerPosition.x - 1, Players[id].PlayerPosition.y].RemoveEnemy();
         if (Players[id].PlayerPosition.x < Width - 1 && _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].Enemy == enemy)
-            _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].Enemy = null;
+            _tiles[Players[id].PlayerPosition.x + 1, Players[id].PlayerPosition.y].RemoveEnemy();
         if (Players[id].PlayerPosition.y > 0 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].Enemy == enemy)
-            _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].Enemy = null;
+            _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y - 1].RemoveEnemy();
         if (Players[id].PlayerPosition.y < Height - 1 && _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy == enemy)
-            _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].Enemy = null;
+            _tiles[Players[id].PlayerPosition.x, Players[id].PlayerPosition.y + 1].RemoveEnemy();
     }
 
     public (int x, int y) GetRandomPassableTile()

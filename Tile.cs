@@ -1,6 +1,7 @@
 using ProjektowanieObiektowe.Items;
 using ProjektowanieObiektowe.Enemies;
 using System.Text.Json.Serialization;
+using ProjektowanieObiektowe.GameModels;
 
 namespace ProjektowanieObiektowe;
 
@@ -21,6 +22,12 @@ public class Tile
         this.IsWall = IsWall;
         this.Enemy = Enemy;
         this._items = _items;
+    }
+
+    public void RemoveEnemy()
+    {
+        Enemy?.Dispose();
+        Enemy = null;
     }
 
     public bool AreItemsOnTile() => _items?.Count > 0;
